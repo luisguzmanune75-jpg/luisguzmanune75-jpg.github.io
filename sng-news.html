@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a12">
+<title>SNG NEWS — Agent journaliste</title>
+<style>
+:root{color-scheme:dark;--bg:#090a12;--panel:#171725;--gold:#d4af37;--pale:#f5df91;--muted:#b8b4c1;--line:rgba(212,175,55,.25)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 0%,#30213b,transparent 35%),linear-gradient(135deg,#090a12,#17172a);color:#fff;font:16px Arial,sans-serif}
+main{width:min(920px,calc(100% - 28px));margin:auto;padding:20px 0 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900}.logo{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pale),#98701a);color:#17120a;border:2px solid var(--gold)}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;margin-top:4px}
+a{color:var(--pale);text-decoration:none}.back{border:1px solid var(--line);border-radius:99px;padding:10px 13px;font-size:13px}
+.hero{text-align:center;padding:35px 5px 25px}.eyebrow{color:var(--pale);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(34px,7vw,54px);margin:12px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);line-height:1.6;max-width:680px;margin:auto}
+.panel{background:rgba(15,15,26,.88);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 55px #0005}.panel h2{margin:0 0 6px}.help{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;color:var(--pale);font-weight:700;font-size:13px;margin:12px 0 7px}
+input,select,textarea{width:100%;border:1px solid #ffffff25;background:#0b0b14;color:white;border-radius:12px;padding:13px;font:inherit}textarea{min-height:100px;resize:vertical}
+button{border:0;border-radius:99px;padding:13px 20px;background:linear-gradient(135deg,var(--pale),var(--gold));color:#17120a;font-weight:900;font-size:15px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.status{margin-top:14px;color:var(--muted);font-size:13px;min-height:18px}.output{margin-top:18px;padding:18px;border:1px solid #ffffff20;background:#090a12;border-radius:14px;white-space:pre-wrap;line-height:1.65;min-height:130px;overflow-wrap:anywhere}
+.small{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+@media(max-width:600px){main{width:calc(100% - 22px)}.grid{grid-template-columns:1fr}.panel{padding:16px}header{align-items:flex-start}}
+</style></head>
+<body><main>
+<header><div class="brand"><div class="logo">SNG</div><div>SNG PORTAL AI<small>AGENT JOURNALISTE</small></div></div><a class="back" href="./agents-ia.html">← Centre IA</a></header>
+<section class="hero"><div class="eyebrow">AGENT 01 · RÉDACTION</div><h1>SNG <span>NEWS</span></h1><p>Préparez une actualité claire et journalistique. L’agent doit distinguer les faits confirmés des informations incertaines et signaler les vérifications nécessaires.</p></section>
+<section class="panel">
+<h2>Nouvelle mission d’actualité</h2><p class="help">Décrivez le sujet. L’agent IA préparera un brouillon ; vérifiez les sources et les faits avant toute publication.</p>
+<div class="grid">
+<div><label for="zone">Zone d’actualité</label><select id="zone"><option>France</option><option>Espagne</option><option>République dominicaine</option><option>International</option><option>Économie</option><option>Sports</option><option>Sciences et technologie</option></select></div>
+<div><label for="format">Format souhaité</label><select id="format"><option>Article court pour SNG Portal</option><option>Narration vidéo d’une minute</option><option>Résumé de 30 secondes</option><option>Publication Facebook</option><option>Analyse détaillée</option></select></div>
+</div>
+<label for="topic">Sujet ou événement</label><textarea id="topic" placeholder="Exemple : les dernières annonces du gouvernement français sur…"></textarea>
+<div class="actions"><button id="run">Lancer SNG NEWS</button><button type="button" id="copy" disabled>Copier le brouillon</button></div>
+<div id="status" class="status" role="status">Prêt à recevoir votre sujet.</div>
+<div id="output" class="output" aria-live="polite">Le brouillon préparé par l’agent apparaîtra ici.</div>
+<p class="small">SNG NEWS ne publie rien automatiquement. Les informations d’actualité doivent être contrôlées à partir de sources fiables avant diffusion.</p>
+</section></main>
+<script>
+const endpoint="https://sng-news-proxy.netlify.app/.netlify/functions/sng-ai";
+const run=document.getElementById("run"),status=document.getElementById("status"),output=document.getElementById("output"),copy=document.getElementById("copy");
+run.addEventListener("click",async()=>{
+ const topic=document.getElementById("topic").value.trim();
+ if(!topic){status.textContent="Veuillez indiquer un sujet.";return;}
+ const zone=document.getElementById("zone").value,format=document.getElementById("format").value;
+ const message="Tu es SNG NEWS, l’agent journaliste de SNG Portal. Rédige en français. Zone : "+zone+". Format : "+format+". Sujet : "+topic+".\n\nConsignes : n’invente aucun fait, chiffre, date ou citation. Distingue clairement les faits confirmés, les éléments à vérifier et les incertitudes. Si tu n’as pas accès à des sources en direct, dis-le explicitement et demande des liens ou documents. Propose un titre, un texte adapté au format, puis une rubrique « Vérifications et sources nécessaires ». Ton journalistique clair, neutre et concis.";
+ run.disabled=true;copy.disabled=true;status.textContent="SNG NEWS prépare le brouillon…";output.textContent="Connexion au service IA en cours…";
+ try{
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),60000);
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:[]}),signal:controller.signal});
+  clearTimeout(timer);
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||("Erreur HTTP "+response.status));
+  const answer=data.reply||data.message||"Le service n’a pas renvoyé de texte exploitable.";
+  output.textContent=answer;copy.disabled=!answer;status.textContent="Brouillon reçu. Vérifiez les informations avant publication.";
+ }catch(e){status.textContent="Le service IA n’a pas répondu.";output.textContent=(e.name==="AbortError"?"Délai dépassé. Réessayez.":e.message)+"\n\nSi le problème continue, le serveur SNG AI doit être vérifié."; }
+ finally{run.disabled=false;}
+});
+copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.textContent);status.textContent="Brouillon copié.";}catch{status.textContent="Copie non disponible sur ce navigateur.";}});
+</script></body></html>
