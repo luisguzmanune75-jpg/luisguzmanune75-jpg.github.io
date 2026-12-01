@@ -28,11 +28,12 @@ button{border:0;border-radius:99px;padding:13px 20px;background:linear-gradient(
 <div><label for="zone">Zone d’actualité</label><select id="zone"><option>France</option><option>Espagne</option><option>République dominicaine</option><option>International</option><option>Économie</option><option>Sports</option><option>Sciences et technologie</option></select></div>
 <div><label for="format">Format souhaité</label><select id="format"><option>Article court pour SNG Portal</option><option>Narration vidéo d’une minute</option><option>Résumé de 30 secondes</option><option>Publication Facebook</option><option>Analyse détaillée</option></select></div>
 </div>
-<label for="topic">Sujet ou événement</label><textarea id="topic" placeholder="Exemple : les dernières annonces du gouvernement français sur…"></textarea>
+<label for="topic">Sujet ou événement</label><textarea id="topic" placeholder="Décrivez le sujet de la nouvelle…"></textarea>
+<label for="sources">Sources et informations vérifiées (obligatoire pour rédiger une actualité)</label><textarea id="sources" placeholder="Collez ici les liens d’articles fiables, communiqués officiels ou les faits vérifiés. Sans source, SNG NEWS préparera uniquement une fiche de vérification."></textarea>
 <div class="actions"><button id="run">Lancer SNG NEWS</button><button type="button" id="copy" disabled>Copier le brouillon</button></div>
 <div id="status" class="status" role="status">Prêt à recevoir votre sujet.</div>
 <div id="output" class="output" aria-live="polite">Le brouillon préparé par l’agent apparaîtra ici.</div>
-<p class="small">SNG NEWS ne publie rien automatiquement. Les informations d’actualité doivent être contrôlées à partir de sources fiables avant diffusion.</p>
+<p class="small"><strong>Règle anti-invention :</strong> sans liens ou documents fiables fournis, SNG NEWS doit produire une fiche de vérification et non inventer une actualité. Cet agent ne garantit pas une recherche Internet en direct et ne publie rien automatiquement.</p>
 </section></main>
 <script>
 const endpoint="https://sng-news-proxy.netlify.app/.netlify/functions/sng-ai";
@@ -41,7 +42,8 @@ run.addEventListener("click",async()=>{
  const topic=document.getElementById("topic").value.trim();
  if(!topic){status.textContent="Veuillez indiquer un sujet.";return;}
  const zone=document.getElementById("zone").value,format=document.getElementById("format").value;
- const message="Tu es SNG NEWS, l’agent journaliste de SNG Portal. Rédige en français. Zone : "+zone+". Format : "+format+". Sujet : "+topic+".\n\nConsignes : n’invente aucun fait, chiffre, date ou citation. Distingue clairement les faits confirmés, les éléments à vérifier et les incertitudes. Si tu n’as pas accès à des sources en direct, dis-le explicitement et demande des liens ou documents. Propose un titre, un texte adapté au format, puis une rubrique « Vérifications et sources nécessaires ». Ton journalistique clair, neutre et concis.";
+ const sources=document.getElementById("sources").value.trim();
+ const message="Tu es SNG NEWS, assistant de rédaction journalistique de SNG Portal. Tu travailles uniquement à partir des informations fournies dans cette demande. Zone : "+zone+". Format : "+format+". Sujet : "+topic+".\nSOURCES ET DOCUMENTS FOURNIS : "+(sources||"AUCUNE SOURCE FOURNIE")+".\n\nRÈGLES ABSOLUES :\n1) N’invente JAMAIS de faits, noms, événements, chiffres, dates, citations, organisations, lieux ou sources.\n2) Les éléments fournis par l’utilisateur ne sont pas automatiquement vrais : attribue-les à leur source et signale ce qui reste à confirmer.\n3) Si aucune source exploitable n’est fournie, NE RÉDIGE PAS une actualité comme si elle était réelle. Réponds uniquement par une fiche de vérification : ce qui manque, quelles sources officielles ou médias reconnus consulter, et les questions à vérifier.\n4) Tu ne disposes pas nécessairement d’une recherche Internet en direct. Ne prétends jamais avoir consulté le web ou vérifié une information si tu ne l’as pas réellement fait.\n5) Sépare nettement « Faits appuyés par les sources fournies », « À vérifier » et « Informations inconnues ». Si une source ne confirme pas une affirmation, ne la présente pas comme un fait.\n6) N’ajoute aucun lien, référence ou citation inventés.\n\nLorsque les sources sont suffisantes, rédige le texte adapté au format, en français, avec un titre neutre et une attribution claire des informations. Termine par « Sources utilisées » et « Vérifications restantes ». Style journalistique clair, neutre et concis.";
  run.disabled=true;copy.disabled=true;status.textContent="SNG NEWS prépare le brouillon…";output.textContent="Connexion au service IA en cours…";
  try{
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),60000);
