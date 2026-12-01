@@ -29,33 +29,33 @@ button{border:0;border-radius:99px;padding:13px 20px;background:linear-gradient(
 <div><label for="format">Format souhaité</label><select id="format"><option>Article court pour SNG Portal</option><option>Narration vidéo d’une minute</option><option>Résumé de 30 secondes</option><option>Publication Facebook</option><option>Analyse détaillée</option></select></div>
 </div>
 <label for="topic">Sujet ou événement</label><textarea id="topic" placeholder="Décrivez le sujet de la nouvelle…"></textarea>
-<label for="sources">Sources et informations vérifiées (obligatoire pour rédiger une actualité)</label><textarea id="sources" placeholder="Collez ici les liens d’articles fiables, communiqués officiels ou les faits vérifiés. Sans source, SNG NEWS préparera uniquement une fiche de vérification."></textarea>
-<div class="actions"><button id="run">Lancer SNG NEWS</button><button type="button" id="copy" disabled>Copier le brouillon</button></div>
+<label for="sources">Sources complémentaires (facultatif)</label><textarea id="sources" placeholder="Collez ici les liens d’articles fiables, communiqués officiels ou les faits vérifiés. SNG NEWS recherchera aussi des articles récents automatiquement."></textarea>
+<div class="actions"><button id="run">Rechercher et rédiger</button><button type="button" id="copy" disabled>Copier le brouillon</button></div>
 <div id="status" class="status" role="status">Prêt à recevoir votre sujet.</div>
 <div id="output" class="output" aria-live="polite">Le brouillon préparé par l’agent apparaîtra ici.</div>
-<p class="small"><strong>Règle anti-invention :</strong> sans liens ou documents fiables fournis, SNG NEWS doit produire une fiche de vérification et non inventer une actualité. Cet agent ne garantit pas une recherche Internet en direct et ne publie rien automatiquement.</p>
+<p class="small"><strong>Règle anti-invention :</strong> SNG NEWS recherche des articles récents, indique les médias et liens consultés et n’ajoute aucun fait absent des résultats. Les résumés automatiques ne remplacent pas la lecture des articles originaux. Rien n’est publié automatiquement.</p>
 </section></main>
 <script>
-const endpoint="https://sng-news-proxy.netlify.app/.netlify/functions/sng-ai";
+const endpoint="https://sng-news-proxy.netlify.app/.netlify/functions/sng-news-research";
 const run=document.getElementById("run"),status=document.getElementById("status"),output=document.getElementById("output"),copy=document.getElementById("copy");
 run.addEventListener("click",async()=>{
  const topic=document.getElementById("topic").value.trim();
- if(!topic){status.textContent="Veuillez indiquer un sujet.";return;}
- const zone=document.getElementById("zone").value,format=document.getElementById("format").value;
+ const zone=document.getElementById("zone").value;
+ const format=document.getElementById("format").value;
  const sources=document.getElementById("sources").value.trim();
- if(!sources){status.textContent="Aucune source fournie : rédaction bloquée pour éviter toute information inventée.";output.textContent="FICHE DE VÉRIFICATION\n\nAucun article ne sera rédigé sans source. Collez au moins un lien vers un média fiable, un communiqué officiel ou un document vérifiable dans le champ « Sources et informations vérifiées », puis relancez SNG NEWS.\n\nSNG NEWS ne dispose pas encore d’une recherche web en direct.";copy.disabled=false;return;}
- const message="Tu es SNG NEWS, assistant de rédaction journalistique de SNG Portal. Tu travailles uniquement à partir des informations fournies dans cette demande. Zone : "+zone+". Format : "+format+". Sujet : "+topic+".\nSOURCES ET DOCUMENTS FOURNIS : "+(sources||"AUCUNE SOURCE FOURNIE")+".\n\nRÈGLES ABSOLUES :\n1) N’invente JAMAIS de faits, noms, événements, chiffres, dates, citations, organisations, lieux ou sources.\n2) Les éléments fournis par l’utilisateur ne sont pas automatiquement vrais : attribue-les à leur source et signale ce qui reste à confirmer.\n3) Si aucune source exploitable n’est fournie, NE RÉDIGE PAS une actualité comme si elle était réelle. Réponds uniquement par une fiche de vérification : ce qui manque, quelles sources officielles ou médias reconnus consulter, et les questions à vérifier.\n4) Tu ne disposes pas nécessairement d’une recherche Internet en direct. Ne prétends jamais avoir consulté le web ou vérifié une information si tu ne l’as pas réellement fait.\n5) Sépare nettement « Faits appuyés par les sources fournies », « À vérifier » et « Informations inconnues ». Si une source ne confirme pas une affirmation, ne la présente pas comme un fait.\n6) N’ajoute aucun lien, référence ou citation inventés.\n\nLorsque les sources sont suffisantes, rédige le texte adapté au format, en français, avec un titre neutre et une attribution claire des informations. Termine par « Sources utilisées » et « Vérifications restantes ». Style journalistique clair, neutre et concis.";
- run.disabled=true;copy.disabled=true;status.textContent="SNG NEWS prépare le brouillon…";output.textContent="Connexion au service IA en cours…";
+ run.disabled=true;copy.disabled=true;status.textContent="Recherche des actualités récentes…";output.textContent="SNG NEWS consulte les médias et prépare la rédaction…";
  try{
-  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),60000);
-  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,history:[]}),signal:controller.signal});
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),90000);
+  const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({zone,format,topic,sources}),signal:controller.signal});
   clearTimeout(timer);
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||("Erreur HTTP "+response.status));
-  const answer=data.reply||data.message||"Le service n’a pas renvoyé de texte exploitable.";
-  output.textContent=answer;copy.disabled=!answer;status.textContent="Brouillon reçu. Vérifiez les informations avant publication.";
- }catch(e){status.textContent="Le service IA n’a pas répondu.";output.textContent=(e.name==="AbortError"?"Délai dépassé. Réessayez.":e.message)+"\n\nSi le problème continue, le serveur SNG AI doit être vérifié."; }
+  const answer=data.reply||"Aucun texte reçu.";
+  const sourceList=(data.articles||[]).map((a,i)=>(i+1)+". "+a.title+" — "+a.source+" — "+a.publishedAt+"\n"+a.url).join("\n\n");
+  output.textContent=answer+(sourceList?"\n\n---\nARTICLES TROUVÉS PAR LA RECHERCHE\n\n"+sourceList:"");
+  copy.disabled=!output.textContent;status.textContent=(data.articles||[]).length+" article(s) trouvé(s). Ouvrez les sources et vérifiez avant publication.";
+ }catch(e){status.textContent="La recherche automatique n’a pas abouti.";output.textContent=(e.name==="AbortError"?"Délai dépassé. Réessayez.":e.message)+"\n\nLe service de recherche doit être déployé et ses clés NEWS_API_KEY et OPENAI_API_KEY configurées sur Netlify.";}
  finally{run.disabled=false;}
 });
-copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.textContent);status.textContent="Brouillon copié.";}catch{status.textContent="Copie non disponible sur ce navigateur.";}});
+copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.textContent);status.textContent="Brouillon et sources copiés.";}catch{status.textContent="Copie non disponible sur ce navigateur.";}});
 </script></body></html>
