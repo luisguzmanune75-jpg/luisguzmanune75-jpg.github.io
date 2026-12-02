@@ -368,6 +368,23 @@
     .article-source-loading { padding:18px 28px; color:#b9c5d6; font-weight:700; }
     body.article-modal-open { overflow:hidden; }
 
+    /* Publications originales SNG Portal */
+    .sng-editorial { margin: 8px 0 24px; }
+    .sng-editorial h2 { color: var(--accent-2); font-size: 1.35rem; margin-bottom: 8px; }
+    .sng-editorial-intro { color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+    #sng-editorial-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+    .sng-editorial-card { overflow:hidden; display:flex; flex-direction:column; min-height:360px; border:1px solid rgba(212,175,55,.30); border-radius:16px; background:rgba(255,255,255,.075); }
+    .sng-editorial-card img { width:100%; height:170px; object-fit:cover; background:#17172a; }
+    .sng-editorial-body { display:flex; flex:1; flex-direction:column; gap:10px; padding:15px; }
+    .sng-editorial-kicker { color:var(--accent-2); font-size:12px; font-weight:800; text-transform:uppercase; }
+    .sng-editorial-card h3 { font-size:17px; line-height:1.35; }
+    .sng-editorial-card p { color:var(--muted); font-size:14px; line-height:1.5; }
+    .sng-editorial-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
+    .sng-editorial-actions a { display:inline-flex; padding:9px 12px; border-radius:9px; border:1px solid rgba(212,175,55,.45); background:rgba(212,175,55,.12); font-size:13px; font-weight:800; }
+    .sng-affiliate-note { color:#bdb7a5; font-size:11px; line-height:1.4; }
+    @media(max-width:1100px){#sng-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:640px){#sng-editorial-grid{grid-template-columns:1fr;}}
+
     /* STATUS */
     #news-status {
       color: var(--muted);
@@ -536,6 +553,11 @@
 
     <section class="layout">
       <div class="main-column">
+        <section class="sng-editorial" aria-labelledby="sng-editorial-title">
+          <h2 id="sng-editorial-title">Les publications SNG PORTAL</h2>
+          <p class="sng-editorial-intro">Nos reportages, vidéos, actualités et présentations partenaires.</p>
+          <div id="sng-editorial-grid"></div>
+        </section>
         <div class="news-tabs">
           <button class="news-tab active" data-category="top">À la une</button>
           <button class="news-tab" data-category="world">Monde</button>
@@ -635,6 +657,61 @@
         ${content}
       </div>
     `;
+  }
+
+  function editorialSafeUrl(value) {
+    try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; }
+    catch { return ""; }
+  }
+
+  async function loadSngEditorial() {
+    const grid = document.getElementById("sng-editorial-grid");
+    if (!grid) return;
+    try {
+      const response = await fetch(`${NEWS_PROXY_BASE_URL}/api/editorial`);
+      if (!response.ok) throw new Error("Editorial API unavailable");
+      const data = await response.json();
+      const articles = Array.isArray(data.articles) ? data.articles : [];
+      grid.innerHTML = "";
+      articles.forEach(article => {
+        const card = document.createElement("article");
+        card.className = "sng-editorial-card";
+        const imageUrl = editorialSafeUrl(article.imageUrl || "");
+        if (imageUrl) {
+          const image = document.createElement("img");
+          image.src = imageUrl; image.alt = article.title || "Publication SNG Portal";
+          image.loading = "lazy"; image.referrerPolicy = "no-referrer";
+          card.appendChild(image);
+        }
+        const body = document.createElement("div"); body.className = "sng-editorial-body";
+        const kicker = document.createElement("span"); kicker.className = "sng-editorial-kicker";
+        const date = article.publishedAt ? new Date(article.publishedAt).toLocaleDateString("fr-FR") : "";
+        kicker.textContent = [article.category || "Actualités", date].filter(Boolean).join(" • ");
+        const title = document.createElement("h3"); title.textContent = article.title || "Publication SNG Portal";
+        const description = document.createElement("p"); description.textContent = article.description || article.content || "";
+        body.append(kicker, title, description);
+        const actions = document.createElement("div"); actions.className = "sng-editorial-actions";
+        const videoUrl = editorialSafeUrl(article.videoUrl || "");
+        const affiliateUrl = editorialSafeUrl(article.affiliateUrl || "");
+        if (videoUrl) {
+          const video = document.createElement("a"); video.href = videoUrl; video.target = "_blank"; video.rel = "noopener noreferrer";
+          video.textContent = "▶ Regarder la vidéo"; actions.appendChild(video);
+        }
+        if (affiliateUrl) {
+          const link = document.createElement("a"); link.href = affiliateUrl; link.target = "_blank"; link.rel = "sponsored noopener noreferrer";
+          link.textContent = "Découvrir l’offre"; actions.appendChild(link);
+        }
+        if (actions.childElementCount) body.appendChild(actions);
+        if (affiliateUrl) {
+          const note = document.createElement("small"); note.className = "sng-affiliate-note";
+          note.textContent = "Lien affilié : SNG PORTAL peut recevoir une commission si vous effectuez un achat.";
+          body.appendChild(note);
+        }
+        card.appendChild(body); grid.appendChild(card);
+      });
+      const section = document.querySelector(".sng-editorial");
+      if (section) section.hidden = articles.length === 0;
+    } catch (error) { console.warn("Publications SNG Portal non chargées :", error); }
   }
 
   function renderLoadingState() {
@@ -982,6 +1059,7 @@
     });
   });
 
+  loadSngEditorial();
   loadNews();
   startAutoRefresh();
   </script>
