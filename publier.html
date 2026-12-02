@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publier | SNG Portal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b14;color:#fff;font-family:Arial,sans-serif}
+main{width:min(760px,calc(100% - 28px));margin:36px auto;padding:28px;background:#171725;border:1px solid #55451c;border-radius:18px}
+h1{color:#f3d77e;margin-top:0}p{color:#c9c5b8;line-height:1.55}
+label{display:block;margin:16px 0 7px;font-weight:700}
+input,textarea,select{width:100%;padding:12px;border-radius:9px;border:1px solid #555;background:#0d0d17;color:white;font:inherit}
+textarea{min-height:120px;resize:vertical}
+button{margin-top:20px;padding:13px 20px;border:0;border-radius:10px;background:linear-gradient(120deg,#d4af37,#f4df91);font-weight:800;cursor:pointer}
+#status{margin-top:18px;padding:12px;border-radius:9px;white-space:pre-wrap}
+small{color:#bcb7aa}.back{color:#f3d77e}
+</style></head>
+<body><main>
+<a class="back" href="actualites.html">← Retour aux actualités</a>
+<h1>Publier sur SNG PORTAL</h1>
+<p>Ajoutez une actualité, une vidéo de LuisSNG ou une présentation partenaire. La publication sera envoyée sur la page Actualités après l’enregistrement.</p>
+<form id="publish-form">
+<label for="secret">Code privé de publication</label><input id="secret" type="password" autocomplete="current-password" required>
+<label for="title">Titre</label><input id="title" maxlength="180" required placeholder="Ex. ElevenLabs : créez des voix réalistes avec l’IA">
+<label for="category">Rubrique</label><select id="category"><option>À la une</option><option>France</option><option>Monde</option><option>Business</option><option>Sports</option><option>Technologie</option><option>Partenaire</option></select>
+<label for="description">Résumé</label><textarea id="description" maxlength="1200" placeholder="Un court résumé affiché sur la carte…"></textarea>
+<label for="content">Article / texte de présentation</label><textarea id="content" maxlength="12000" placeholder="Rédigez le contenu complet…"></textarea>
+<label for="imageUrl">Lien de l’image (URL https://)</label><input id="imageUrl" type="url" placeholder="https://…">
+<label for="videoUrl">Lien de la vidéo (URL https://)</label><input id="videoUrl" type="url" placeholder="Lien public YouTube, MP4 hébergé, etc.">
+<label for="affiliateUrl">Lien externe / affiliation (facultatif)</label><input id="affiliateUrl" type="url" placeholder="https://…">
+<small>Pour les liens affiliés, indiquez clairement au lecteur qu’une commission peut être perçue.</small><br>
+<button type="submit" id="submit">Publier sur le site</button>
+</form><div id="status" role="status" hidden></div>
+</main>
+<script>
+const form=document.getElementById('publish-form'),statusBox=document.getElementById('status'),button=document.getElementById('submit');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();button.disabled=true;button.textContent='Publication…';statusBox.hidden=false;statusBox.textContent='Enregistrement en cours…';statusBox.style.background='#292943';
+ const value=id=>document.getElementById(id).value.trim();
+ const payload={title:value('title'),category:value('category'),description:value('description'),content:value('content'),imageUrl:value('imageUrl'),videoUrl:value('videoUrl'),affiliateUrl:value('affiliateUrl')};
+ try{
+  const response=await fetch('https://luisguzmanune75-jpg-github-io.vercel.app/api/editorial',{method:'POST',headers:{'Content-Type':'application/json','X-Publish-Secret':value('secret')},body:JSON.stringify(payload)});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.message||'Erreur de publication');
+  statusBox.textContent='✅ '+data.message+'\nLa publication apparaîtra sur la page Actualités après le déploiement GitHub Pages.';
+  statusBox.style.background='#123b2b';form.reset();
+ }catch(error){statusBox.textContent='❌ '+error.message+'\nVérifiez les paramètres Vercel et réessayez.';statusBox.style.background='#4a2028';}
+ finally{button.disabled=false;button.textContent='Publier sur le site';}
+});
+</script></body></html>
