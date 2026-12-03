@@ -842,9 +842,9 @@
 
     function normalizeLiveMatch(match, source) {
       const home = firstValue(match, ['home_team', 'homeTeam', 'home_team_name', 'strHomeTeam']) ||
-        firstValue(match?.home, ['name', 'team', 'display_name']) || 'Équipe domicile';
+        (typeof match?.home === 'string' ? match.home : firstValue(match?.home, ['name', 'team', 'display_name'])) || 'Équipe domicile';
       const away = firstValue(match, ['away_team', 'awayTeam', 'away_team_name', 'strAwayTeam']) ||
-        firstValue(match?.away, ['name', 'team', 'display_name']) || 'Équipe extérieure';
+        (typeof match?.away === 'string' ? match.away : firstValue(match?.away, ['name', 'team', 'display_name'])) || 'Équipe extérieure';
       const scoreObject = match?.score && typeof match.score === 'object' ? match.score : {};
       const homeScore = firstValue(match, ['home_score', 'homeScore', 'intHomeScore']) ||
         firstValue(scoreObject, ['home', 'home_score', 'homeScore']);
@@ -860,7 +860,7 @@
       const leagueValue = firstValue(match, ['competition', 'league', 'tournament', 'strLeague']) ||
         firstValue(match?.competition, ['name', 'title']) || source.label;
       const league = typeof leagueValue === 'object' ? firstValue(leagueValue, ['name', 'title']) : leagueValue;
-      const clock = firstValue(match, ['minute', 'clock', 'time_elapsed', 'period', 'strProgress', 'start_time', 'kickoff', 'date']);
+      const clock = firstValue(match, ['minute', 'clock', 'time_elapsed', 'period', 'strProgress', 'start_time', 'kickoff', 'time', 'date_time', 'datetime', 'date']);
       const suppliedLink = firstValue(match, ['url', 'link', 'match_url', 'web_url']);
       const safeLink = /^https?:\/\//i.test(String(suppliedLink)) ? suppliedLink : 'https://sportscore.com/' + source.key + '/';
       const image = firstValue(match, ['image', 'thumbnail', 'poster', 'strThumb']) || source.image;
