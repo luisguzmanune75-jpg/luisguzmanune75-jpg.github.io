@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SNG Finance : apprenez à épargner, comprendre les placements et investir avec prudence. Formation financière gratuite.">
+  <meta name="theme-color" content="#090a12">
+  <title>SNG Finance — Votre avenir commence aujourd'hui | SNG Portal</title>
+  <link rel="icon" href="./logo-sng.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090a12;--panel:#141522;--panel2:#1b1b2b;--gold:#d4af37;--gold2:#f5df91;--text:#fff;--muted:#c5c3cb;--line:rgba(212,175,55,.24);--green:#8bd5a7;--red:#ffb1a8;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0%,rgba(212,175,55,.13),transparent 28%),linear-gradient(145deg,#090a12,#17172a);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.6}
+    a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{position:sticky;top:0;z-index:10;background:rgba(9,10,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .topin{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand img{width:43px;height:43px}.brand strong{display:block;font:700 1.08rem "Space Grotesk";letter-spacing:.04em}.brand small{display:block;color:var(--gold2);font-size:.7rem;letter-spacing:.16em}.nav{display:flex;gap:9px;flex-wrap:wrap}.nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.88rem}.nav a:hover,.nav a.current{background:rgba(212,175,55,.13);color:var(--gold2)}
+    .hero{padding:76px 0 52px;text-align:center}.eyebrow{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--gold2);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{font:700 clamp(2.5rem,7vw,5rem)/1.04 "Space Grotesk";margin:20px auto 16px;max-width:900px}.hero h1 span{color:var(--gold2)}.hero p{max-width:760px;margin:0 auto 25px;color:var(--muted);font-size:1.08rem}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:999px;text-decoration:none;font-weight:800;border:1px solid var(--line)}.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17120a;border:0}.btn.secondary{color:var(--gold2);background:rgba(255,255,255,.04)}
+    .section{padding:28px 0 58px}.section h2{font:700 clamp(1.6rem,4vw,2.25rem) "Space Grotesk";margin:0 0 10px}.lead{color:var(--muted);margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:var(--radius);padding:21px}.card .num{color:var(--gold2);font-weight:800;font-size:.78rem;letter-spacing:.12em}.card h3{margin:9px 0 7px;font:700 1.12rem "Space Grotesk"}.card p{margin:0;color:var(--muted);font-size:.93rem}
+    .calculator{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:stretch}.calcform,.result{background:rgba(20,21,34,.92);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.field{margin:0 0 18px}.field label{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px;font-weight:700;font-size:.92rem}.field input{width:100%;accent-color:var(--gold)}.field input[type=number]{background:#0d0e18;color:#fff;border:1px solid rgba(255,255,255,.17);padding:11px 12px;border-radius:12px;font:inherit}.hint{font-size:.8rem;color:var(--muted)}.big{font:700 clamp(2rem,5vw,3rem) "Space Grotesk";color:var(--gold2);margin:5px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.stat{padding:14px;border-radius:15px;background:rgba(255,255,255,.045)}.stat small{display:block;color:var(--muted)}.stat strong{font-size:1.15rem}.notice{border-left:3px solid var(--gold);background:rgba(212,175,55,.08);padding:13px 15px;border-radius:0 13px 13px 0;color:#e8e1cc;font-size:.86rem;margin-top:18px}
+    .products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.product{display:flex;gap:15px}.icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;background:rgba(212,175,55,.13);color:var(--gold2);font-size:1.25rem}.product h3{margin:0 0 5px;font:700 1.08rem "Space Grotesk"}.product p{margin:0;color:var(--muted);font-size:.91rem}
+    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{counter-increment:step}.step:before{content:"0" counter(step);color:var(--gold2);font:700 1.4rem "Space Grotesk"}.step h3{margin:6px 0}.step p{margin:0;color:var(--muted);font-size:.92rem}
+    .links{display:flex;gap:10px;flex-wrap:wrap}.links a{padding:10px 13px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--gold2);font-size:.9rem}.links a:hover{background:rgba(212,175,55,.1)}
+    .footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:.84rem}.footer strong{color:var(--gold2)}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.calculator{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav{justify-content:flex-end}}
+    @media(max-width:560px){.topin{align-items:flex-start;padding:12px 0;flex-direction:column}.nav{justify-content:flex-start}.hero{padding:54px 0 38px}.grid,.products,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.calcform,.result{padding:18px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topin">
+      <a class="brand" href="./index.html"><img src="./logo-sng.svg" alt="Logo SNG Portal"><span><strong>SNG FINANCE</strong><small>UNIVERS SNG PORTAL</small></span></a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="./index.html">Accueil</a><a href="./crypto.html">Crypto</a><a class="current" href="./finance.html">Finance</a><a href="./marches.html">Marchés</a><a href="./contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <span class="eyebrow">Éducation financière gratuite</span>
+      <h1>Votre avenir financier <span>commence aujourd'hui.</span></h1>
+      <p>Vous n'avez pas besoin d'être riche pour apprendre à gérer votre argent. Découvrez les bases de l'épargne, comprenez les placements et avancez à votre rythme, sans promesse de richesse rapide.</p>
+      <div class="actions"><a class="btn primary" href="#calculateur">Calculer mon épargne</a><a class="btn secondary" href="#apprendre">Commencer gratuitement</a></div>
+    </section>
+    <section class="section wrap" id="apprendre">
+      <h2>Un premier pas, puis un autre.</h2><p class="lead">Des explications simples pour prendre des décisions mieux informées.</p>
+      <div class="grid">
+        <article class="card"><span class="num">01 — COMPRENDRE</span><h3>Faire le point</h3><p>Identifiez vos dépenses, vos priorités et la somme que vous pouvez mettre de côté sans vous mettre en difficulté.</p></article>
+        <article class="card"><span class="num">02 — ÉPARGNER</span><h3>Créer une réserve</h3><p>Constituez progressivement une épargne disponible pour les imprévus avant de prendre des risques sur les marchés.</p></article>
+        <article class="card"><span class="num">03 — APPRENDRE</span><h3>Découvrir les placements</h3><p>Comprenez les livrets, les fonds, les ETF, les frais, la durée de placement et les pertes possibles.</p></article>
+        <article class="card"><span class="num">04 — VÉRIFIER</span><h3>Éviter les arnaques</h3><p>Vérifiez l'autorisation des professionnels et méfiez-vous des rendements élevés présentés comme garantis.</p></article>
+      </div>
+    </section>
+    <section class="section wrap" id="calculateur">
+      <h2>Simulateur d'épargne</h2><p class="lead">Essayez avec de petits montants. Modifiez les chiffres pour voir comment vos versements réguliers peuvent évoluer dans le temps.</p>
+      <div class="calculator">
+        <div class="calcform">
+          <div class="field"><label for="initial">Épargne de départ (€)</label><input id="initial" type="number" min="0" max="1000000" step="10" value="50"></div>
+          <div class="field"><label for="monthly">Versement mensuel (€)</label><input id="monthly" type="number" min="0" max="10000" step="5" value="20"></div>
+          <div class="field"><label for="years">Durée <output id="yearsLabel">5 ans</output></label><input id="years" type="range" min="1" max="30" step="1" value="5"></div>
+          <div class="field"><label for="rate">Hypothèse de rendement annuel <output id="rateLabel">3 %</output></label><input id="rate" type="range" min="0" max="8" step=".5" value="3"><div class="hint">Scénario fictif pour comprendre les calculs, pas une prévision.</div></div>
+        </div>
+        <div class="result" aria-live="polite">
+          <span class="num">ESTIMATION INDICATIVE</span><div class="big" id="futureValue">1 360 €</div><div class="hint">Valeur théorique à la fin de la période</div>
+          <div class="stats"><div class="stat"><small>Total de vos versements</small><strong id="contributions">1 250 €</strong></div><div class="stat"><small>Écart théorique</small><strong id="difference">110 €</strong></div></div>
+          <div class="notice">Cette simulation ne tient pas compte des frais, de la fiscalité, de l'inflation ni des variations réelles des placements. Un rendement positif n'est jamais garanti : vous pouvez perdre une partie ou la totalité du capital investi selon le produit.</div>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap">
+      <h2>Connaître les grandes familles de comptes</h2><p class="lead">Chaque produit répond à un objectif différent. Cette présentation est pédagogique, pas une recommandation personnalisée.</p>
+      <div class="products">
+        <article class="card product"><div class="icon">🛟</div><div><h3>Livret A / LDDS</h3><p>Épargne réglementée et disponible, avec un taux fixé par les pouvoirs publics. Utile pour une réserve de précaution.</p></div></article>
+        <article class="card product"><div class="icon">🤝</div><div><h3>LEP</h3><p>Livret réglementé réservé aux personnes qui remplissent des conditions de revenus. Vérifiez votre éligibilité et les règles en vigueur.</p></div></article>
+        <article class="card product"><div class="icon">📊</div><div><h3>PEA</h3><p>Enveloppe destinée à investir dans certaines actions et certains fonds éligibles. La valeur peut monter ou baisser et le cadre fiscal dépend de la durée et des retraits.</p></div></article>
+        <article class="card product"><div class="icon">🧭</div><div><h3>Assurance-vie / compte-titres</h3><p>Supports qui peuvent donner accès à différents placements. Les frais, la fiscalité, la disponibilité et le niveau de risque varient selon le contrat.</p></div></article>
+      </div>
+    </section>
+    <section class="section wrap">
+      <h2>Avant d'ouvrir un compte : 3 réflexes</h2>
+      <div class="steps">
+        <article class="card step"><h3>Vérifier l'organisme</h3><p>Recherchez le nom exact de l'entreprise sur les registres officiels. Ne vous fiez pas uniquement à un logo ou à une publicité.</p></article>
+        <article class="card step"><h3>Lire les documents</h3><p>Comparez les frais, les conditions de retrait, le risque et le document d'informations clés (DIC) avant toute souscription.</p></article>
+        <article class="card step"><h3>Refuser la pression</h3><p>Ne versez jamais d'argent pour débloquer de prétendus gains. Méfiez-vous des promesses de revenus fixes ou rapides.</p></article>
+      </div>
+    </section>
+    <section class="section wrap">
+      <h2>Sources officielles pour aller plus loin</h2><p class="lead">Privilégiez les informations des autorités publiques et des régulateurs.</p>
+      <div class="links">
+        <a href="https://www.amf-france.org/fr/espace-epargnants/comprendre-les-produits-financiers/placements-collectifs/trackers-etf" target="_blank" rel="noopener noreferrer">AMF — Comprendre les ETF ↗</a>
+        <a href="https://protectepargne.amf-france.org/comment-savoir-si-une-societe-me-proposant-des-placements-est-bien-autorisee-le-faire" target="_blank" rel="noopener noreferrer">AMF — Vérifier un professionnel ↗</a>
+        <a href="https://www.regafi.fr/" target="_blank" rel="noopener noreferrer">Regafi — Registre officiel ↗</a>
+        <a href="https://www.orias.fr/" target="_blank" rel="noopener noreferrer">Orias — Registre des intermédiaires ↗</a>
+        <a href="https://www.service-public.fr/particuliers/vosdroits/F2413" target="_blank" rel="noopener noreferrer">Service Public — Ouvrir un compte ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><strong>SNG FINANCE — SNG PORTAL</strong><p>Contenu éducatif général. SNG Portal n'est ni une banque, ni un courtier, ni un conseiller en investissements financiers. Les informations ne constituent pas un conseil en investissement ni une incitation à acheter ou vendre un produit financier. Vérifiez les informations, les frais et les risques auprès d'un professionnel autorisé. Les placements en instruments financiers comportent un risque de perte en capital.</p><a href="./mentions-legales.html">Mentions légales</a> · <a href="./privacy.html">Confidentialité</a> · <a href="./index.html">Retour à SNG Portal</a></div></footer>
+  <script>
+    (function(){
+      const initial=document.getElementById("initial"), monthly=document.getElementById("monthly"), years=document.getElementById("years"), rate=document.getElementById("rate");
+      const euro=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+      function update(){
+        const start=Math.max(0,Number(initial.value)||0), pay=Math.max(0,Number(monthly.value)||0), months=Math.max(1,Number(years.value)||1)*12, annual=Math.max(0,Number(rate.value)||0)/100;
+        const r=Math.pow(1+annual,1/12)-1;
+        const startFV=start*Math.pow(1+r,months);
+        const payments=r===0?pay*months:pay*((Math.pow(1+r,months)-1)/r);
+        const total=start+pay*months, future=startFV+payments;
+        document.getElementById("yearsLabel").textContent=years.value+" an"+(years.value>1?"s":"");
+        document.getElementById("rateLabel").textContent=rate.value.replace(".",",")+" %";
+        document.getElementById("futureValue").textContent=euro.format(future);
+        document.getElementById("contributions").textContent=euro.format(total);
+        document.getElementById("difference").textContent=euro.format(future-total);
+      }
+      [initial,monthly,years,rate].forEach(el=>el.addEventListener("input",update));update();
+    })();
+  </script>
+</body>
+</html>
