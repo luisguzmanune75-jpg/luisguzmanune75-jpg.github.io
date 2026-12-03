@@ -657,9 +657,17 @@ function renderCountryDetail() {
 async function loadCryptoData() {
   const cryptoStatus = document.querySelector("#crypto-status");
   const marketStatus = document.querySelector("#market-status");
+  const refreshButton = document.querySelector("#refresh-crypto");
+  const originalButtonText = refreshButton?.textContent?.trim() || "Rafraichir";
 
-  SITE.setStatus(cryptoStatus, "Chargement global...", "neutral");
-  SITE.setStatus(marketStatus, "Chargement des actifs...", "neutral");
+  if (refreshButton) {
+    refreshButton.disabled = true;
+    refreshButton.textContent = "Actualisation...";
+    refreshButton.setAttribute("aria-busy", "true");
+  }
+
+  SITE.setStatus(cryptoStatus, "Actualisation des donnees...", "neutral");
+  SITE.setStatus(marketStatus, "Connexion a CoinGecko...", "neutral");
 
   try {
     const [globalData, marketsData, trendingData] = await Promise.all([
@@ -679,11 +687,12 @@ async function loadCryptoData() {
     renderAssetDetail();
     renderTrending();
     renderBriefing();
-    SITE.setStatus(
-      cryptoStatus,
-      `Maj ${SITE.formatRelativeTime(cryptoState.lastLoadedAt)}`,
-      "live",
-    );
+
+    const updatedAt = new Date(cryptoState.lastLoadedAt).toLocaleTimeString("fr-FR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    SITE.setStatus(cryptoStatus, `Donnees actualisees a ${updatedAt}`, "live");
     SITE.setStatus(marketStatus, "Marche synchronise", "live");
   } catch (error) {
     renderGlobalOverview();
@@ -691,11 +700,18 @@ async function loadCryptoData() {
     renderAssetDetail();
     renderTrending();
     renderBriefing();
-    SITE.setStatus(cryptoStatus, "Vue globale indisponible", "error");
+
+    const reason = error instanceof Error ? error.message : "Erreur inconnue";
+    SITE.setStatus(cryptoStatus, `Echec de l'actualisation : ${reason}`, "error");
     SITE.setStatus(marketStatus, "Donnees live indisponibles", "error");
+  } finally {
+    if (refreshButton) {
+      refreshButton.disabled = false;
+      refreshButton.textContent = originalButtonText;
+      refreshButton.removeAttribute("aria-busy");
+    }
   }
 }
-
 function scheduleRefresh() {
   window.setInterval(loadCryptoData, 90000);
 }
