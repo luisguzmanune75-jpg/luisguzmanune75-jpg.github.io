@@ -687,7 +687,7 @@
         <div class="section-top">
           <div>
             <h2>Catalogue sport</h2>
-            <p style="color:var(--muted); margin-top:8px;">Même vibe que la page jeux, mais pensée pour le foot, le basket et tous les autres sports.</p>
+            <p style="color:var(--muted); margin-top:8px;">Football, basket et tennis : consulte les scores en direct et les résultats récents.</p>
           </div>
 
           <div class="controls">
@@ -706,7 +706,7 @@
           <button class="chip" data-filter="Football">Football</button>
           <button class="chip" data-filter="Basket">Basket</button>
           <button class="chip" data-filter="Tennis">Tennis</button>
-          <button class="chip" data-filter="Combat">Combat</button>
+          
           <button class="chip" data-filter="Live">Live</button>
         </div>
 
@@ -921,7 +921,7 @@
         const score = escapeSportText(event.score);
         const status = escapeSportText(event.status);
         const time = escapeSportText(event.time);
-        const image = /^https?:\/\//i.test(event.image) ? event.image : '';
+        const image = /^https?:\/\//i.test(event.image) ? escapeSportText(event.image) : '';
         const link = escapeSportText(event.link);
         return '<article class="sport-card">' +
           '<div class="sport-thumb"><img src="' + image + '" alt="' + title + '" loading="lazy">' +
