@@ -710,6 +710,20 @@
           <button class="chip" data-filter="Live">Live</button>
         </div>
 
+        <section class="panel" style="margin:22px 0; padding:20px; border:1px solid rgba(59,130,246,.24);">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+              <p style="color:#93c5fd; font-size:.78rem; font-weight:800; letter-spacing:.12em; margin:0 0 6px;">SNG SPORTS LIVE</p>
+              <h3 style="margin:0;">Scores en direct</h3>
+              <p style="color:var(--muted); margin:7px 0 0;">Football, basket et tennis — scores et statuts fournis par une source sportive externe.</p>
+            </div>
+            <button id="refreshSports" type="button" class="button button-primary" style="padding:10px 16px;">Actualiser</button>
+          </div>
+          <p id="sports-live-status" role="status" aria-live="polite" style="margin:14px 0; color:#bfdbfe;">Chargement des scores...</p>
+          <div id="sports-live-attribution" style="margin:10px 0 16px;">
+            <a href="https://sportscore.com/" target="_blank" rel="dofollow noopener noreferrer" title="Données sportives par SportScore" style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:#fff;color:#0a1e3d;border-radius:4px;text-decoration:none;font:600 .82rem system-ui,-apple-system,sans-serif;">Powered by SportScore</a>
+          </div>
+        </section>
         <div class="sports-grid" id="sportsGrid"></div>
         <div class="empty-state" id="emptyState">Aucun événement trouvé avec ce filtre.</div>
 
@@ -797,191 +811,175 @@
   </footer>
 
   <script>
-    const events = [
-      {
-        title: 'Paris SG vs Marseille',
-        type: 'Match premium',
-        sport: 'Football',
-        league: 'Ligue 1',
-        teams: 'PSG / OM',
-        score: '2 - 1',
-        time: '21:00',
-        status: 'Live',
-        popularity: 98,
-        odds: '1.62',
-        link: 'https://www.flashscore.fr/football/france/ligue-1/',
-        image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        title: 'Real Madrid vs Barça',
-        type: 'Affiche du jour',
-        sport: 'Football',
-        league: 'La Liga',
-        teams: 'RMA / FCB',
-        score: '20:45',
-        time: '20:45',
-        status: 'À venir',
-        popularity: 100,
-        odds: '1.95',
-        link: 'https://www.flashscore.fr/football/espagne/laliga/',
-        image: 'https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        title: 'Lakers vs Celtics',
-        type: 'NBA Night',
-        sport: 'Basket',
-        league: 'NBA',
-        teams: 'LAL / BOS',
-        score: '118 - 114',
-        time: '03:30',
-        status: 'Live',
-        popularity: 96,
-        odds: '1.74',
-        link: 'https://www.flashscore.fr/basketball/usa/nba/',
-        image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        title: 'Monaco Basket vs ASVEL',
-        type: 'Championnat',
-        sport: 'Basket',
-        league: 'Betclic Elite',
-        teams: 'MON / ASVEL',
-        score: '19:00',
-        time: '19:00',
-        status: 'À venir',
-        popularity: 75,
-        odds: '1.58',
-        link: 'https://www.flashscore.fr/basketball/france/betclic-elite/',
-        image: 'https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        title: 'Djokovic vs Alcaraz',
-        type: 'Grand tournoi',
-        sport: 'Tennis',
-        league: 'ATP',
-        teams: 'DJO / ALC',
-        score: '17:30',
-        time: '17:30',
-        status: 'À venir',
-        popularity: 87,
-        odds: '2.10',
-        link: 'https://www.flashscore.fr/tennis/',
-        image: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        title: 'UFC Main Event',
-        type: 'Combat principal',
-        sport: 'Combat',
-        league: 'UFC',
-        teams: 'Main Card',
-        score: '23:59',
-        time: '23:59',
-        status: 'À venir',
-        popularity: 84,
-        odds: '1.88',
-        link: 'https://www.flashscore.fr/mma/',
-        image: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        title: 'Manchester City vs Arsenal',
-        type: 'Top Premier League',
-        sport: 'Football',
-        league: 'Premier League',
-        teams: 'MCI / ARS',
-        score: '18:30',
-        time: '18:30',
-        status: 'À venir',
-        popularity: 92,
-        odds: '1.83',
-        link: 'https://www.flashscore.fr/football/angleterre/premier-league/',
-        image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80'
-      },
-      {
-        title: 'Bayern vs Dortmund',
-        type: 'Der Klassiker',
-        sport: 'Football',
-        league: 'Bundesliga',
-        teams: 'FCB / BVB',
-        score: '3 - 2',
-        time: '20:30',
-        status: 'Terminé',
-        popularity: 90,
-        odds: '1.70',
-        link: 'https://www.flashscore.fr/football/allemagne/bundesliga/',
-        image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=700&q=80'
-      }
+    let events = [];
+    const SPORT_SOURCES = [
+      { key: 'football', label: 'Football', filter: 'Football', image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=700&q=80' },
+      { key: 'basketball', label: 'Basket', filter: 'Basket', image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=80' },
+      { key: 'tennis', label: 'Tennis', filter: 'Tennis', image: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=700&q=80' }
     ];
-
     const sportsGrid = document.getElementById('sportsGrid');
     const searchInput = document.getElementById('searchInput');
     const sortSelect = document.getElementById('sortSelect');
     const chips = [...document.querySelectorAll('.chip')];
     const emptyState = document.getElementById('emptyState');
+    const liveStatus = document.getElementById('sports-live-status');
+    const refreshButton = document.getElementById('refreshSports');
     let activeFilter = 'all';
+
+    function escapeSportText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function firstValue(object, keys) {
+      for (const key of keys) {
+        const value = object?.[key];
+        if (value !== undefined && value !== null && value !== '') return value;
+      }
+      return '';
+    }
+
+    function normalizeLiveMatch(match, source) {
+      const home = firstValue(match, ['home_team', 'homeTeam', 'home_team_name', 'strHomeTeam']) ||
+        firstValue(match?.home, ['name', 'team', 'display_name']) || 'Équipe domicile';
+      const away = firstValue(match, ['away_team', 'awayTeam', 'away_team_name', 'strAwayTeam']) ||
+        firstValue(match?.away, ['name', 'team', 'display_name']) || 'Équipe extérieure';
+      const scoreObject = match?.score && typeof match.score === 'object' ? match.score : {};
+      const homeScore = firstValue(match, ['home_score', 'homeScore', 'intHomeScore']) ||
+        firstValue(scoreObject, ['home', 'home_score', 'homeScore']);
+      const awayScore = firstValue(match, ['away_score', 'awayScore', 'intAwayScore']) ||
+        firstValue(scoreObject, ['away', 'away_score', 'awayScore']);
+      const scoreText = typeof match?.score === 'string' ? match.score :
+        (homeScore !== '' || awayScore !== '' ? String(homeScore === '' ? '—' : homeScore) + ' - ' + String(awayScore === '' ? '—' : awayScore) : 'Score indisponible');
+      const rawStatus = String(firstValue(match, ['status', 'state', 'status_text', 'strStatus', 'match_status']) || '');
+      const isLive = Boolean(match?.is_live || match?.live || match?.in_progress || match?.status?.state === 'in') ||
+        /live|in.?progress|1h|2h|half.?time|quarter|period|set.?[1-5]/i.test(rawStatus);
+      const isFinished = Boolean(match?.finished || match?.is_finished) || /finished|full.?time|(^|\b)ft(\b|$)|final|ended|termin[eé]/i.test(rawStatus);
+      const status = isLive ? 'Live' : isFinished ? 'Terminé' : (rawStatus || 'Résultat');
+      const leagueValue = firstValue(match, ['competition', 'league', 'tournament', 'strLeague']) ||
+        firstValue(match?.competition, ['name', 'title']) || source.label;
+      const league = typeof leagueValue === 'object' ? firstValue(leagueValue, ['name', 'title']) : leagueValue;
+      const clock = firstValue(match, ['minute', 'clock', 'time_elapsed', 'period', 'strProgress', 'start_time', 'kickoff', 'date']);
+      const suppliedLink = firstValue(match, ['url', 'link', 'match_url', 'web_url']);
+      const safeLink = /^https?:\/\//i.test(String(suppliedLink)) ? suppliedLink : 'https://sportscore.com/' + source.key + '/';
+      const image = firstValue(match, ['image', 'thumbnail', 'poster', 'strThumb']) || source.image;
+      const id = firstValue(match, ['id', 'match_id', 'event_id', 'idEvent', 'slug']);
+      return {
+        id: String(id || source.key + '-' + home + '-' + away + '-' + clock),
+        title: home + ' vs ' + away,
+        teams: home + ' / ' + away,
+        score: scoreText,
+        time: String(clock || ''),
+        status: status,
+        sport: source.filter,
+        sportKey: source.key,
+        league: String(league),
+        image: image,
+        link: safeLink,
+        popularity: isLive ? 100 : 0
+      };
+    }
+
+    async function fetchSportMatches(source) {
+      const url = 'https://sportscore.com/api/widget/matches/?sport=' + encodeURIComponent(source.key) + '&limit=20&src=sngportal';
+      const response = await fetch(url, { cache: 'no-store' });
+      if (!response.ok) throw new Error(source.label + ': HTTP ' + response.status);
+      const payload = await response.json();
+      const list = Array.isArray(payload?.matches) ? payload.matches :
+        Array.isArray(payload?.data) ? payload.data :
+        Array.isArray(payload?.events) ? payload.events : [];
+      return list.map((match) => normalizeLiveMatch(match, source));
+    }
 
     function renderEvents() {
       const term = searchInput.value.trim().toLowerCase();
-      let filtered = events.filter(event => {
-        const matchesSearch = [event.title, event.sport, event.league, event.teams].join(' ').toLowerCase().includes(term);
-        const matchesFilter = activeFilter === 'all'
-          ? true
-          : activeFilter === 'Live'
-            ? event.status === 'Live'
-            : event.sport === activeFilter;
+      let filtered = events.filter((event) => {
+        const searchable = [event.title, event.sport, event.league, event.teams, event.status].join(' ').toLowerCase();
+        const matchesSearch = searchable.includes(term);
+        const matchesFilter = activeFilter === 'all' ? true :
+          activeFilter === 'Live' ? event.status === 'Live' : event.sport === activeFilter;
         return matchesSearch && matchesFilter;
       });
 
       switch (sortSelect.value) {
         case 'live':
-          filtered.sort((a, b) => (b.status === 'Live') - (a.status === 'Live'));
+        case 'odds':
+        default:
+          filtered.sort((a, b) => Number(b.status === 'Live') - Number(a.status === 'Live'));
           break;
         case 'time':
           filtered.sort((a, b) => a.time.localeCompare(b.time));
           break;
-        case 'odds':
-          filtered.sort((a, b) => b.popularity - a.popularity);
-          break;
-        default:
-          break;
       }
 
-      sportsGrid.innerHTML = filtered.map(event => `
-        <a href="${event.link}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
-          <article class="sport-card">
-            <div class="sport-thumb">
-              <img src="${event.image}" alt="${event.title}" loading="lazy">
-              <span class="league-tag">${event.league}</span>
-              ${event.status === 'Live' ? '<span class="live-tag">LIVE</span>' : ''}
-            </div>
-            <div class="sport-body">
-              <div class="sport-type">${event.sport}</div>
-              <h3 class="sport-title">${event.title}</h3>
-              <div class="match-row">
-                <span>${event.teams}</span>
-                <span class="score">${event.score}</span>
-              </div>
-              <div class="meta-line">
-                <span>${event.status} • ${event.time}</span>
-                <span class="odds">Pop. ${event.popularity}%</span>
-              </div>
-              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-                <span style="display:inline-block; padding:8px 12px; border-radius:999px; background:rgba(59,130,246,0.14); color:#dbeafe; font-size:0.82rem; font-weight:700;">Voir le match</span>
-                <span style="display:inline-block; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.06); color:#e2e8f0; font-size:0.82rem; font-weight:700;">Accès direct</span>
-              </div>
-            </div>
-          </article>
-        </a>
-      `).join('');
+      sportsGrid.innerHTML = filtered.map((event) => {
+        const title = escapeSportText(event.title);
+        const league = escapeSportText(event.league);
+        const sport = escapeSportText(event.sport);
+        const teams = escapeSportText(event.teams);
+        const score = escapeSportText(event.score);
+        const status = escapeSportText(event.status);
+        const time = escapeSportText(event.time);
+        const image = /^https?:\/\//i.test(event.image) ? event.image : '';
+        const link = escapeSportText(event.link);
+        return '<article class="sport-card">' +
+          '<div class="sport-thumb"><img src="' + image + '" alt="' + title + '" loading="lazy">' +
+          '<span class="league-tag">' + league + '</span>' +
+          (event.status === 'Live' ? '<span class="live-tag">LIVE</span>' : '') + '</div>' +
+          '<div class="sport-body"><div class="sport-type">' + sport + '</div>' +
+          '<h3 class="sport-title">' + title + '</h3>' +
+          '<div class="match-row"><span>' + teams + '</span><span class="score">' + score + '</span></div>' +
+          '<div class="meta-line"><span>' + status + (time ? ' • ' + time : '') + '</span>' +
+          '<span class="odds">' + (event.status === 'Live' ? 'EN DIRECT' : 'SCORE RÉCENT') + '</span></div>' +
+          '<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">' +
+          '<a href="' + link + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(59,130,246,.14);color:#dbeafe;font-size:.82rem;font-weight:700;text-decoration:none;">Voir le match</a>' +
+          '<a href="https://sportscore.com/' + escapeSportText(event.sportKey) + '/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:#e2e8f0;font-size:.82rem;font-weight:700;text-decoration:none;">Suivre les scores</a>' +
+          '</div></div></article>';
+      }).join('');
 
+      emptyState.textContent = events.length
+        ? 'Aucun match ne correspond à cette recherche ou à ce filtre.'
+        : 'Aucun score disponible pour le moment. Réessaie dans quelques instants.';
       emptyState.style.display = filtered.length ? 'none' : 'block';
+    }
+
+    async function refreshLiveScores() {
+      if (refreshButton) {
+        refreshButton.disabled = true;
+        refreshButton.textContent = 'Actualisation...';
+      }
+      liveStatus.textContent = 'Récupération des scores en direct...';
+      try {
+        const results = await Promise.allSettled(SPORT_SOURCES.map(fetchSportMatches));
+        const successful = results.filter((result) => result.status === 'fulfilled');
+        const failed = results.filter((result) => result.status === 'rejected');
+        if (!successful.length) throw new Error('Les sources de scores ne répondent pas.');
+        events = successful.flatMap((result) => result.value);
+        events.sort((a, b) => Number(b.status === 'Live') - Number(a.status === 'Live'));
+        renderEvents();
+        const liveCount = events.filter((event) => event.status === 'Live').length;
+        const now = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+        liveStatus.textContent = liveCount + ' match(s) en direct • ' + events.length + ' rencontre(s) reçue(s) • Mise à jour à ' + now +
+          (failed.length ? ' • Certaines catégories sont momentanément indisponibles' : '');
+      } catch (error) {
+        liveStatus.textContent = 'Scores en direct indisponibles pour le moment. Utilise Actualiser pour réessayer.';
+        if (!events.length) renderEvents();
+      } finally {
+        if (refreshButton) {
+          refreshButton.disabled = false;
+          refreshButton.textContent = 'Actualiser';
+        }
+      }
     }
 
     searchInput.addEventListener('input', renderEvents);
     sortSelect.addEventListener('change', renderEvents);
+    refreshButton?.addEventListener('click', refreshLiveScores);
 
-    chips.forEach(chip => {
+    chips.forEach((chip) => {
       chip.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('active'));
+        chips.forEach((item) => item.classList.remove('active'));
         chip.classList.add('active');
         activeFilter = chip.dataset.filter;
         renderEvents();
@@ -989,6 +987,8 @@
     });
 
     renderEvents();
+    refreshLiveScores();
+    window.setInterval(refreshLiveScores, 90000);
 
     const sideItems = [...document.querySelectorAll('.side-item')];
     const slides = [...document.querySelectorAll('.hero-slide')];
