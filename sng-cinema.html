@@ -56,11 +56,9 @@ const shelves=[
 // Ajouter ici uniquement des vidéos dont SNG Portal possède les droits ou l'autorisation d'intégration.
 // Exemple : {title:"Titre",category:"romance",description:"Résumé",youtubeId:"ID_VIDEO",kind:"Bande-annonce officielle"}
 const movies=[
- {title:"Babygirl (2024)",category:"sensual",description:"Thriller érotique avec Nicole Kidman. Bande-annonce officielle du studio A24.",youtubeId:"-8Sx6U6Ou0Q",kind:"Voir la bande-annonce · 18+"},
- {title:"Emmanuelle (2024)",category:"sensual",description:"Drame érotique français réalisé par Audrey Diwan. Bande-annonce présentée par Unifrance.",externalUrl:"https://en.unifrance.org/movie/58134/emmanuelle",kind:"Voir la bande-annonce · 18+"},
- {title:"La petite vadrouille (2024)",category:"comedy",description:"Comédie française autour d’une escapade en bateau et d’un projet de séduction. Film proposé sur ARTE selon disponibilité.",externalUrl:"https://www.arte.tv/fr/videos/cinema/",kind:"Voir sur ARTE"},
- {title:"Leonora dans la lumière du matin (2025)",category:"romance",description:"Récit biographique autour de la rencontre passionnée entre Leonora Carrington et Max Ernst. Disponibilité ARTE à vérifier.",externalUrl:"https://www.arte.tv/fr/videos/cinema/",kind:"Voir sur ARTE"},
- {title:"When We Were Sisters (2024)",category:"drama",description:"Drame sur les liens qui se nouent dans une famille recomposée. Disponibilité ARTE à vérifier.",externalUrl:"https://www.arte.tv/fr/videos/cinema/",kind:"Voir sur ARTE"}
+ {title:"Babygirl (2024)",category:"sensual",description:"Thriller sensuel avec Nicole Kidman. Bande-annonce officielle A24.",youtubeId:"-8Sx6U6Ou0Q",poster:"https://i.ytimg.com/vi/-8Sx6U6Ou0Q/hqdefault.jpg",kind:"Voir la bande-annonce · 18+"},
+ {title:"Emmanuelle (2024)",category:"sensual",description:"Drame érotique français d’Audrey Diwan, avec Noémie Merlant. Bande-annonce officielle Altitude Films.",youtubeId:"PG6NoUUhZFo",poster:"https://i.ytimg.com/vi/PG6NoUUhZFo/hqdefault.jpg",kind:"Voir la bande-annonce · 18+"},
+ {title:"The Voyeurs (2021)",category:"sensual",description:"Thriller psychologique avec Sydney Sweeney. Bande-annonce officielle Prime Video.",youtubeId:"_fiCdELSwwI",poster:"https://i.ytimg.com/vi/_fiCdELSwwI/hqdefault.jpg",kind:"Voir la bande-annonce · 18+"}
 ];
 let selected="all";
 const grid=document.getElementById("movieGrid"),empty=document.getElementById("empty"),search=document.getElementById("search");
@@ -70,7 +68,7 @@ function render(){
  grid.innerHTML="";
  visible.forEach(m=>{
   const card=document.createElement("article");card.className="card";
-  const poster=document.createElement("div");poster.className="poster";poster.textContent="🎬";
+  const poster=document.createElement("div");poster.className="poster";if(m.poster){const img=document.createElement("img");img.src=m.poster;img.alt="Affiche / aperçu de "+m.title;img.loading="lazy";img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:12px";poster.append(img);}else{poster.textContent="🎬";}
   const title=document.createElement("h3");title.textContent=m.title;
   const desc=document.createElement("p");desc.textContent=m.description||"";
   const btn=document.createElement("button");btn.className="cat";btn.textContent="▶ "+(m.kind||"Voir");
