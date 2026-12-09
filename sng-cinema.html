@@ -40,7 +40,7 @@ footer{text-align:center;color:#aaa;padding:40px 0 28px;font-size:.9rem}
 <button class="cat" data-category="thriller">🕵️ Suspense</button>
 <button class="cat" data-category="sensual">🌹 Cinéma sensuel · 18+</button>
 </div>
-<div class="player" id="player"><iframe id="frame" title="Lecteur vidéo SNG Portal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<div class="player" id="player"><iframe id="frame" title="Lecteur vidéo SNG Portal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p style="margin:12px 4px 4px;color:#c8c4b8">Si la lecture intégrée est bloquée par YouTube, ouvrez la bande-annonce sur sa chaîne officielle :</p><a id="openYoutube" class="cat" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block">▶ Ouvrir la vidéo sur YouTube</a></div>
 <section class="shelf"><h2 id="shelfTitle">🎞️ Le catalogue arrive bientôt</h2><div class="grid" id="movieGrid"></div><p class="status" id="empty">Sélection de films récents et de bandes-annonces officielles. La disponibilité des films complets dépend des plateformes et des droits en France.</p></section>
 <footer>© SNG Portal — Catalogue gratuit · Films et vidéos diffusés avec autorisation.</footer>
 </div>
@@ -80,7 +80,7 @@ function render(){
   const title=document.createElement("h3");title.textContent=m.title;
   const desc=document.createElement("p");desc.textContent=m.description||"";
   const btn=document.createElement("button");btn.className="cat";btn.textContent="▶ "+(m.kind||"Voir");
-  btn.addEventListener("click",()=>{if(m.externalUrl){window.open(m.externalUrl,"_blank","noopener,noreferrer");return;}if(!m.youtubeId)return;const frame=document.getElementById("frame");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(m.youtubeId);document.getElementById("player").classList.add("active");document.getElementById("player").scrollIntoView({behavior:"smooth"});});
+  btn.addEventListener("click",()=>{if(m.externalUrl){window.open(m.externalUrl,"_blank","noopener,noreferrer");return;}if(!m.youtubeId)return;const frame=document.getElementById("frame");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(m.youtubeId);const openLink=document.getElementById("openYoutube");openLink.href="https://www.youtube.com/watch?v="+encodeURIComponent(m.youtubeId);document.getElementById("player").classList.add("active");document.getElementById("player").scrollIntoView({behavior:"smooth"});});
   card.append(poster,title,desc,btn);grid.append(card);
  });
  document.getElementById("count").textContent=visible.length+" vidéo(s)";
