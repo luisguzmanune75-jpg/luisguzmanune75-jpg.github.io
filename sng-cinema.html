@@ -18,8 +18,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 .categories{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 28px}.cat{border:1px solid var(--line);border-radius:30px;padding:10px 15px;background:#ffffff0b;color:#fff;font-weight:800;cursor:pointer}.cat.active,.cat:hover{background:linear-gradient(135deg,var(--gold),#8d6816);color:#15110a}
 .shelf{margin:30px 0}.shelf h2{color:var(--pale);font-size:1.5rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
 .card{border:1px solid var(--line);background:linear-gradient(180deg,#ffffff12,#ffffff06);border-radius:18px;padding:18px;min-height:190px;display:flex;flex-direction:column;gap:12px}
-.poster{height:105px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle,#493a18,#14131b);font-size:2.4rem}
-.card h3{margin:0;color:#fff}.card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}.status{color:var(--muted);padding:16px 0}
+.poster{height:170px;min-height:170px;overflow:hidden;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle,#493a18,#14131b);font-size:2.4rem}.poster img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.card h3{margin:0;color:#fff;line-height:1.3}.card p{min-height:54px}.card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}.status{color:var(--muted);padding:16px 0}
 .player{display:none;margin:24px 0;border:1px solid var(--line);border-radius:18px;padding:12px;background:#000}.player.active{display:block}.player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 footer{text-align:center;color:#aaa;padding:40px 0 28px;font-size:.9rem}
 @media(max-width:600px){header{align-items:flex-start;flex-direction:column}.nav a{font-size:.9rem}.hero{padding-top:38px}}
@@ -29,7 +29,7 @@ footer{text-align:center;color:#aaa;padding:40px 0 28px;font-size:.9rem}
 <div class="wrap">
 <header><a class="brand" href="./index.html">SNG PORTAL</a><nav class="nav"><a href="./index.html">Accueil</a><a href="./sng-tv.html">SNG TV</a></nav></header>
 <section class="hero"><div class="eyebrow">Votre espace cinéma</div><h1>🎬 SNG PORTAL TV</h1><p>Découvrez notre sélection de films et de bandes-annonces, classés par genre. L’accès au catalogue est gratuit pour le moment.</p></section>
-<div class="notice"><strong style="color:var(--pale)">📽️ Lecture dans SNG Portal</strong><br>Ces cinq films sont proposés en consultation via une plateforme externe qui les classe comme domaine public aux États-Unis. Attention : ce classement ne confirme pas automatiquement les droits de diffusion en France. SNG Portal fournit ici des liens vers la source, sans héberger ni intégrer les vidéos.</div>
+<div class="notice"><strong style="color:var(--pale)">📽️ Lecture dans SNG Portal</strong><br>Retrouvez ici deux bandes-annonces de cinéma sensuel : Babygirl (2024) et Emmanuelle (2024). Les vidéos sont intégrées depuis leurs chaînes officielles. Les films complets ne sont pas proposés sans autorisation de diffusion.</div>
 <div class="tools"><input id="search" type="search" placeholder="Rechercher un film ou un genre…" aria-label="Rechercher un film"><span id="count" class="status">Catalogue en préparation</span></div>
 <div class="categories" id="categories">
 <button class="cat active" data-category="all">Tout voir</button>
