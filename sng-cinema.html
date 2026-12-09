@@ -41,7 +41,7 @@ footer{text-align:center;color:#aaa;padding:40px 0 28px;font-size:.9rem}
 <button class="cat" data-category="sensual">🌹 Cinéma sensuel · 18+</button>
 </div>
 <div class="player" id="player"><iframe id="frame" title="Lecteur vidéo SNG Portal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-<section class="shelf"><h2 id="shelfTitle">🎞️ Le catalogue arrive bientôt</h2><div class="grid" id="movieGrid"></div><p class="status" id="empty">Les catégories sont prêtes. Les premiers films et bandes-annonces autorisés seront ajoutés ici prochainement.</p></section>
+<section class="shelf"><h2 id="shelfTitle">🎞️ Le catalogue arrive bientôt</h2><div class="grid" id="movieGrid"></div><p class="status" id="empty">Sélection de films récents et de bandes-annonces officielles. La disponibilité des films complets dépend des plateformes et des droits en France.</p></section>
 <footer>© SNG Portal — Catalogue gratuit · Films et vidéos diffusés avec autorisation.</footer>
 </div>
 <script>
@@ -56,11 +56,11 @@ const shelves=[
 // Ajouter ici uniquement des vidéos dont SNG Portal possède les droits ou l'autorisation d'intégration.
 // Exemple : {title:"Titre",category:"romance",description:"Résumé",youtubeId:"ID_VIDEO",kind:"Bande-annonce officielle"}
 const movies=[
- {title:"Camille (1921)",category:"romance",description:"Drame romantique muet avec Alla Nazimova et Rudolph Valentino. Consultation sur SoapBox / Internet Archive.",externalUrl:"https://stream.soapbox.community/watch?id=Camille1921&src=ia",kind:"Ouvrir la source"},
- {title:"The Blot (1921)",category:"romance",description:"Drame muet de Lois Weber autour d’une famille confrontée aux difficultés financières.",externalUrl:"https://stream.soapbox.community/watch?id=silent-the-blot&src=ia",kind:"Ouvrir la source"},
- {title:"The Conquering Power (1921)",category:"romance",description:"Drame romantique réalisé par Rex Ingram.",externalUrl:"https://stream.soapbox.community/watch?id=TheConqueringPower&src=ia",kind:"Ouvrir la source"},
- {title:"Phantom (1922)",category:"romance",description:"Film muet allemand mêlant drame, obsession et romance.",externalUrl:"https://stream.soapbox.community/watch?id=silent-phantom&src=ia",kind:"Ouvrir la source"},
- {title:"The Toll of the Sea (1922)",category:"romance",description:"Mélodrame romantique de 1922.",externalUrl:"https://stream.soapbox.community/watch?id=TheTollOfTheSeanovember261922&src=ia",kind:"Ouvrir la source"}
+ {title:"Babygirl (2024)",category:"sensual",description:"Thriller érotique avec Nicole Kidman. Bande-annonce officielle du studio A24.",youtubeId:"-8Sx6U6Ou0Q",kind:"Voir la bande-annonce · 18+"},
+ {title:"Emmanuelle (2024)",category:"sensual",description:"Drame érotique français réalisé par Audrey Diwan. Bande-annonce présentée par Unifrance.",externalUrl:"https://en.unifrance.org/movie/58134/emmanuelle",kind:"Voir la bande-annonce · 18+"},
+ {title:"La petite vadrouille (2024)",category:"comedy",description:"Comédie française autour d’une escapade en bateau et d’un projet de séduction. Film proposé sur ARTE selon disponibilité.",externalUrl:"https://www.arte.tv/fr/videos/cinema/",kind:"Voir sur ARTE"},
+ {title:"Leonora dans la lumière du matin (2025)",category:"romance",description:"Récit biographique autour de la rencontre passionnée entre Leonora Carrington et Max Ernst. Disponibilité ARTE à vérifier.",externalUrl:"https://www.arte.tv/fr/videos/cinema/",kind:"Voir sur ARTE"},
+ {title:"When We Were Sisters (2024)",category:"drama",description:"Drame sur les liens qui se nouent dans une famille recomposée. Disponibilité ARTE à vérifier.",externalUrl:"https://www.arte.tv/fr/videos/cinema/",kind:"Voir sur ARTE"}
 ];
 let selected="all";
 const grid=document.getElementById("movieGrid"),empty=document.getElementById("empty"),search=document.getElementById("search");
