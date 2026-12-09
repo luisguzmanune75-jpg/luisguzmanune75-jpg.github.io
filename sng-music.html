@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SNG Music : découvrez et écoutez des musiques du monde entier grâce aux plateformes officielles.">
+<meta name="theme-color" content="#090a12">
+<title>SNG MUSIC — Musique du monde</title>
+<style>
+:root{--bg:#090a12;--panel:#17172a;--gold:#d4af37;--pale:#f5df91;--muted:#c8c4b8;--line:rgba(212,175,55,.3)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#302512 0,transparent 30%),linear-gradient(145deg,#080910,#17172a);color:#fff;font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.08em;color:var(--pale);font-size:1.2rem}.nav{display:flex;gap:9px;flex-wrap:wrap}.nav a{border:1px solid var(--line);padding:10px 14px;border-radius:30px;background:#ffffff0b;font-weight:700}
+.hero{text-align:center;padding:56px 0 28px}.eyebrow{color:var(--pale);font-size:.8rem;font-weight:900;letter-spacing:.2em}.hero h1{font-size:clamp(2.6rem,8vw,5rem);margin:14px 0}.hero p{max-width:760px;margin:auto;color:var(--muted);line-height:1.7}
+.notice{margin:22px 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#ffffff0a;color:var(--muted);line-height:1.6}
+.search{width:100%;padding:15px 18px;margin:12px 0 22px;border-radius:30px;border:1px solid var(--line);background:#ffffff10;color:white;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0 36px}
+.card{padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#ffffff12,#ffffff06);display:flex;flex-direction:column;gap:10px;min-height:190px}
+.flag{font-size:2rem}.card h2{margin:0;color:var(--pale);font-size:1.2rem}.card p{margin:0;color:var(--muted);line-height:1.5;flex:1}
+.listen{display:inline-block;text-align:center;padding:12px 16px;border-radius:25px;background:linear-gradient(135deg,#f5df91,#b88b20);color:#17120a;font-weight:900}
+.providers{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0 40px}.providers a{padding:13px 18px;border:1px solid var(--line);border-radius:25px;background:#ffffff0b;font-weight:800}
+footer{text-align:center;color:#aaa;padding:28px 0 40px;font-size:.9rem}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.hero{padding-top:38px}}
+</style></head>
+<body><div class="wrap">
+<header><a class="brand" href="./index.html">SNG PORTAL</a><nav class="nav"><a href="./index.html">Accueil</a><a href="./sng-cinema.html">🎬 SNG PORTAL TV</a></nav></header>
+<section class="hero"><div class="eyebrow">LE SON DU MONDE ENTIER</div><h1>🌍 SNG MUSIC</h1><p>Retrouvez vos styles préférés : musique latine, française, africaine, américaine, asiatique et bien plus encore. Choisissez un genre et lancez l’écoute sur une plateforme musicale officielle.</p></section>
+<div class="notice"><strong style="color:var(--pale)">🎧 Écoute gratuite</strong><br>Les boutons ouvrent une recherche musicale sur YouTube Music. L’écoute est proposée par la plateforme, avec ses propres conditions, publicités et restrictions éventuelles. SNG Portal ne stocke ni ne republie les chansons protégées.</div>
+<input class="search" id="search" type="search" placeholder="Rechercher un style ou un pays…" aria-label="Rechercher une catégorie musicale">
+<section class="grid" id="genres">
+<article class="card" data-terms="bachata merengue dembow republica dominicana dominicaine"><div class="flag">🇩🇴</div><h2>République dominicaine</h2><p>Bachata, merengue, dembow et musique tropicale.</p><a class="listen" href="https://music.youtube.com/search?q=bachata+merengue+dembow" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="france français variété pop rap"><div class="flag">🇫🇷</div><h2>France</h2><p>Variété française, pop, rap et chansons populaires.</p><a class="listen" href="https://music.youtube.com/search?q=musique+francaise+hits" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="espagne espagnol flamenco pop latino"><div class="flag">🇪🇸</div><h2>Espagne</h2><p>Pop espagnole, flamenco et rythmes latins.</p><a class="listen" href="https://music.youtube.com/search?q=musica+espanola+hits" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="mexique mexicana ranchera regional"><div class="flag">🇲🇽</div><h2>Mexique</h2><p>Ranchera, mariachi, pop mexicaine et musique régionale.</p><a class="listen" href="https://music.youtube.com/search?q=musica+mexicana+hits" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="etats unis usa pop hip hop rap rnb"><div class="flag">🇺🇸</div><h2>États-Unis</h2><p>Pop, hip-hop, rap, R&amp;B et country.</p><a class="listen" href="https://music.youtube.com/search?q=US+top+hits+pop+hip+hop" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="bresil brasil samba funk sertanejo"><div class="flag">🇧🇷</div><h2>Brésil</h2><p>Samba, funk brésilien, sertanejo et bossa nova.</p><a class="listen" href="https://music.youtube.com/search?q=musica+brasileira+hits" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="afrique africa afrobeat amapiano coupé décalé"><div class="flag">🌍</div><h2>Afrique</h2><p>Afrobeats, amapiano, coupé-décalé et sons africains.</p><a class="listen" href="https://music.youtube.com/search?q=afrobeats+amapiano+hits" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="asie korea kpop japon jpop indien bollywood"><div class="flag">🌏</div><h2>Asie</h2><p>K-pop, J-pop, Bollywood et musiques asiatiques.</p><a class="listen" href="https://music.youtube.com/search?q=asian+music+Kpop+Jpop+Bollywood" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="italie italiana pop"><div class="flag">🇮🇹</div><h2>Italie</h2><p>Pop italienne, classiques et chansons romantiques.</p><a class="listen" href="https://music.youtube.com/search?q=musica+italiana+hits" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="portugal lusophone fado"><div class="flag">🇵🇹</div><h2>Portugal</h2><p>Pop portugaise, fado et musique lusophone.</p><a class="listen" href="https://music.youtube.com/search?q=musica+portuguesa+hits" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="romantique love slow chansons amour"><div class="flag">❤️</div><h2>Romantique</h2><p>Chansons d’amour, slows et grandes ballades du monde.</p><a class="listen" href="https://music.youtube.com/search?q=romantic+love+songs+playlist" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+<article class="card" data-terms="dance electro house techno"><div class="flag">🎧</div><h2>Dance &amp; électro</h2><p>House, dance, techno et hits pour faire la fête.</p><a class="listen" href="https://music.youtube.com/search?q=electronic+dance+music+playlist" target="_blank" rel="noopener noreferrer">▶ Écouter</a></article>
+</section>
+<h2 style="text-align:center;color:var(--pale)">Écouter aussi sur</h2><div class="providers"><a href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube Music</a><a href="https://www.deezer.com/" target="_blank" rel="noopener noreferrer">Deezer</a><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Spotify</a></div>
+<footer>© SNG Portal — SNG MUSIC · Les chansons restent hébergées par leurs plateformes et ayants droit.</footer>
+</div>
+<script>
+const input=document.getElementById('search');const cards=[...document.querySelectorAll('.card')];
+input.addEventListener('input',()=>{const q=input.value.trim().toLocaleLowerCase();cards.forEach(card=>{card.hidden=!((card.dataset.terms+' '+card.innerText).toLocaleLowerCase().includes(q));});});
+</script></body></html>
