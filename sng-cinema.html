@@ -29,7 +29,7 @@ footer{text-align:center;color:#aaa;padding:40px 0 28px;font-size:.9rem}
 <div class="wrap">
 <header><a class="brand" href="./index.html">SNG PORTAL</a><nav class="nav"><a href="./index.html">Accueil</a><a href="./sng-tv.html">SNG TV</a></nav></header>
 <section class="hero"><div class="eyebrow">Votre espace cinéma</div><h1>🎬 SNG PORTAL TV</h1><p>Découvrez notre sélection de films et de bandes-annonces, classés par genre. L’accès au catalogue est gratuit pour le moment.</p></section>
-<div class="notice"><strong style="color:var(--pale)">📽️ Lecture dans SNG Portal</strong><br>Les films seront ajoutés ici uniquement avec une autorisation de diffusion, une licence adaptée ou lorsqu’ils sont légalement disponibles gratuitement. Les bandes-annonces seront intégrées depuis les chaînes officielles.</div>
+<div class="notice"><strong style="color:var(--pale)">📽️ Lecture dans SNG Portal</strong><br>Ces cinq films sont proposés en consultation via une plateforme externe qui les classe comme domaine public aux États-Unis. Attention : ce classement ne confirme pas automatiquement les droits de diffusion en France. SNG Portal fournit ici des liens vers la source, sans héberger ni intégrer les vidéos.</div>
 <div class="tools"><input id="search" type="search" placeholder="Rechercher un film ou un genre…" aria-label="Rechercher un film"><span id="count" class="status">Catalogue en préparation</span></div>
 <div class="categories" id="categories">
 <button class="cat active" data-category="all">Tout voir</button>
@@ -55,7 +55,13 @@ const shelves=[
 ];
 // Ajouter ici uniquement des vidéos dont SNG Portal possède les droits ou l'autorisation d'intégration.
 // Exemple : {title:"Titre",category:"romance",description:"Résumé",youtubeId:"ID_VIDEO",kind:"Bande-annonce officielle"}
-const movies=[];
+const movies=[
+ {title:"Camille (1921)",category:"romance",description:"Drame romantique muet avec Alla Nazimova et Rudolph Valentino. Consultation sur SoapBox / Internet Archive.",externalUrl:"https://stream.soapbox.community/watch?id=Camille1921&src=ia",kind:"Ouvrir la source"},
+ {title:"The Blot (1921)",category:"romance",description:"Drame muet de Lois Weber autour d’une famille confrontée aux difficultés financières.",externalUrl:"https://stream.soapbox.community/watch?id=silent-the-blot&src=ia",kind:"Ouvrir la source"},
+ {title:"The Conquering Power (1921)",category:"romance",description:"Drame romantique réalisé par Rex Ingram.",externalUrl:"https://stream.soapbox.community/watch?id=TheConqueringPower&src=ia",kind:"Ouvrir la source"},
+ {title:"Phantom (1922)",category:"romance",description:"Film muet allemand mêlant drame, obsession et romance.",externalUrl:"https://stream.soapbox.community/watch?id=silent-phantom&src=ia",kind:"Ouvrir la source"},
+ {title:"The Toll of the Sea (1922)",category:"romance",description:"Mélodrame romantique de 1922.",externalUrl:"https://stream.soapbox.community/watch?id=TheTollOfTheSeanovember261922&src=ia",kind:"Ouvrir la source"}
+];
 let selected="all";
 const grid=document.getElementById("movieGrid"),empty=document.getElementById("empty"),search=document.getElementById("search");
 function render(){
@@ -68,7 +74,7 @@ function render(){
   const title=document.createElement("h3");title.textContent=m.title;
   const desc=document.createElement("p");desc.textContent=m.description||"";
   const btn=document.createElement("button");btn.className="cat";btn.textContent="▶ "+(m.kind||"Voir");
-  btn.addEventListener("click",()=>{if(!m.youtubeId)return;const frame=document.getElementById("frame");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(m.youtubeId);document.getElementById("player").classList.add("active");document.getElementById("player").scrollIntoView({behavior:"smooth"});});
+  btn.addEventListener("click",()=>{if(m.externalUrl){window.open(m.externalUrl,"_blank","noopener,noreferrer");return;}if(!m.youtubeId)return;const frame=document.getElementById("frame");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(m.youtubeId);document.getElementById("player").classList.add("active");document.getElementById("player").scrollIntoView({behavior:"smooth"});});
   card.append(poster,title,desc,btn);grid.append(card);
  });
  document.getElementById("count").textContent=visible.length+" vidéo(s)";
