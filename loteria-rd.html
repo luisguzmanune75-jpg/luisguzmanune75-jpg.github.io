@@ -213,42 +213,74 @@
   async function loadNewYork() {
     const jobs = [
       (async () => {
-        const d = await fetchLatest(nySources.lotto.url);
+        const rows = await fetchRows(nySources.lotto.url,30);
+        const d = rows[0];
+        const history = historyBlock(rows,row => historyLine(row.draw_date,[
+          {label:"Ganadores",numbers:parseNums(row.winning_numbers)},
+          {label:"Bono",numbers:row.bonus ? [row.bonus] : []}
+        ]));
         return nyCard("New York Lotto",d.draw_date,[
           {label:"Números ganadores",numbers:parseNums(d.winning_numbers)},
           {label:"Bono",numbers:d.bonus ? [d.bonus] : []}
-        ],nySources.lotto.url);
+        ],nySources.lotto.url,history);
       })(),
       (async () => {
-        const d = await fetchLatest(nySources.daily.url);
+        const rows = await fetchRows(nySources.daily.url,30);
+        const d = rows[0];
+        const pick3History = historyBlock(rows,row => historyLine(row.draw_date,[
+          {label:"Pick 3 · Mediodía",numbers:row.midday_daily ? [row.midday_daily] : []},
+          {label:"Pick 3 · Noche",numbers:row.evening_daily ? [row.evening_daily] : []}
+        ]));
+        const pick4History = historyBlock(rows,row => historyLine(row.draw_date,[
+          {label:"Pick 4 · Mediodía",numbers:row.midday_win_4 ? [row.midday_win_4] : []},
+          {label:"Pick 4 · Noche",numbers:row.evening_win_4 ? [row.evening_win_4] : []}
+        ]));
         return [
-          nyCard("Pick 3 · Mediodía",d.draw_date,[{label:"Número ganador",numbers:d.midday_daily ? [d.midday_daily] : []}],nySources.daily.url),
-          nyCard("Pick 3 · Noche",d.draw_date,[{label:"Número ganador",numbers:d.evening_daily ? [d.evening_daily] : []}],nySources.daily.url),
-          nyCard("Pick 4 / Win 4 · Mediodía",d.draw_date,[{label:"Número ganador",numbers:d.midday_win_4 ? [d.midday_win_4] : []}],nySources.daily.url),
-          nyCard("Pick 4 / Win 4 · Noche",d.draw_date,[{label:"Número ganador",numbers:d.evening_win_4 ? [d.evening_win_4] : []}],nySources.daily.url)
+          nyCard("Pick 3 · Mediodía",d.draw_date,[{label:"Número ganador",numbers:d.midday_daily ? [d.midday_daily] : []}],nySources.daily.url,pick3History),
+          nyCard("Pick 3 · Noche",d.draw_date,[{label:"Número ganador",numbers:d.evening_daily ? [d.evening_daily] : []}],nySources.daily.url,pick3History),
+          nyCard("Pick 4 / Win 4 · Mediodía",d.draw_date,[{label:"Número ganador",numbers:d.midday_win_4 ? [d.midday_win_4] : []}],nySources.daily.url,pick4History),
+          nyCard("Pick 4 / Win 4 · Noche",d.draw_date,[{label:"Número ganador",numbers:d.evening_win_4 ? [d.evening_win_4] : []}],nySources.daily.url,pick4History)
         ];
       })(),
       (async () => {
-        const d = await fetchLatest(nySources.take5.url);
+        const rows = await fetchRows(nySources.take5.url,30);
+        const d = rows[0];
+        const history = historyBlock(rows,row => historyLine(row.draw_date,[
+          {label:"Mediodía",numbers:parseNums(row.midday_winning_numbers)},
+          {label:"Noche",numbers:parseNums(row.evening_winning_numbers)}
+        ]));
         return nyCard("Take 5",d.draw_date,[
           {label:"Mediodía",numbers:parseNums(d.midday_winning_numbers)},
           {label:"Noche",numbers:parseNums(d.evening_winning_numbers)}
-        ],nySources.take5.url);
+        ],nySources.take5.url,history);
       })(),
       (async () => {
-        const d = await fetchLatest(nySources.mega.url);
+        const rows = await fetchRows(nySources.mega.url,30);
+        const d = rows[0];
+        const history = historyBlock(rows,row => historyLine(row.draw_date,[
+          {label:"Ganadores",numbers:parseNums(row.winning_numbers)},
+          {label:"Mega Ball",numbers:row.mega_ball ? [row.mega_ball] : []}
+        ]));
         return nyCard("Mega Millions",d.draw_date,[
           {label:"Números ganadores",numbers:parseNums(d.winning_numbers)},
           {label:"Mega Ball",numbers:d.mega_ball ? [d.mega_ball] : []}
-        ],nySources.mega.url);
+        ],nySources.mega.url,history);
       })(),
       (async () => {
-        const d = await fetchLatest(nySources.powerball.url);
+        const rows = await fetchRows(nySources.powerball.url,30);
+        const d = rows[0];
+        const history = historyBlock(rows,row => {
+          const nums = parseNums(row.winning_numbers);
+          return historyLine(row.draw_date,[
+            {label:"Ganadores",numbers:nums.slice(0,5)},
+            {label:"Powerball",numbers:nums.slice(5,6)}
+          ]);
+        });
         const nums = parseNums(d.winning_numbers);
         return nyCard("Powerball",d.draw_date,[
           {label:"Números ganadores",numbers:nums.slice(0,5)},
           {label:"Powerball",numbers:nums.slice(5,6)}
-        ],nySources.powerball.url);
+        ],nySources.powerball.url,history);
       })()
     ];
     const results = await Promise.allSettled(jobs);
