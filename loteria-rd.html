@@ -1,368 +1,128 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <meta name="description" content="Résultats Lotería RD en direct sur SNG Portal avec suivi des tirages et affichage clair." />
-<title>SNG Lotería RD en Directo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resultados de loterías dominicanas en SNG Portal. Consulta automática de resultados publicados.">
+  <meta name="theme-color" content="#080d18">
+  <title>SNG LOTERÍA RD 🔥</title>
   <style>
-    :root {
-      --panel: #0b1220;
-      --text: #ffffff;
-      --accent: #ff2d55;
-      --line: rgba(255, 255, 255, 0.1);
-      --max: 1080px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 10% 20%, rgba(255, 45, 85, 0.2), transparent 40%),
-        radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.16), transparent 36%),
-        linear-gradient(180deg, #040815, #081125 60%, #050b18);
-      min-height: 100vh;
-    }
-
-    .page-wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 24px 18px 48px;
-    }
-
-    .sng-header {
-      background: rgba(8, 13, 24, 0.86);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      backdrop-filter: blur(8px);
-    }
-
-    .sng-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-    }
-
-    .sng-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #243654, #121f38);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 14px;
-    }
-
-    .sng-title {
-      font-size: clamp(24px, 4vw, 38px);
-      margin: 0;
-      line-height: 1;
-    }
-
-    .live-status {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      text-align: right;
-      font-weight: 700;
-    }
-
-    .live-status strong {
-      color: var(--accent);
-      letter-spacing: 0.04em;
-    }
-
-    .sng-loteria-rd{
-      background: var(--panel);
-      color: #fff;
-      padding: 25px;
-      border-radius: 20px;
-      font-family: Arial, sans-serif;
-      border: 1px solid var(--line);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
-    }
-
-    .sng-loteria-rd h1 {
-      margin-top: 0;
-      margin-bottom: 8px;
-      font-size: clamp(28px, 4.8vw, 48px);
-    }
-
-    .live{
-      color:#ff2d55;
-      font-weight:800;
-      margin:8px 0 6px;
-      animation:blink 1s infinite;
-    }
-
-    .last-update{
-      color:#cbd5e1;
-      font-size:14px;
-      margin-bottom:18px;
-    }
-
-    @keyframes blink{
-      0%{opacity:1;}
-      50%{opacity:.35;}
-      100%{opacity:1;}
-    }
-
-    .lottery-grid{
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-      gap: 15px;
-    }
-
-    .lottery-card{
-      background: #111a2e;
-      padding: 15px;
-      border-radius: 15px;
-      text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition:transform .25s ease, box-shadow .25s ease;
-      box-shadow:0 8px 20px rgba(0,0,0,.18);
-    }
-
-    .lottery-card:hover {
-      transform: translateY(-4px);
-      box-shadow:0 14px 30px rgba(0,0,0,.28);
-      border-color: rgba(245, 158, 11, 0.58);
-    }
-
-    .lottery-card h2 {
-      margin: 0 0 10px;
-      font-size: 20px;
-    }
-
-    .numbers span{
-      background: #fff;
-      color: #000;
-      padding: 10px;
-      margin: 5px;
-      border-radius: 50%;
-      font-weight: bold;
-      display: inline-block;
-      min-width: 42px;
-    }
-
-
-    .btn-home{
-      display:inline-block;
-      margin: 0 0 16px;
-      background: rgba(255,255,255,0.08);
-      color:#fff;
-      border:1px solid rgba(255,255,255,0.2);
-      padding:10px 14px;
-      border-radius:10px;
-      text-decoration:none;
-      font-weight:700;
-    }
-
-    .btn-home:hover{
-      background: rgba(255,255,255,0.14);
-    }
-    .btn-play{
-      display: block;
-      margin-top: 20px;
-      text-align: center;
-      background: #f59e0b;
-      color: #000;
-      padding: 15px;
-      border-radius: 12px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .monetizacion {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      gap: 10px;
-    }
-
-    .money-link {
-      display: block;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-weight: 700;
-      color: #fff;
-      text-decoration: none;
-    }
-
-    .btn-play,
-    .money-link,
-    .result-link{
-      cursor:pointer;
-    }
+    :root{color-scheme:dark;--bg:#070d19;--panel:#0d1729;--card:#121e33;--gold:#f5a400;--text:#fff;--muted:#b9c4d5;--line:#26344b}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 10%,#35132a 0,transparent 34%),radial-gradient(circle at 90% 5%,#30210b 0,transparent 30%),linear-gradient(180deg,#070b16,#091326);font-family:Arial,sans-serif;color:var(--text)}
+    .wrap{max-width:1120px;margin:auto;padding:18px 14px 42px}
+    header,.panel{background:rgba(9,16,30,.96);border:1px solid var(--line);border-radius:18px}
+    header{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:clamp(19px,4vw,27px);font-weight:800}
+    .logo{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#182943;border:1px solid #53627a;font-size:12px}
+    .head-status{text-align:right;font-size:12px;color:var(--muted);line-height:1.6}
+    .head-status strong{display:block;color:#62d69b}
+    .panel{padding:clamp(14px,3vw,24px)}
+    .home{display:inline-block;color:#fff;text-decoration:none;background:#202c40;border:1px solid #3b4b63;padding:9px 12px;border-radius:9px;font-size:13px;font-weight:bold;margin-bottom:15px}
+    h1{font-size:clamp(22px,4vw,30px);margin:0 0 8px}
+    .intro{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 10px}
+    .update{font-size:12px;color:#c5cfdd;margin:12px 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .card{background:linear-gradient(145deg,#15223a,#10192b);border:1px solid #273650;border-radius:14px;padding:15px;min-width:0}
+    .card h2{font-size:16px;margin:0 0 12px;min-height:19px}
+    .balls{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+    .ball{width:39px;height:39px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:800;font-size:14px}
+    .ball.bonus{background:linear-gradient(135deg,#ffe28a,#f3a000)}
+    .date{font-size:12px;color:#cbd5e1;margin:0 0 8px}
+    .state{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:20px;padding:5px 8px;background:#183c32;color:#9cf0c8}
+    .state.pending{background:#3a2d18;color:#ffd98b}
+    .detail{display:inline-block;margin-top:10px;color:#ffd16b;font-size:12px;text-decoration:none}
+    .empty{color:#d3dbea;font-size:13px;line-height:1.5}
+    .actions{display:grid;gap:9px;margin-top:18px}
+    .action{display:block;text-align:center;padding:13px;border-radius:10px;background:var(--gold);color:#171006;text-decoration:none;font-weight:800}
+    .action.secondary{background:#1b273b;color:#fff;border:1px solid #34445d}
+    .foot{font-size:11px;line-height:1.55;color:#aab6c8;margin-top:18px}
+    .foot a{color:#ffd16b}
+    @media(max-width:480px){.wrap{padding:10px 9px 30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:11px}.card h2{font-size:14px}.ball{width:33px;height:33px;font-size:12px}.head-status{text-align:left}}
+    @media(max-width:350px){.grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <main class="page-wrap">
-    <header class="sng-header">
-      <div class="sng-brand">
-        <div class="sng-logo">SNG</div>
-        <h1 class="sng-title">SNG LOTERÍA RD 🔥</h1>
-      </div>
-      <div class="live-status">
-        <strong>● EN DIRECTO</strong>
-        <span>Resultados del 08/04/2026 actualizados</span>
-      </div>
-    </header>
-
-    <section class="sng-loteria-rd">
-      <a class="btn-home" href="index.html">⬅ Retour à l'accueil</a>
-      <h2>🇩🇴 SNG Lotería RD en Directo · 08/04/2026</h2>
-      <p class="live">● EN DIRECT</p>
-      <p class="last-update">🕒 Dernière mise à jour : --</p>
-
-      <div class="lottery-grid">
-        <div class="lottery-card">
-          <h2>Lotería Nacional</h2>
-          <div class="numbers"><span>58</span><span>66</span><span>25</span></div>
-          <p>Último sorteo (07-04)</p>
-        </div>
-
-        <div class="lottery-card">
-          <h2>Leidsa (Quiniela)</h2>
-          <div class="numbers"><span>74</span><span>84</span><span>60</span></div>
-          <p>Último sorteo (07-04)</p>
-        </div>
-
-        <div class="lottery-card">
-          <h2>Loteka (Quiniela)</h2>
-          <div class="numbers"><span>18</span><span>54</span><span>10</span></div>
-          <p>Último sorteo (07-04)</p>
-        </div>
-
-        <div class="lottery-card">
-          <h2>La Primera Día</h2>
-          <div class="numbers"><span>38</span><span>54</span><span>19</span></div>
-          <p>Hoy (08-04)</p>
-        </div>
-
-        <div class="lottery-card">
-          <h2>Real (Quiniela)</h2>
-          <div class="numbers"><span>17</span><span>78</span><span>37</span></div>
-          <p>Último sorteo (07-04)</p>
-        </div>
-
-        <div class="lottery-card">
-          <h2>LoteDom</h2>
-          <div class="numbers"><span>48</span><span>40</span><span>15</span></div>
-          <p>Hoy (08-04)</p>
-        </div>
-
-        <div class="lottery-card">
-          <h2>La Suerte MD</h2>
-          <div class="numbers"><span>20</span><span>86</span><span>87</span></div>
-          <p>Hoy (08-04)</p>
-        </div>
-
-        <div class="lottery-card">
-          <h2>King Lottery 12:30</h2>
-          <div class="numbers"><span>66</span><span>62</span><span>80</span></div>
-          <p>Hoy (08-04)</p>
-        </div>
-
-        <div class="lottery-card">
-          <h2>Anguila 10:00 AM</h2>
-          <div class="numbers"><span>74</span><span>00</span><span>93</span></div>
-          <p>Hoy (08-04)</p>
-        </div>
-      </div>
-
-      <a href="https://www.conectate.com.do/loterias/" target="_blank" class="btn-play">
-💰 Ver resultados completos
-</a>
-
-      <div class="monetizacion">
-        <a href="https://www.conectate.com.do/loterias/" target="_blank" class="money-link">
-💰 Jouer maintenant
-</a>
-
-        <a href="https://www.conectate.com.do/loterias/" target="_blank" class="money-link result-link">
-📊 Voir résultats complets
-</a>
-
-        <a href="https://www.conectate.com.do/loterias/" target="_blank" class="money-link">
-🚀 Offre sponsorisée
-</a>
-      </div>
-    </section>
-  </main>
-
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const liveEl = document.querySelector(".live");
-  const updateEl = document.querySelector(".last-update");
-  const resultButtons = document.querySelectorAll(".btn-play, .money-link, .result-link");
-
-  function formatDateFR(date) {
-    const jours = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-    const mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-    const jour = jours[date.getDay()];
-    const numero = String(date.getDate()).padStart(2, "0");
-    const moisNom = mois[date.getMonth()];
-    const annee = date.getFullYear();
-    const heures = String(date.getHours()).padStart(2, "0");
-    const minutes = String(date.getMinutes()).padStart(2, "0");
-    return `${jour} ${numero} ${moisNom} ${annee} à ${heures}:${minutes}`;
+<main class="wrap">
+  <header>
+    <div class="brand"><div class="logo">SNG</div><span>SNG LOTERÍA RD 🔥</span></div>
+    <div class="head-status"><strong>● ACTUALIZACIÓN AUTOMÁTICA</strong><span id="connection">Conectando con resultados…</span></div>
+  </header>
+  <section class="panel">
+    <a class="home" href="index.html">⬅ Volver al inicio</a>
+    <h1>🇩🇴 Resultados de loterías</h1>
+    <p class="intro">Consulta los últimos sorteos publicados. Los números se cargan automáticamente desde una fuente externa.</p>
+    <p class="update" id="last-update" aria-live="polite">Consultando resultados…</p>
+    <div class="grid" id="lottery-grid">
+      <article class="card"><p class="empty">Cargando resultados…</p></article>
+    </div>
+    <div class="actions">
+      <a class="action" href="https://rdlotto.com/" target="_blank" rel="noopener noreferrer">📊 Ver todos los resultados</a>
+      <a class="action secondary" href="https://www.conectate.com.do/loterias/" target="_blank" rel="noopener noreferrer">Consultar Conéctate Loterías</a>
+    </div>
+    <p class="foot">SNG Portal es un sitio informativo independiente. Los resultados pueden tener retrasos o correcciones; confirma siempre los números con el operador oficial antes de reclamar un premio. Fuente de datos: <a href="https://rdlotto.com/" target="_blank" rel="noopener noreferrer">RDLotto</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const API = "https://rdlotto.com/api/v1/latest";
+  const REFRESH_MS = 120000;
+  const games = [
+    {title:"Lotería Nacional", ids:["nacional-noche","gana-mas"]},
+    {title:"Leidsa (Quiniela)", ids:["leidsa-quiniela-pale"]},
+    {title:"Loteka (Quiniela)", ids:["quiniela-loteka","loteka-tarde"]},
+    {title:"La Primera", ids:["la-primera-quiniela"]},
+    {title:"Real (Quiniela)", ids:["quiniela-real"]},
+    {title:"LoteDom", ids:["lotedom-quiniela"]},
+    {title:"La Suerte", ids:["la-suerte-quiniela"]},
+    {title:"King Lottery", ids:["king-lottery-quiniela"]},
+    {title:"Anguila (Mañana)", ids:["anguila-manana"]}
+  ];
+  const grid = document.getElementById("lottery-grid");
+  const updateEl = document.getElementById("last-update");
+  const connectionEl = document.getElementById("connection");
+  const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const fmtDate = value => {
+    if (!value) return "Fecha no indicada";
+    const d = new Date(value + "T12:00:00");
+    return Number.isNaN(d.getTime()) ? safe(value) : d.toLocaleDateString("es-DO",{day:"2-digit",month:"2-digit",year:"numeric"});
+  };
+  function render(draws) {
+    grid.innerHTML = games.map(game => {
+      const matches = draws.filter(d => game.ids.includes(d.game)).sort((a,b) => (b.date||"").localeCompare(a.date||""));
+      const draw = matches[0];
+      if (!draw || !Array.isArray(draw.numbers) || !draw.numbers.length) {
+        return '<article class="card"><h2>'+safe(game.title)+'</h2><p class="empty">Todavía no hay un resultado publicado para este sorteo.</p></article>';
+      }
+      const nums = draw.numbers.map(n => '<span class="ball">'+safe(n)+'</span>').join("");
+      const bonus = (draw.bonus || []).map(n => '<span class="ball bonus">'+safe(n)+'</span>').join("");
+      const verified = draw.status === "verified";
+      const label = verified ? "RESULTADO VERIFICADO" : "RESULTADO PROVISIONAL";
+      return '<article class="card"><h2>'+safe(game.title)+'</h2><div class="balls">'+nums+bonus+'</div><p class="date">Sorteo: '+fmtDate(draw.date)+' · '+safe(draw.time || "")+'</p><span class="state '+(verified?"":"pending")+'">'+label+'</span><br><a class="detail" href="'+safe(draw.url || "https://rdlotto.com/")+'" target="_blank" rel="noopener noreferrer">Ver detalle del sorteo ↗</a></article>';
+    }).join("");
   }
-
-  function updateClock() {
-    const now = new Date();
-
-    if (liveEl) {
-      liveEl.textContent = "● EN DIRECT";
-    }
-
-    if (updateEl) {
-      updateEl.textContent = "🕒 Dernière mise à jour : " + formatDateFR(now);
+  async function loadResults() {
+    connectionEl.textContent = "Actualizando…";
+    try {
+      const response = await fetch(API,{cache:"no-store"});
+      if (!response.ok) throw new Error("HTTP "+response.status);
+      const data = await response.json();
+      if (!Array.isArray(data.draws)) throw new Error("Formato de datos no reconocido");
+      render(data.draws);
+      const now = new Date();
+      updateEl.textContent = "Última consulta: " + now.toLocaleString("es-DO",{dateStyle:"medium",timeStyle:"short"});
+      connectionEl.textContent = "Conectado · próxima consulta automática";
+    } catch (error) {
+      connectionEl.textContent = "No se pudo actualizar";
+      updateEl.textContent = "No se pudo consultar la fuente. Vuelve a intentarlo en unos minutos.";
+      if (!grid.children.length || grid.textContent.includes("Cargando")) {
+        grid.innerHTML = '<article class="card"><p class="empty">No fue posible cargar los resultados ahora. Comprueba tu conexión o abre la fuente externa.</p><a class="detail" href="https://rdlotto.com/" target="_blank" rel="noopener noreferrer">Abrir RDLotto ↗</a></article>';
+      }
     }
   }
-
-  updateClock();
-  setInterval(updateClock, 60000);
-
-  resultButtons.forEach(btn => {
-    btn.setAttribute("href", "https://www.conectate.com.do/loterias/");
-    btn.setAttribute("target", "_blank");
-    btn.setAttribute("rel", "noopener noreferrer");
-  });
-
-  const cards = document.querySelectorAll(".lottery-card");
-  cards.forEach(card => {
-    card.style.cursor = "pointer";
-
-    card.addEventListener("mouseenter", function () {
-      card.style.transform = "translateY(-4px)";
-    });
-
-    card.addEventListener("mouseleave", function () {
-      card.style.transform = "translateY(0)";
-    });
-
-    card.addEventListener("click", function () {
-      window.open("https://www.conectate.com.do/loterias/", "_blank");
-    });
-  });
-});
-  </script>
+  loadResults();
+  setInterval(loadResults, REFRESH_MS);
+})();
+</script>
 </body>
 </html>
