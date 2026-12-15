@@ -25,6 +25,14 @@
     .update{font-size:12px;color:#c5cfdd;margin:12px 0 18px}
     .section-title{font-size:20px;margin:26px 0 12px;color:#ffd16b}
     .draw-subtitle{font-size:12px;font-weight:800;color:#52647a;margin:2px 0 8px}
+    .ny-history{margin-top:14px;border-top:1px solid #dce3eb;padding-top:10px}
+    .ny-history summary{cursor:pointer;color:#173653;font-size:13px;font-weight:800;padding:5px 0}
+    .ny-history-list{margin-top:9px}
+    .ny-history-row{padding:9px 0;border-bottom:1px solid #e6ebf1;font-size:12px;color:#42536a}
+    .ny-history-row:last-child{border-bottom:0}
+    .ny-history-row>b{display:block;color:#26384d;margin-bottom:4px}
+    .ny-history-group{margin:3px 0;overflow-wrap:anywhere}
+    .ny-history-group strong{color:#172b45}
     .grid{display:grid;width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);gap:14px}
     #ny-lottery-grid .card{width:100%;max-width:100%;min-width:0}
     #ny-lottery-grid .card-body{width:100%;min-width:0}
@@ -161,21 +169,46 @@
   };
   const nyQuery = url => url+"?$limit=1&$order=draw_date%20DESC";
   const parseNums = value => String(value || "").trim().split(/\s+/).filter(Boolean);
-  function nyCard(title, date, groups, link) {
+  function nyCard(title, date, groups, link, history="") {
     const groupHtml = groups.filter(group => group.numbers.length).map(group =>
       '<p class="draw-subtitle">'+safe(group.label)+'</p><div class="balls">'+group.numbers.map(n => '<span class="ball">'+safe(n)+'</span>').join("")+'</div>'
     ).join("");
-    return '<article class="card"><div class="card-head"><span class="card-mark">NY</span>'+safe(title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(date)+'</span>'+groupHtml+'<span class="state">FUENTE OFICIAL · NY OPEN DATA</span><br><a class="detail" href="'+link+'" target="_blank" rel="noopener noreferrer">Ver datos oficiales ↗</a></div></article>';
+    return '<article class="card"><div class="card-head"><span class="card-mark">NY</span>'+safe(title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(date)+'</span>'+groupHtml+'<span class="state">FUENTE OFICIAL · NY OPEN DATA</span>'+history+'<br><a class="detail" href="'+link+'" target="_blank" rel="noopener noreferrer">Ver datos oficiales ↗</a></div></article>';
   }
   function nyErrorCard(title, link) {
     return '<article class="card"><div class="card-head"><span class="card-mark">NY</span>'+safe(title)+'</div><div class="card-body"><p class="empty">Este resultado no está disponible en este momento.</p><a class="detail" href="'+link+'" target="_blank" rel="noopener noreferrer">Consultar fuente oficial ↗</a></div></article>';
   }
-  async function fetchLatest(url) {
-    const response = await fetch(nyQuery(url),{cache:"no-store"});
+  async function fetchRows(url, limit=1) {
+    const query = url+"?$limit="+limit+"&$order=draw_date%20DESC";
+    const response = await fetch(query,{cache:"no-store"});
     if (!response.ok) throw new Error("HTTP "+response.status);
     const rows = await response.json();
-    if (!Array.isArray(rows) || !rows[0]) throw new Error("Sin registros");
+    if (!Array.isArray(rows) || !rows.length) throw new Error("Sin registros");
+    return rows;
+  }
+  async function fetchLatest(url) {
+    const rows = await fetchRows(url,1);
     return rows[0];
+  }
+  function isWithinSevenDays(value) {
+    const match = String(value || "").match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+    if (!match) return false;
+    const day = Date.UTC(Number(match[1]),Number(match[2])-1,Number(match[3]));
+    const today = new Date();
+    const todayUtc = Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+    const diff = (todayUtc-day)/86400000;
+    return diff >= 0 && diff < 7;
+  }
+  function historyBlock(rows, renderRow) {
+    const recent = rows.filter(row => isWithinSevenDays(row.draw_date));
+    if (!recent.length) return '<details class="ny-history"><summary>Ver historial de los últimos 7 días</summary><p class="empty">No hay sorteos anteriores disponibles en este período.</p></details>';
+    return '<details class="ny-history"><summary>Ver historial de los últimos 7 días ('+recent.length+')</summary><div class="ny-history-list">'+recent.map(renderRow).join("")+'</div></details>';
+  }
+  function historyLine(date, groups) {
+    const content = groups.filter(group => group.numbers.length).map(group =>
+      '<div class="ny-history-group"><span>'+safe(group.label)+':</span> <strong>'+group.numbers.map(safe).join(" · ")+'</strong></div>'
+    ).join("");
+    return '<div class="ny-history-row"><b>'+fmtDate(date)+'</b>'+content+'</div>';
   }
   async function loadNewYork() {
     const jobs = [
