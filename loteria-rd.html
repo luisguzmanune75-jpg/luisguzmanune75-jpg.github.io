@@ -148,12 +148,12 @@
     powerball:"d6yy-54nr"
   };
   const nyUrl = id => "https://data.ny.gov/resource/"+id+".json?$limit=1&$order=draw_date%20DESC";
-  const parseNums = value => String(value || "").trim().split(/\\s+/).filter(Boolean);
+  const parseNums = value => String(value || "").trim().split(/\s+/).filter(Boolean);
   function nyCard(title, date, groups, link) {
     const groupHtml = groups.map(group =>
       '<p class="draw-subtitle">'+safe(group.label)+'</p><div class="balls">'+group.numbers.map((n,i) => '<span class="ball '+(group.bonusIndex === i ? "bonus" : "")+'">'+safe(n)+'</span>').join("")+'</div>'
     ).join("");
-    return '<article class="card"><div class="card-head"><span class="card-mark">NY</span>'+safe(title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(date)+'</span>'+groupHtml+'<span class="state">DATOS DEL ESTADO DE NUEVA YORK</span><br><a class="detail" href="'+link+'" target="_blank" rel="noopener noreferrer">Fuente oficial de datos ↗</a></div></article>';
+    return '<article class="card"><div class="card-head"><span class="card-mark">NY</span>'+safe(title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(date)+'</span>'+groupHtml+'<span class="state">DATOS PUBLICADOS POR NY OPEN DATA</span><br><a class="detail" href="'+link+'" target="_blank" rel="noopener noreferrer">Fuente oficial de datos ↗</a></div></article>';
   }
   async function loadNewYork() {
     const entries = Object.entries(nyDatasets);
