@@ -139,7 +139,7 @@
     const raw = String(value).trim();
     // Los datos NY llegan como YYYY-MM-DDT00:00:00.000.
     // Extraemos la fecha directamente para evitar mostrar el ISO o cambios de zona horaria.
-    const match = raw.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+    const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (match) return match[3] + "/" + match[2] + "/" + match[1];
     const d = new Date(raw);
     return Number.isNaN(d.getTime()) ? safe(raw) :
