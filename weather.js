@@ -303,7 +303,8 @@ async function searchLocation(query) {
       )}&count=8&language=fr&format=json`,
     );
 
-    weatherState.results = (data.results || []).map((place) => ({
+    const normalizedQuery = query.trim().toLocaleLowerCase("fr");
+    const mappedResults = (data.results || []).map((place) => ({
       id: `${place.id || `${place.name}-${place.latitude}-${place.longitude}`}`,
       name: place.name,
       country: place.country,
@@ -313,6 +314,15 @@ async function searchLocation(query) {
       longitude: place.longitude,
       timezone: place.timezone,
     }));
+    mappedResults.sort((a, b) => {
+      const exactA = a.name.toLocaleLowerCase("fr") === normalizedQuery ? 0 : 1;
+      const exactB = b.name.toLocaleLowerCase("fr") === normalizedQuery ? 0 : 1;
+      if (exactA !== exactB) return exactA - exactB;
+      const franceA = a.country_code === "FR" ? 0 : 1;
+      const franceB = b.country_code === "FR" ? 0 : 1;
+      return franceA - franceB;
+    });
+    weatherState.results = mappedResults.slice(0, 5);
 
     weatherState.selectedPlace = weatherState.results[0] || null;
     renderSearchResults();
