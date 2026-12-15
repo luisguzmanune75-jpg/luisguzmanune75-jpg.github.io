@@ -22,12 +22,21 @@
     h1{font-size:clamp(22px,4vw,30px);margin:0 0 8px}
     .intro{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 10px}
     .update{font-size:12px;color:#c5cfdd;margin:12px 0 18px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-    .card{background:linear-gradient(145deg,#15223a,#10192b);border:1px solid #273650;border-radius:14px;padding:15px;min-width:0}
-    .card h2{font-size:16px;margin:0 0 12px;min-height:19px}
-    .balls{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-    .ball{width:39px;height:39px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:800;font-size:14px}
-    .ball.bonus{background:linear-gradient(135deg,#ffe28a,#f3a000)}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    .card{background:#fff;color:#1c2938;border:1px solid #d5dce5;border-radius:13px;padding:0;min-width:0;overflow:hidden;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+    .card-head{display:flex;align-items:center;gap:11px;background:linear-gradient(100deg,#152944,#203c5c);color:#fff;padding:13px 16px;font-size:18px;font-weight:800}
+    .card-mark{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#f5a400;color:#15100a;font-size:12px;font-weight:900}
+    .card-body{padding:16px 18px 17px}
+    .card h2{font-size:18px;margin:0 0 13px;color:#243247}
+    .draw-date{display:inline-block;background:#5c6e86;color:#fff;border-radius:7px;padding:7px 10px;font-size:13px;font-weight:800;margin-bottom:12px}
+    .balls{display:flex;gap:9px;flex-wrap:wrap;margin:2px 0 12px;justify-content:flex-start}
+    .ball{width:48px;height:48px;border-radius:50%;background:#3679ed;color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;box-shadow:inset 0 -4px 7px rgba(0,0,0,.13)}
+    .ball:nth-child(3n){background:#e53b4a}
+    .ball:nth-child(5n){background:#72b52e}
+    .ball.bonus{background:linear-gradient(135deg,#ffe28a,#f3a000);color:#302000}
+    .empty{color:#516174;font-size:13px;line-height:1.5;margin:0}
+    .card .state{margin-top:5px}
+    .detail{display:inline-block;margin-top:11px;color:#986300;font-size:12px;text-decoration:none;font-weight:800}
     .date{font-size:12px;color:#cbd5e1;margin:0 0 8px}
     .state{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:20px;padding:5px 8px;background:#183c32;color:#9cf0c8}
     .state.pending{background:#3a2d18;color:#ffd98b}
@@ -38,7 +47,7 @@
     .action.secondary{background:#1b273b;color:#fff;border:1px solid #34445d}
     .foot{font-size:11px;line-height:1.55;color:#aab6c8;margin-top:18px}
     .foot a{color:#ffd16b}
-    @media(max-width:480px){.wrap{padding:10px 9px 30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:11px}.card h2{font-size:14px}.ball{width:33px;height:33px;font-size:12px}.head-status{text-align:left}}
+    @media(max-width:480px){.wrap{padding:10px 9px 30px}.grid{grid-template-columns:1fr;gap:11px}.card-body{padding:14px}.card-head{padding:12px 14px}.card h2{font-size:17px}.ball{width:43px;height:43px;font-size:17px}.head-status{text-align:left}}
     @media(max-width:350px){.grid{grid-template-columns:1fr}}
   </style>
 </head>
@@ -92,13 +101,13 @@
       const matches = draws.filter(d => game.ids.includes(d.game)).sort((a,b) => (b.date||"").localeCompare(a.date||""));
       const draw = matches[0];
       if (!draw || !Array.isArray(draw.numbers) || !draw.numbers.length) {
-        return '<article class="card"><h2>'+safe(game.title)+'</h2><p class="empty">Todavía no hay un resultado publicado para este sorteo.</p></article>';
+        return '<article class="card"><div class="card-head"><span class="card-mark">SNG</span>'+safe(game.title)+'</div><div class="card-body"><p class="empty">Todavía no hay un resultado publicado para este sorteo.</p></div></article>';
       }
       const nums = draw.numbers.map(n => '<span class="ball">'+safe(n)+'</span>').join("");
       const bonus = (draw.bonus || []).map(n => '<span class="ball bonus">'+safe(n)+'</span>').join("");
       const verified = draw.status === "verified";
       const label = verified ? "RESULTADO VERIFICADO" : "RESULTADO PROVISIONAL";
-      return '<article class="card"><h2>'+safe(game.title)+'</h2><div class="balls">'+nums+bonus+'</div><p class="date">Sorteo: '+fmtDate(draw.date)+' · '+safe(draw.time || "")+'</p><span class="state '+(verified?"":"pending")+'">'+label+'</span><br><a class="detail" href="'+safe(draw.url || "https://rdlotto.com/")+'" target="_blank" rel="noopener noreferrer">Ver detalle del sorteo ↗</a></article>';
+      return '<article class="card"><div class="card-head"><span class="card-mark">SNG</span>'+safe(game.title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(draw.date)+'</span><div class="balls">'+nums+bonus+'</div><span class="state '+(verified?"":"pending")+'">'+label+'</span><br><a class="detail" href="'+safe(draw.url || "https://rdlotto.com/")+'" target="_blank" rel="noopener noreferrer">Ver detalle del sorteo ↗</a></div></article>';
     }).join("");
   }
   async function loadResults() {
