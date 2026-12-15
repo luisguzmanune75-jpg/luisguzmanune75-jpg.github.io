@@ -146,19 +146,42 @@
       String(d.getDate()).padStart(2,"0") + "/" +
       String(d.getMonth()+1).padStart(2,"0") + "/" + d.getFullYear();
   };
-  function render(draws) {
+  function render(draws, historyDraws=[]) {
     grid.innerHTML = games.map(game => {
       const matches = draws.filter(d => game.ids.includes(d.game)).sort((a,b) => (b.date||"").localeCompare(a.date||""));
       const draw = matches[0];
+      const past = historyDraws.filter(d => game.ids.includes(d.game)).map(d => ({...d,draw_date:d.date}));
+      const history = historyBlock(past,row => historyLine(row.date,[
+        {label:row.session ? (row.session === "dia" ? "Día" : "Noche") : (row.time || "Sorteo"),numbers:Array.isArray(row.numbers) ? row.numbers : parseNums(row.numbers)},
+        {label:"Extra",numbers:Array.isArray(row.bonus) ? row.bonus : parseNums(row.bonus)}
+      ]));
       if (!draw || !Array.isArray(draw.numbers) || !draw.numbers.length) {
-        return '<article class="card"><div class="card-head"><span class="card-mark">SNG</span>'+safe(game.title)+'</div><div class="card-body"><p class="empty">Todavía no hay un resultado publicado para este sorteo.</p></div></article>';
+        return '<article class="card"><div class="card-head"><span class="card-mark">SNG</span>'+safe(game.title)+'</div><div class="card-body"><p class="empty">Todavía no hay un resultado publicado para este sorteo.</p>'+history+'</div></article>';
       }
       const nums = draw.numbers.map(n => '<span class="ball">'+safe(n)+'</span>').join("");
       const bonus = (draw.bonus || []).map(n => '<span class="ball bonus">'+safe(n)+'</span>').join("");
       const verified = draw.status === "verified";
       const label = verified ? "RESULTADO VERIFICADO" : "RESULTADO PROVISIONAL";
-      return '<article class="card"><div class="card-head"><span class="card-mark">SNG</span>'+safe(game.title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(draw.date)+'</span><div class="balls">'+nums+bonus+'</div><span class="state '+(verified?"":"pending")+'">'+label+'</span><br><a class="detail" href="'+safe(draw.url || "https://rdlotto.com/")+'" target="_blank" rel="noopener noreferrer">Ver detalle del sorteo ↗</a></div></article>';
+      return '<article class="card"><div class="card-head"><span class="card-mark">SNG</span>'+safe(game.title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(draw.date)+'</span><div class="balls">'+nums+bonus+'</div><span class="state '+(verified?"":"pending")+'">'+label+'</span>'+history+'<br><a class="detail" href="'+safe(draw.url || "https://rdlotto.com/")+'" target="_blank" rel="noopener noreferrer">Ver detalle del sorteo ↗</a></div></article>';
     }).join("");
+  }
+  async function fetchRDHistory() {
+    const dates = [];
+    for (let i=0;i<7;i++) {
+      const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(Date.now()-i*86400000));
+      const part = Object.fromEntries(parts.map(p=>[p.type,p.value]));
+      dates.push(part.year+"-"+part.month+"-"+part.day);
+    }
+    const responses = await Promise.allSettled(dates.map(async date => {
+      const response = await fetch("https://rdlotto.com/api/v1/results?date="+date,{cache:"no-store"});
+      if (!response.ok) throw new Error("RD history HTTP "+response.status);
+      const data = await response.json();
+      if (Array.isArray(data)) return data;
+      if (Array.isArray(data.draws)) return data.draws;
+      if (Array.isArray(data.results)) return data.results;
+      return [];
+    }));
+    return responses.filter(x=>x.status==="fulfilled").flatMap(x=>x.value);
   }
   const nySources = {
     lotto:{id:"6nbc-h7bj",title:"New York Lotto",url:"https://data.ny.gov/resource/6nbc-h7bj.json"},
@@ -306,7 +329,9 @@
         if (!response.ok) throw new Error("RD HTTP "+response.status);
         const data = await response.json();
         if (!Array.isArray(data.draws)) throw new Error("Formato RD no reconocido");
-        render(data.draws);
+        let history = [];
+        try { history = await fetchRDHistory(); } catch (_) {}
+        render(data.draws,history);
       })(),
       loadNewYork()
     ]);
