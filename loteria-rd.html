@@ -140,49 +140,89 @@
       return '<article class="card"><div class="card-head"><span class="card-mark">SNG</span>'+safe(game.title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(draw.date)+'</span><div class="balls">'+nums+bonus+'</div><span class="state '+(verified?"":"pending")+'">'+label+'</span><br><a class="detail" href="'+safe(draw.url || "https://rdlotto.com/")+'" target="_blank" rel="noopener noreferrer">Ver detalle del sorteo ↗</a></div></article>';
     }).join("");
   }
-  const nyDatasets = {
-    lotto:"6nbc-h7bj",
-    pick3:"n4w8-wxte",
-    pick4:"u923-42vi",
-    take5:"dg63-4siq",
-    mega:"5xaw-6ayf",
-    powerball:"d6yy-54nr"
+  const nySources = {
+    lotto:{id:"6nbc-h7bj",title:"New York Lotto",url:"https://data.ny.gov/resource/6nbc-h7bj.json"},
+    daily:{id:"hsys-3def",title:"Pick 3",url:"https://data.ny.gov/resource/hsys-3def.json"},
+    take5:{id:"dg63-4siq",title:"Take 5",url:"https://data.ny.gov/resource/dg63-4siq.json"},
+    mega:{id:"5xaw-6ayf",title:"Mega Millions",url:"https://data.ny.gov/resource/5xaw-6ayf.json"},
+    powerball:{id:"d6yy-54nr",title:"Powerball",url:"https://data.ny.gov/resource/d6yy-54nr.json"}
   };
-  const nyUrl = id => "https://data.ny.gov/resource/"+id+".json?$limit=1&$order=draw_date%20DESC";
-  const parseNums = value => String(value || "").trim().split(/\s+/).filter(Boolean);
+  const nyQuery = url => url+"?$limit=1&$order=draw_date%20DESC";
+  const parseNums = value => String(value || "").trim().split(/\\s+/).filter(Boolean);
   function nyCard(title, date, groups, link) {
-    const groupHtml = groups.map(group =>
-      '<p class="draw-subtitle">'+safe(group.label)+'</p><div class="balls">'+group.numbers.map((n,i) => '<span class="ball '+(group.bonusIndex === i ? "bonus" : "")+'">'+safe(n)+'</span>').join("")+'</div>'
+    const groupHtml = groups.filter(group => group.numbers.length).map(group =>
+      '<p class="draw-subtitle">'+safe(group.label)+'</p><div class="balls">'+group.numbers.map(n => '<span class="ball">'+safe(n)+'</span>').join("")+'</div>'
     ).join("");
-    return '<article class="card"><div class="card-head"><span class="card-mark">NY</span>'+safe(title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(date)+'</span>'+groupHtml+'<span class="state">DATOS PUBLICADOS POR NY OPEN DATA</span><br><a class="detail" href="'+link+'" target="_blank" rel="noopener noreferrer">Fuente oficial de datos ↗</a></div></article>';
+    return '<article class="card"><div class="card-head"><span class="card-mark">NY</span>'+safe(title)+'</div><div class="card-body"><span class="draw-date">'+fmtDate(date)+'</span>'+groupHtml+'<span class="state">FUENTE OFICIAL · NY OPEN DATA</span><br><a class="detail" href="'+link+'" target="_blank" rel="noopener noreferrer">Ver datos oficiales ↗</a></div></article>';
+  }
+  function nyErrorCard(title, link) {
+    return '<article class="card"><div class="card-head"><span class="card-mark">NY</span>'+safe(title)+'</div><div class="card-body"><p class="empty">Este resultado no está disponible en este momento.</p><a class="detail" href="'+link+'" target="_blank" rel="noopener noreferrer">Consultar fuente oficial ↗</a></div></article>';
+  }
+  async function fetchLatest(url) {
+    const response = await fetch(nyQuery(url),{cache:"no-store"});
+    if (!response.ok) throw new Error("HTTP "+response.status);
+    const rows = await response.json();
+    if (!Array.isArray(rows) || !rows[0]) throw new Error("Sin registros");
+    return rows[0];
   }
   async function loadNewYork() {
-    const entries = Object.entries(nyDatasets);
-    const results = await Promise.all(entries.map(async ([key,id]) => {
-      const response = await fetch(nyUrl(id),{cache:"no-store"});
-      if (!response.ok) throw new Error("NY data "+key+" HTTP "+response.status);
-      const rows = await response.json();
-      if (!Array.isArray(rows) || !rows[0]) throw new Error("No hay datos NY para "+key);
-      return [key,rows[0]];
-    }));
-    const rows = Object.fromEntries(results);
-    const out = [];
-    const lotto = rows.lotto;
-    out.push(nyCard("New York Lotto",lotto.draw_date,[{label:"Números ganadores",numbers:parseNums(lotto.winning_numbers)},{label:"Bono",numbers:lotto.bonus ? [lotto.bonus] : []}], "https://data.ny.gov/resource/6nbc-h7bj.json"));
-    const p3 = rows.pick3;
-    out.push(nyCard("Pick 3",p3.draw_date,[{label:"Mediodía",numbers:p3.midday_daily ? [p3.midday_daily] : []},{label:"Noche",numbers:p3.evening_daily ? [p3.evening_daily] : []}], "https://data.ny.gov/resource/n4w8-wxte.json"));
-    const p4 = rows.pick4;
-    out.push(nyCard("Pick 4 / Win 4",p4.draw_date,[{label:"Mediodía",numbers:p4.midday_win_4 ? [p4.midday_win_4] : []},{label:"Noche",numbers:p4.evening_win_4 ? [p4.evening_win_4] : []}], "https://data.ny.gov/resource/u923-42vi.json"));
-    const t5 = rows.take5;
-    out.push(nyCard("Take 5",t5.draw_date,[{label:"Mediodía",numbers:parseNums(t5.midday_winning_numbers)},{label:"Noche",numbers:parseNums(t5.evening_winning_numbers)}], "https://data.ny.gov/resource/dg63-4siq.json"));
-    const mega = rows.mega;
-    out.push(nyCard("Mega Millions",mega.draw_date,[{label:"Números ganadores",numbers:parseNums(mega.winning_numbers)},{label:"Mega Ball",numbers:mega.mega_ball ? [mega.mega_ball] : []}], "https://data.ny.gov/resource/5xaw-6ayf.json"));
-    const pb = rows.powerball;
-    out.push(nyCard("Powerball",pb.draw_date,[{label:"Números ganadores",numbers:parseNums(pb.winning_numbers)}], "https://data.ny.gov/resource/d6yy-54nr.json"));
-    nyGrid.innerHTML = out.join("");
+    const jobs = [
+      (async () => {
+        const d = await fetchLatest(nySources.lotto.url);
+        return nyCard("New York Lotto",d.draw_date,[
+          {label:"Números ganadores",numbers:parseNums(d.winning_numbers)},
+          {label:"Bono",numbers:d.bonus ? [d.bonus] : []}
+        ],nySources.lotto.url);
+      })(),
+      (async () => {
+        const d = await fetchLatest(nySources.daily.url);
+        return [
+          nyCard("Pick 3 · Mediodía",d.draw_date,[{label:"Número ganador",numbers:d.midday_daily ? [d.midday_daily] : []}],nySources.daily.url),
+          nyCard("Pick 3 · Noche",d.draw_date,[{label:"Número ganador",numbers:d.evening_daily ? [d.evening_daily] : []}],nySources.daily.url),
+          nyCard("Pick 4 / Win 4 · Mediodía",d.draw_date,[{label:"Número ganador",numbers:d.midday_win_4 ? [d.midday_win_4] : []}],nySources.daily.url),
+          nyCard("Pick 4 / Win 4 · Noche",d.draw_date,[{label:"Número ganador",numbers:d.evening_win_4 ? [d.evening_win_4] : []}],nySources.daily.url)
+        ];
+      })(),
+      (async () => {
+        const d = await fetchLatest(nySources.take5.url);
+        return nyCard("Take 5",d.draw_date,[
+          {label:"Mediodía",numbers:parseNums(d.midday_winning_numbers)},
+          {label:"Noche",numbers:parseNums(d.evening_winning_numbers)}
+        ],nySources.take5.url);
+      })(),
+      (async () => {
+        const d = await fetchLatest(nySources.mega.url);
+        return nyCard("Mega Millions",d.draw_date,[
+          {label:"Números ganadores",numbers:parseNums(d.winning_numbers)},
+          {label:"Mega Ball",numbers:d.mega_ball ? [d.mega_ball] : []}
+        ],nySources.mega.url);
+      })(),
+      (async () => {
+        const d = await fetchLatest(nySources.powerball.url);
+        const nums = parseNums(d.winning_numbers);
+        return nyCard("Powerball",d.draw_date,[
+          {label:"Números ganadores",numbers:nums.slice(0,5)},
+          {label:"Powerball",numbers:nums.slice(5,6)}
+        ],nySources.powerball.url);
+      })()
+    ];
+    const results = await Promise.allSettled(jobs);
+    const cards = [];
+    results.forEach((result,index) => {
+      if (result.status === "fulfilled") {
+        if (Array.isArray(result.value)) cards.push(...result.value);
+        else cards.push(result.value);
+      } else {
+        const links = [nySources.lotto.url,nySources.daily.url,nySources.take5.url,nySources.mega.url,nySources.powerball.url];
+        const titles = ["New York Lotto","Pick 3 / Pick 4","Take 5","Mega Millions","Powerball"];
+        cards.push(nyErrorCard(titles[index],links[index]));
+      }
+    });
+    nyGrid.innerHTML = cards.join("");
+    return results.some(result => result.status === "fulfilled");
   }
   async function loadResults() {
-    connectionEl.textContent = "Actualizando…";
+    connectionEl.textContent = "Actualizando resultados…";
     const tasks = await Promise.allSettled([
       (async () => {
         const response = await fetch(API,{cache:"no-store"});
@@ -194,17 +234,17 @@
       loadNewYork()
     ]);
     const rdOk = tasks[0].status === "fulfilled";
-    const nyOk = tasks[1].status === "fulfilled";
+    const nyOk = tasks[1].status === "fulfilled" && tasks[1].value;
     const now = new Date();
     updateEl.textContent = "Última consulta: " + now.toLocaleString("es-DO",{dateStyle:"medium",timeStyle:"short"});
-    connectionEl.textContent = rdOk && nyOk ? "RD y New York actualizados · próxima consulta automática" :
-      rdOk ? "RD actualizado · New York no disponible temporalmente" :
-      nyOk ? "New York actualizado · RD no disponible temporalmente" : "Fuentes no disponibles temporalmente";
+    connectionEl.textContent = rdOk && nyOk ? "RD y New York consultados · próxima actualización automática" :
+      rdOk ? "RD actualizado · algunos resultados de New York no disponibles" :
+      nyOk ? "New York consultado · RD no disponible temporalmente" : "Fuentes no disponibles temporalmente";
     if (!rdOk && (!grid.children.length || grid.textContent.includes("Cargando"))) {
       grid.innerHTML = '<article class="card"><div class="card-body"><p class="empty">No fue posible cargar ahora los resultados dominicanos.</p><a class="detail" href="https://www.conectate.com.do/loterias/" target="_blank" rel="noopener noreferrer">Abrir Conéctate ↗</a></div></article>';
     }
     if (!nyOk && (!nyGrid.children.length || nyGrid.textContent.includes("Cargando"))) {
-      nyGrid.innerHTML = '<article class="card"><div class="card-body"><p class="empty">No fue posible cargar los resultados de Nueva York ahora. Inténtalo más tarde.</p><a class="detail" href="https://nylottery.ny.gov/all-winning-numbers/" target="_blank" rel="noopener noreferrer">Abrir New York Lottery ↗</a></div></article>';
+      nyGrid.innerHTML = '<article class="card"><div class="card-body"><p class="empty">No fue posible cargar los resultados de Nueva York ahora.</p><a class="detail" href="https://nylottery.ny.gov/all-winning-numbers/" target="_blank" rel="noopener noreferrer">Abrir New York Lottery ↗</a></div></article>';
     }
   }
   loadResults();
