@@ -128,9 +128,15 @@
   const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const fmtDate = value => {
     if (!value) return "Fecha no indicada";
-    const raw = String(value);
-    const d = new Date(raw.includes("T") ? raw : raw + "T12:00:00");
-    return Number.isNaN(d.getTime()) ? safe(raw) : d.toLocaleDateString("es-DO",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"});
+    const raw = String(value).trim();
+    // Los datos NY llegan como YYYY-MM-DDT00:00:00.000.
+    // Extraemos la fecha directamente para evitar mostrar el ISO o cambios de zona horaria.
+    const match = raw.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+    if (match) return match[3] + "/" + match[2] + "/" + match[1];
+    const d = new Date(raw);
+    return Number.isNaN(d.getTime()) ? safe(raw) :
+      String(d.getDate()).padStart(2,"0") + "/" +
+      String(d.getMonth()+1).padStart(2,"0") + "/" + d.getFullYear();
   };
   function render(draws) {
     grid.innerHTML = games.map(game => {
