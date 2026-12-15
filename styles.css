@@ -2940,3 +2940,67 @@ body[data-page="meteo"] .result-card{padding:11px 14px}
   body[data-page="meteo"] .forecast-row { min-height: 118px; }
   body[data-page="meteo"] .forecast-row-values { justify-content: flex-start; }
 }
+
+
+/* SNG METEO — verrouillage du menu mobile */
+@media screen and (max-width: 920px) {
+  body[data-page="meteo"] .site-header { overflow: visible; }
+  body[data-page="meteo"] .header-inner {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 68px !important;
+    padding: 8px 14px !important;
+  }
+  body[data-page="meteo"] .brand {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 9px !important;
+    min-width: 0 !important;
+  }
+  body[data-page="meteo"] .brand-logo {
+    display: block !important;
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    flex: 0 0 48px !important;
+  }
+  body[data-page="meteo"] .brand-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+  }
+  body[data-page="meteo"] .menu-toggle {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    margin: 0 0 0 10px !important;
+    position: relative !important;
+    z-index: 102 !important;
+  }
+  body[data-page="meteo"] #main-nav:not(.is-open) {
+    display: none !important;
+  }
+  body[data-page="meteo"] #main-nav.is-open {
+    display: flex !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 12px !important;
+    background: #071a2d !important;
+    border: 1px solid #285577 !important;
+    border-radius: 14px !important;
+    z-index: 101 !important;
+  }
+  body[data-page="meteo"] #main-nav.is-open a {
+    display: block !important;
+    width: 100% !important;
+  }
+}
