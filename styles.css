@@ -2824,3 +2824,44 @@ body[data-page="seismes-eclipses"] .leaflet-popup-tip {
   .quake-table td { border: 0; padding: 8px 4px; }
   .quake-table td::before { content: attr(data-label) " : "; color: #ffd98a; font-weight: 800; }
 }
+
+
+/* SNG METEO TV — styles propres et responsive */
+body[data-page="meteo"]{background:#07111f;color:#f5f8ff;overflow-x:hidden}
+body[data-page="meteo"] .site-header{background:#050b14;border-bottom:1px solid rgba(255,255,255,.1);position:relative;z-index:50}
+body[data-page="meteo"] .header-inner{min-height:74px;max-width:100%;gap:12px}
+body[data-page="meteo"] .brand-logo{width:54px;height:54px;flex-shrink:0}
+body[data-page="meteo"] .main-nav{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+body[data-page="meteo"] .main-nav a{font-size:.85rem;padding:9px 11px}
+body[data-page="meteo"] .hero-crypto-page{padding:22px 0;background:linear-gradient(115deg,#081b35,#123e66 58%,#176a87)}
+body[data-page="meteo"] .hero-grid-crypto{grid-template-columns:1fr 1.15fr;gap:16px;align-items:stretch}
+body[data-page="meteo"] .hero-copy{background:transparent;border:0;box-shadow:none;padding:16px;justify-content:center}
+body[data-page="meteo"] .hero-copy h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.08}
+body[data-page="meteo"] .hero-text{font-size:1rem;line-height:1.6;color:#d3e6f5}
+body[data-page="meteo"] .hero-panel{background:#07182b;border:1px solid #28618a;border-radius:18px;padding:20px}
+body[data-page="meteo"] .pulse-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body[data-page="meteo"] .pulse-card{background:linear-gradient(145deg,#102b49,#0b1c31);border:1px solid #285577;border-radius:12px;padding:15px;min-width:0}
+body[data-page="meteo"] .pulse-card span{color:#8fdcff;font-size:.72rem}
+body[data-page="meteo"] .pulse-card strong{font-size:1.25rem;color:#fff}
+body[data-page="meteo"] .pulse-card p{font-size:.9rem;color:#c5d8e8}
+body[data-page="meteo"] main:before{content:"SNG MÉTÉO  •  LE TEMPS EN DIRECT  •  MONDE";display:block;background:#0b2744;color:#9be7ff;border-block:1px solid #2a7197;padding:12px 18px;font-size:.75rem;font-weight:900;letter-spacing:.16em;text-align:center}
+body[data-page="meteo"] .page-section{padding:18px 0}
+body[data-page="meteo"] .module{background:#0b192a;border:1px solid rgba(130,190,230,.16);border-radius:16px;padding:20px;box-shadow:0 12px 30px #0003;min-width:0}
+body[data-page="meteo"] .module-head h2{color:#fff;font-size:1.5rem}
+body[data-page="meteo"] .section-tag{color:#83dfff}
+body[data-page="meteo"] .search-bar-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:#f4f8fc;border:0;border-radius:12px;padding:9px}
+body[data-page="meteo"] .search-bar-panel input{color:#10243a;background:transparent;min-width:0;font-size:1rem}
+body[data-page="meteo"] .search-bar-panel button{background:#087eb4;color:white;border-radius:9px;font-weight:900;min-height:48px}
+body[data-page="meteo"] .weather-card{background:linear-gradient(135deg,#0e4b79,#087ca0);border-radius:16px;padding:20px;margin:12px 0}
+body[data-page="meteo"] .weather-temp{font-size:3.6rem;color:#fff}
+body[data-page="meteo"] .weather-grid,body[data-page="meteo"] .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body[data-page="meteo"] .weather-stat,body[data-page="meteo"] .detail-box{background:#10243a;border:1px solid rgba(119,185,225,.18);border-radius:10px;padding:15px;min-width:0}
+body[data-page="meteo"] .weather-stat span,body[data-page="meteo"] .detail-box span{color:#85dfff}
+body[data-page="meteo"] .forecast-strip{display:flex;overflow-x:auto;gap:10px;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+body[data-page="meteo"] .forecast-card{flex:0 0 145px;min-width:145px;background:#10243a;border:1px solid #285577;border-radius:12px;padding:16px;scroll-snap-align:start}
+body[data-page="meteo"] .forecast-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+body[data-page="meteo"] .forecast-row{display:flex;flex-direction:column;gap:10px;padding:13px;min-width:0;background:#10243a;border:1px solid #285577;border-radius:12px}
+body[data-page="meteo"] .forecast-row-values{display:grid;gap:5px;font-size:.78rem}
+body[data-page="meteo"] .site-footer{background:#050b14;border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:860px){body[data-page="meteo"] .header-inner{position:relative;display:flex;flex-wrap:wrap;padding:10px 14px}body[data-page="meteo"] .menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px}body[data-page="meteo"] .main-nav{position:absolute;top:calc(100% + 6px);left:12px;right:12px;display:none;flex-direction:column;align-items:stretch;background:#071a2d;border:1px solid #285577;border-radius:14px;padding:12px;z-index:100}body[data-page="meteo"] .main-nav.is-open{display:flex}body[data-page="meteo"] .hero-grid-crypto,body[data-page="meteo"] .live-two-col{grid-template-columns:1fr}body[data-page="meteo"] .forecast-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){body[data-page="meteo"] .container{width:calc(100% - 24px);max-width:100%}body[data-page="meteo"] .hero-copy{padding:8px 2px}body[data-page="meteo"] .hero-copy h1{font-size:1.8rem}body[data-page="meteo"] .hero-panel,body[data-page="meteo"] .module{padding:14px}body[data-page="meteo"] .search-bar-panel{grid-template-columns:1fr}body[data-page="meteo"] .search-bar-panel button{width:100%}body[data-page="meteo"] .forecast-list{display:flex;overflow-x:auto;gap:8px;padding-bottom:10px;scroll-snap-type:x mandatory}body[data-page="meteo"] .forecast-row{flex:0 0 135px;scroll-snap-align:start}body[data-page="meteo"] .footer-inner{display:flex;flex-direction:column;align-items:flex-start}}
