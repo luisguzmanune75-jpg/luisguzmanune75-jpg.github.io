@@ -148,7 +148,7 @@
     powerball:{id:"d6yy-54nr",title:"Powerball",url:"https://data.ny.gov/resource/d6yy-54nr.json"}
   };
   const nyQuery = url => url+"?$limit=1&$order=draw_date%20DESC";
-  const parseNums = value => String(value || "").trim().split(/\\s+/).filter(Boolean);
+  const parseNums = value => String(value || "").trim().split(/\s+/).filter(Boolean);
   function nyCard(title, date, groups, link) {
     const groupHtml = groups.filter(group => group.numbers.length).map(group =>
       '<p class="draw-subtitle">'+safe(group.label)+'</p><div class="balls">'+group.numbers.map(n => '<span class="ball">'+safe(n)+'</span>').join("")+'</div>'
