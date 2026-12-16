@@ -178,6 +178,28 @@
       </div>
     </section>
 
+
+    <section class="section wrap" id="retraits">
+      <h2>🔐 Espace privé — Gains et retraits</h2>
+      <p class="lead">Suivez séparément chaque entreprise. Enregistrez uniquement les gains déjà réalisés et les retraits réellement effectués auprès de votre courtier. Ce tableau ne déplace aucun argent.</p>
+      <div class="card">
+        <h3>Enregistrer une opération réelle</h3>
+        <form id="profitForm" class="portfolio-form">
+          <div><label for="profitCompany">Entreprise</label><select id="profitCompany"><option>Apple</option><option>Microsoft</option><option>Coca-Cola</option><option>NVIDIA</option><option>TotalEnergies</option><option>LVMH</option><option>Autre</option></select></div>
+          <div><label for="profitKind">Opération</label><select id="profitKind"><option value="gain">Gain réalisé</option><option value="retrait">Retrait réellement reçu</option><option value="perte">Perte réalisée</option><option value="reapport">Capital ajouté par le propriétaire</option></select></div>
+          <div><label for="profitAmount">Montant (€)</label><input id="profitAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div>
+          <div><label for="profitDate">Date</label><input id="profitDate" type="date" required></div>
+          <div style="display:flex;align-items:end"><button class="btn primary" type="submit">Enregistrer</button></div>
+        </form>
+        <div class="notice">Le propriétaire décide et effectue lui-même chaque retrait ou apport auprès de son courtier. Une perte ne déclenche jamais automatiquement un nouvel apport.</div>
+      </div>
+      <div class="market-grid" id="profitSummary" style="margin-top:16px"></div>
+      <div class="card" style="margin-top:16px">
+        <h3>Historique des gains et mouvements</h3>
+        <div class="portfolio-table-wrap"><table class="portfolio-table"><thead><tr><th>Date</th><th>Entreprise</th><th>Opération</th><th>Montant</th><th>Action</th></tr></thead><tbody id="profitRows"><tr><td colspan="5">Aucune opération enregistrée.</td></tr></tbody></table></div>
+        <p class="market-note">Données conservées localement dans ce navigateur uniquement : pas de synchronisation et pas de chiffrement. N'inscrivez aucune donnée bancaire ou aucun identifiant. Ce tableau ne réalise aucun transfert.</p>
+      </div>
+    </section>
     <section class="section wrap" id="apprendre">
       <h2>Un premier pas, puis un autre.</h2><p class="lead">Des explications simples pour prendre des décisions mieux informées.</p>
       <div class="grid">
@@ -272,6 +294,41 @@
         trades.push({date:document.getElementById("tradeDate").value,company:document.getElementById("tradeCompany").value,type:document.getElementById("tradeType").value,amount,fees});
         try{localStorage.setItem(key,JSON.stringify(trades));}catch(err){alert("Impossible d'enregistrer dans ce navigateur.");return;}
         form.reset();document.getElementById("tradeFees").value="0";render();
+      });
+      render();
+    })();
+
+
+    (function(){
+      const form=document.getElementById("profitForm"), rows=document.getElementById("profitRows"), summary=document.getElementById("profitSummary");
+      if(!form||!rows||!summary)return;
+      const key="sngFinancePrivateProfitLogV1";
+      let items=[];try{items=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(items))items=[];}catch(e){items=[];}
+      const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      const euro=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(Number(n)||0);
+      const labels={gain:"Gain réalisé",retrait:"Retrait reçu",perte:"Perte réalisée",reapport:"Apport du propriétaire"};
+      function render(){
+        const companies=["Apple","Microsoft","Coca-Cola","NVIDIA","TotalEnergies","LVMH","Autre"];
+        summary.innerHTML=companies.map(name=>{
+          const list=items.filter(x=>x.company===name);
+          const total=kind=>list.filter(x=>x.kind===kind).reduce((s,x)=>s+x.amount,0);
+          return '<article class="market-card"><h3>'+esc(name)+'</h3><p>Gains réalisés : <strong>'+euro(total("gain"))+'</strong><br>Retraits reçus : <strong>'+euro(total("retrait"))+'</strong><br>Pertes réalisées : <strong>'+euro(total("perte"))+'</strong><br>Apports du propriétaire : <strong>'+euro(total("reapport"))+'</strong></p></article>';
+        }).join("");
+        rows.innerHTML=items.length?items.slice().reverse().map((x,i)=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.company)+'</td><td>'+labels[x.kind]+'</td><td>'+euro(x.amount)+'</td><td><button type="button" class="btn secondary" data-remove="'+(items.length-1-i)+'">Supprimer</button></td></tr>').join(""):'<tr><td colspan="5">Aucune opération enregistrée.</td></tr>';
+      }
+      form.addEventListener("submit",e=>{
+        e.preventDefault();const amount=Number(document.getElementById("profitAmount").value);
+        if(!Number.isFinite(amount)||amount<=0)return;
+        items.push({company:document.getElementById("profitCompany").value,kind:document.getElementById("profitKind").value,amount,date:document.getElementById("profitDate").value});
+        try{localStorage.setItem(key,JSON.stringify(items));}catch(err){alert("Impossible d'enregistrer dans ce navigateur.");return;}
+        form.reset();render();
+      });
+      rows.addEventListener("click",e=>{
+        const b=e.target.closest("button[data-remove]");if(!b)return;
+        const index=Number(b.dataset.remove);if(!Number.isInteger(index)||index<0||index>=items.length)return;
+        if(!confirm("Supprimer cette ligne de l'historique local ?"))return;
+        items.splice(index,1);try{localStorage.setItem(key,JSON.stringify(items));}catch(err){alert("Impossible de mettre à jour le journal.");}
+        render();
       });
       render();
     })();
