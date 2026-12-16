@@ -39,10 +39,22 @@
     .portfolio-table{width:100%;border-collapse:collapse;font-size:.88rem}
     .portfolio-table th,.portfolio-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
     .portfolio-table th{color:var(--gold2)}
-    .portfolio-table-wrap{overflow-x:auto}
+    .portfolio-table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+    .portfolio-table{width:100%;border-collapse:collapse}
+    .portfolio-form>*{min-width:0}
+    .portfolio-form input,.portfolio-form select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
     .market-note{font-size:.82rem;color:var(--muted);margin-top:14px}
     @media(max-width:850px){.portfolio-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:700px){.market-grid,.portfolio-form{grid-template-columns:minmax(0,1fr)}.market-card{min-width:0}.portfolio-table{min-width:600px}.section{overflow:hidden}}
+    @media(max-width:700px){
+      .market-grid,.portfolio-form{grid-template-columns:minmax(0,1fr)}
+      .market-card{min-width:0}
+      .portfolio-table{min-width:620px}
+      .portfolio-table-wrap{display:block}
+      .section{min-width:0;max-width:100%;overflow:hidden}
+      #portefeuille h2{font-size:clamp(1.45rem,6vw,2rem);line-height:1.2;overflow-wrap:anywhere}
+      #portefeuille .card{min-width:0;max-width:100%}
+      #tradeForm .btn{width:max-content;max-width:100%}
+    }
 
   </style>
 </head>
