@@ -25,7 +25,7 @@
     @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.calculator{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav{justify-content:flex-end}}
     @media(max-width:560px){.topin{align-items:flex-start;padding:12px 0;flex-direction:column}.nav{justify-content:flex-start}.hero{padding:54px 0 38px}.grid,.products,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.calcform,.result{padding:18px}}
   
-    .market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;min-width:0}
     .market-card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:18px;padding:18px}
     .market-card h3{margin:0 0 4px;font:700 1.08rem "Space Grotesk"}
     .ticker{color:var(--gold2);font-weight:800;font-size:.82rem}
@@ -41,8 +41,8 @@
     .portfolio-table th{color:var(--gold2)}
     .portfolio-table-wrap{overflow-x:auto}
     .market-note{font-size:.82rem;color:var(--muted);margin-top:14px}
-    @media(max-width:850px){.market-grid{grid-template-columns:repeat(2,1fr)}.portfolio-form{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.market-grid,.portfolio-form{grid-template-columns:1fr}.portfolio-table{min-width:600px}}
+    @media(max-width:850px){.portfolio-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.market-grid,.portfolio-form{grid-template-columns:minmax(0,1fr)}.market-card{min-width:0}.portfolio-table{min-width:600px}.section{overflow:hidden}}
 
   </style>
 </head>
@@ -60,7 +60,7 @@
       <span class="eyebrow">Éducation financière gratuite</span>
       <h1>Votre avenir financier <span>commence aujourd'hui.</span></h1>
       <p>Vous n'avez pas besoin d'être riche pour apprendre à gérer votre argent. Découvrez les bases de l'épargne, comprenez les placements et avancez à votre rythme, sans promesse de richesse rapide.</p>
-      <div class="actions"><a class="btn primary" href="./finance-3d.html">Découvrir SNG Finance 3D</a><a class="btn secondary" href="#calculateur">Calculer mon épargne</a><a class="btn secondary" href="#apprendre">Commencer gratuitement</a></div>
+      <div class="actions"><a class="btn primary" href="#bourse">Découvrir la Bourse</a><a class="btn secondary" href="#portefeuille">Mon portefeuille</a><a class="btn secondary" href="#calculateur">Calculer mon épargne</a></div>
     </section>
 
     <section class="section wrap" id="bourse">
@@ -70,7 +70,7 @@
         <article class="market-card"><span class="ticker">NASDAQ · AAPL</span><h3>Apple</h3><p>Technologie — États-Unis</p><a href="https://www.tradingview.com/symbols/NASDAQ-AAPL/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
         <article class="market-card"><span class="ticker">NASDAQ · MSFT</span><h3>Microsoft</h3><p>Logiciels et services — États-Unis</p><a href="https://www.tradingview.com/symbols/NASDAQ-MSFT/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
         <article class="market-card"><span class="ticker">NYSE · KO</span><h3>Coca-Cola</h3><p>Boissons — États-Unis</p><a href="https://www.tradingview.com/symbols/NYSE-KO/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
-        <article class="market-card"><span class="ticker">NASDAQ · NVDA</span><h3>NVIDIA</h3><p Semiconducteurs — États-Unis</p><a href="https://www.tradingview.com/symbols/NASDAQ-NVDA/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
+        <article class="market-card"><span class="ticker">NASDAQ · NVDA</span><h3>NVIDIA</h3><p>Semiconducteurs — États-Unis</p><a href="https://www.tradingview.com/symbols/NASDAQ-NVDA/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
         <article class="market-card"><span class="ticker">EURONEXT PARIS · TTE</span><h3>TotalEnergies</h3><p>Énergie — France</p><a href="https://www.tradingview.com/symbols/EURONEXT-TTE/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
         <article class="market-card"><span class="ticker">EURONEXT PARIS · MC</span><h3>LVMH</h3><p>Luxe — France</p><a href="https://www.tradingview.com/symbols/EURONEXT-MC/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
       </div>
