@@ -320,32 +320,22 @@
     </section>
   
     <section class="section wrap" id="dividendes">
-      <h2>💶 Simulateur de dividendes — Exemple Coca-Cola</h2>
-      <p class="lead">Découvrez comment un investissement régulier peut produire des dividendes. Modifiez les hypothèses pour tester différents scénarios.</p>
-      <div class="calculator">
-        <div class="calcform">
-          <div class="field"><label for="divMonthly">Versement mensuel (€)</label>
-            <select id="divMonthly"><option value="10">10 €</option><option value="20" selected>20 €</option><option value="50">50 €</option><option value="100">100 €</option></select>
-          </div>
-          <div class="field"><label for="divInitial">Capital de départ (€)</label><input id="divInitial" type="number" min="0" max="1000000" step="10" value="0"></div>
-          <div class="field"><label for="divYears">Durée <output id="divYearsLabel">10 ans</output></label><input id="divYears" type="range" min="1" max="40" step="1" value="10"></div>
-          <div class="field"><label for="divPrice">Prix hypothétique d'une action Coca-Cola ($)</label><input id="divPrice" type="number" min="0.01" step="0.01" value="93.14"></div>
-          <div class="field"><label for="divAnnual">Dividende annuel hypothétique par action ($)</label><input id="divAnnual" type="number" min="0" step="0.01" value="2.12"></div>
-          <div class="field"><label for="divFx">Conversion indicative : 1 € en dollars</label><input id="divFx" type="number" min="0.01" step="0.01" value="1.05"></div>
-          <p class="hint">Les hypothèses de prix, de dividende et de change sont modifiables. Elles ne sont pas des cours en direct.</p>
-        </div>
-        <div class="result" aria-live="polite">
-          <span class="num">SIMULATION INDICATIVE — SANS RÉINVESTISSEMENT</span>
-          <div class="big" id="divMonthlyIncome">—</div><div class="hint">Dividende mensuel moyen estimé, avant impôts et frais</div>
-          <div class="stats">
-            <div class="stat"><small>Capital versé</small><strong id="divContributions">—</strong></div>
-            <div class="stat"><small>Actions estimées</small><strong id="divShares">—</strong></div>
-            <div class="stat"><small>Dividendes annuels</small><strong id="divAnnualIncome">—</strong></div>
-            <div class="stat"><small>Dividendes trimestriels</small><strong id="divQuarterIncome">—</strong></div>
-          </div>
-          <div class="notice">Simulation simplifiée : elle suppose un prix d'action et un dividende constants, des fractions d'action possibles et aucun réinvestissement. Coca-Cola verse habituellement ses dividendes par trimestre. Les dividendes peuvent être réduits ou supprimés et le capital investi peut perdre de la valeur. Fiscalité, frais et variations de change non inclus.</div>
-        </div>
-      </div>
+      <h2>💶 Simulateur de dividendes — Comparer 5 entreprises</h2>
+      <p class="lead">Comparez un scénario de dividendes pour Coca-Cola, Microsoft, Apple, TotalEnergies ou McDonald's. Choisissez une entreprise et modifiez les hypothèses.</p>
+      <div class="calculator"><div class="calcform">
+        <div class="field"><label for="divCompany">Entreprise</label><select id="divCompany"><option value="KO">Coca-Cola (KO)</option><option value="MSFT">Microsoft (MSFT)</option><option value="AAPL">Apple (AAPL)</option><option value="TTE">TotalEnergies (TTE)</option><option value="MCD">McDonald's (MCD)</option></select></div>
+        <div class="field"><label for="divMonthly">Versement mensuel (€)</label><select id="divMonthly"><option value="10">10 €</option><option value="20" selected>20 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
+        <div class="field"><label for="divInitial">Capital de départ (€)</label><input id="divInitial" type="number" min="0" max="1000000" step="10" value="0"></div>
+        <div class="field"><label for="divYears">Durée <output id="divYearsLabel">10 ans</output></label><input id="divYears" type="range" min="1" max="40" step="1" value="10"></div>
+        <div class="field"><label for="divPrice">Prix hypothétique d'une action (devise de cotation)</label><input id="divPrice" type="number" min="0.01" step="0.01" value="93.14"></div>
+        <div class="field"><label for="divAnnual">Dividende annuel hypothétique par action</label><input id="divAnnual" type="number" min="0" step="0.01" value="2.12"></div>
+        <div class="field"><label for="divFx">Conversion indicative : 1 € en devise de cotation</label><input id="divFx" type="number" min="0.01" step="0.01" value="1.05"></div>
+        <p class="hint">Valeurs initiales fictives pour démonstration, pas des cours ni des dividendes en direct. Remplacez-les par les données vérifiées du jour. Pour TotalEnergies, utilisez la même devise pour le prix et le dividende.</p>
+      </div><div class="result" aria-live="polite">
+        <span class="num">SIMULATION INDICATIVE — SANS RÉINVESTISSEMENT</span><div class="big" id="divMonthlyIncome">—</div><div class="hint">Dividende mensuel moyen estimé, avant impôts et frais</div>
+        <div class="stats"><div class="stat"><small>Capital versé</small><strong id="divContributions">—</strong></div><div class="stat"><small>Actions estimées</small><strong id="divShares">—</strong></div><div class="stat"><small>Dividendes annuels</small><strong id="divAnnualIncome">—</strong></div><div class="stat"><small>Dividendes trimestriels (équivalent)</small><strong id="divQuarterIncome">—</strong></div></div>
+        <div class="notice">Simulation simplifiée : elle suppose un prix et un dividende constants, des fractions d'action possibles et aucun réinvestissement. Les calendriers et fréquences de versement diffèrent selon les entreprises. Les dividendes peuvent être réduits ou supprimés et le capital investi peut perdre de la valeur. Fiscalité, frais et variations de change non inclus.</div>
+      </div></div>
     </section>
 
   </main>
@@ -433,28 +423,25 @@
   
 
     (function(){
-      const ids=["divMonthly","divInitial","divYears","divPrice","divAnnual","divFx"];
-      const els=ids.map(id=>document.getElementById(id));
-      if(els.some(x=>!x))return;
-      const [monthly,initial,years,price,annual,fx]=els;
+      const ids=["divCompany","divMonthly","divInitial","divYears","divPrice","divAnnual","divFx"];
+      const els=ids.map(id=>document.getElementById(id));if(els.some(x=>!x))return;
+      const [company,monthly,initial,years,price,annual,fx]=els;
+      const presets={KO:{price:93.14,dividend:2.12,fx:1.05},MSFT:{price:475,dividend:3.32,fx:1.05},AAPL:{price:275,dividend:1.04,fx:1.05},TTE:{price:58,dividend:3.40,fx:1},MCD:{price:315,dividend:7.44,fx:1.05}};
       const euro=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(n);
-      const usd=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(n);
+      const money=n=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(n)+" "+(company.value==="TTE"?"€":"$");
       function update(){
-        const m=Math.max(0,Number(monthly.value)||0), start=Math.max(0,Number(initial.value)||0);
-        const y=Math.max(1,Number(years.value)||1), p=Math.max(.01,Number(price.value)||.01);
-        const d=Math.max(0,Number(annual.value)||0), rate=Math.max(.01,Number(fx.value)||.01);
-        const invested=start+m*y*12;
-        const shares=invested*rate/p;
-        const yearly=shares*d, monthlyAvg=yearly/12;
+        const m=Math.max(0,Number(monthly.value)||0),start=Math.max(0,Number(initial.value)||0),y=Math.max(1,Number(years.value)||1);
+        const p=Math.max(.01,Number(price.value)||.01),d=Math.max(0,Number(annual.value)||0),rate=Math.max(.01,Number(fx.value)||.01);
+        const invested=start+m*y*12,shares=invested*rate/p,yearly=shares*d;
         document.getElementById("divYearsLabel").textContent=y+" an"+(y>1?"s":"");
-        document.getElementById("divMonthlyIncome").textContent=usd(monthlyAvg);
+        document.getElementById("divMonthlyIncome").textContent=money(yearly/12);
         document.getElementById("divContributions").textContent=euro(invested);
         document.getElementById("divShares").textContent=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:3}).format(shares);
-        document.getElementById("divAnnualIncome").textContent=usd(yearly);
-        document.getElementById("divQuarterIncome").textContent=usd(yearly/4);
+        document.getElementById("divAnnualIncome").textContent=money(yearly);
+        document.getElementById("divQuarterIncome").textContent=money(yearly/4);
       }
-      ids.forEach(id=>document.getElementById(id).addEventListener("input",update));
-      update();
+      company.addEventListener("change",()=>{const p=presets[company.value];price.value=p.price;annual.value=p.dividend;fx.value=p.fx;update();});
+      [monthly,initial,years,price,annual,fx].forEach(el=>el.addEventListener("input",update));update();
     })();
 
   </script>
