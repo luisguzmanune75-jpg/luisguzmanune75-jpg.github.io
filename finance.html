@@ -22,6 +22,7 @@
     .steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{counter-increment:step}.step:before{content:"0" counter(step);color:var(--gold2);font:700 1.4rem "Space Grotesk"}.step h3{margin:6px 0}.step p{margin:0;color:var(--muted);font-size:.92rem}
     .links{display:flex;gap:10px;flex-wrap:wrap}.links a{padding:10px 13px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--gold2);font-size:.9rem}.links a:hover{background:rgba(212,175,55,.1)}
     .footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:.84rem}.footer strong{color:var(--gold2)}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calculator{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav{justify-content:flex-end}}
     @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.calculator{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav{justify-content:flex-end}}
     @media(max-width:560px){.topin{align-items:flex-start;padding:12px 0;flex-direction:column}.nav{justify-content:flex-start}.hero{padding:54px 0 38px}.grid,.products,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.calcform,.result{padding:18px}}
   
