@@ -24,6 +24,26 @@
     .footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:.84rem}.footer strong{color:var(--gold2)}
     @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.calculator{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.nav{justify-content:flex-end}}
     @media(max-width:560px){.topin{align-items:flex-start;padding:12px 0;flex-direction:column}.nav{justify-content:flex-start}.hero{padding:54px 0 38px}.grid,.products,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.calcform,.result{padding:18px}}
+  
+    .market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .market-card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:18px;padding:18px}
+    .market-card h3{margin:0 0 4px;font:700 1.08rem "Space Grotesk"}
+    .ticker{color:var(--gold2);font-weight:800;font-size:.82rem}
+    .market-card p{color:var(--muted);font-size:.88rem;margin:9px 0 13px}
+    .market-card a,.market-links a{color:var(--gold2);text-decoration:none;font-weight:800}
+    .market-links{display:flex;gap:12px;flex-wrap:wrap}
+    .market-links a{border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+    .portfolio-form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .portfolio-form label{display:block;color:var(--muted);font-size:.84rem;margin-bottom:5px}
+    .portfolio-form input,.portfolio-form select{width:100%;background:#0d0e18;color:#fff;border:1px solid rgba(255,255,255,.2);padding:11px;border-radius:10px;font:inherit}
+    .portfolio-table{width:100%;border-collapse:collapse;font-size:.88rem}
+    .portfolio-table th,.portfolio-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+    .portfolio-table th{color:var(--gold2)}
+    .portfolio-table-wrap{overflow-x:auto}
+    .market-note{font-size:.82rem;color:var(--muted);margin-top:14px}
+    @media(max-width:850px){.market-grid{grid-template-columns:repeat(2,1fr)}.portfolio-form{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.market-grid,.portfolio-form{grid-template-columns:1fr}.portfolio-table{min-width:600px}}
+
   </style>
 </head>
 <body>
@@ -42,6 +62,48 @@
       <p>Vous n'avez pas besoin d'être riche pour apprendre à gérer votre argent. Découvrez les bases de l'épargne, comprenez les placements et avancez à votre rythme, sans promesse de richesse rapide.</p>
       <div class="actions"><a class="btn primary" href="./finance-3d.html">Découvrir SNG Finance 3D</a><a class="btn secondary" href="#calculateur">Calculer mon épargne</a><a class="btn secondary" href="#apprendre">Commencer gratuitement</a></div>
     </section>
+
+    <section class="section wrap" id="bourse">
+      <h2>📈 Bourse mondiale — Suivre les marchés</h2>
+      <p class="lead">Une liste de surveillance pour consulter les graphiques et les informations des entreprises avant toute décision. Les liens ouvrent les fiches de marché du fournisseur.</p>
+      <div class="market-grid">
+        <article class="market-card"><span class="ticker">NASDAQ · AAPL</span><h3>Apple</h3><p>Technologie — États-Unis</p><a href="https://www.tradingview.com/symbols/NASDAQ-AAPL/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
+        <article class="market-card"><span class="ticker">NASDAQ · MSFT</span><h3>Microsoft</h3><p>Logiciels et services — États-Unis</p><a href="https://www.tradingview.com/symbols/NASDAQ-MSFT/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
+        <article class="market-card"><span class="ticker">NYSE · KO</span><h3>Coca-Cola</h3><p>Boissons — États-Unis</p><a href="https://www.tradingview.com/symbols/NYSE-KO/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
+        <article class="market-card"><span class="ticker">NASDAQ · NVDA</span><h3>NVIDIA</h3><p Semiconducteurs — États-Unis</p><a href="https://www.tradingview.com/symbols/NASDAQ-NVDA/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
+        <article class="market-card"><span class="ticker">EURONEXT PARIS · TTE</span><h3>TotalEnergies</h3><p>Énergie — France</p><a href="https://www.tradingview.com/symbols/EURONEXT-TTE/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
+        <article class="market-card"><span class="ticker">EURONEXT PARIS · MC</span><h3>LVMH</h3><p>Luxe — France</p><a href="https://www.tradingview.com/symbols/EURONEXT-MC/" target="_blank" rel="noopener noreferrer">Voir le cours et le graphique ↗</a></article>
+      </div>
+      <h3 style="margin-top:28px;font-family:'Space Grotesk'">Indices internationaux</h3>
+      <div class="market-links">
+        <a href="https://www.tradingview.com/symbols/TVC-CAC40/" target="_blank" rel="noopener noreferrer">CAC 40 ↗</a>
+        <a href="https://www.tradingview.com/symbols/SPX/" target="_blank" rel="noopener noreferrer">S&P 500 ↗</a>
+        <a href="https://www.tradingview.com/symbols/NASDAQ-NDX/" target="_blank" rel="noopener noreferrer">Nasdaq 100 ↗</a>
+        <a href="https://www.tradingview.com/symbols/DJ-DJI/" target="_blank" rel="noopener noreferrer">Dow Jones ↗</a>
+        <a href="https://www.tradingview.com/symbols/XETR-DAX/" target="_blank" rel="noopener noreferrer">DAX ↗</a>
+        <a href="https://www.tradingview.com/symbols/BME-IBC/" target="_blank" rel="noopener noreferrer">IBEX 35 ↗</a>
+      </div>
+      <p class="market-note">Les cotations et graphiques sont fournis par TradingView et les places de marché. Les données peuvent être différées, soumises à des conditions d'accès ou indisponibles selon l'instrument. Vérifiez le cours, la devise, l'heure et les frais auprès de votre intermédiaire avant tout ordre. SNG PORTAL ne passe aucun ordre.</p>
+    </section>
+    <section class="section wrap" id="portefeuille">
+      <h2>Mon portefeuille réel — Journal des opérations</h2>
+      <p class="lead">Ajoutez une ligne uniquement après une opération réellement exécutée. Avant votre premier dépôt, ce tableau reste vide.</p>
+      <div class="card">
+        <form id="tradeForm" class="portfolio-form">
+          <div><label for="tradeDate">Date d'exécution</label><input id="tradeDate" type="date" required></div>
+          <div><label for="tradeCompany">Entreprise</label><select id="tradeCompany"><option>Apple</option><option>Microsoft</option><option>Coca-Cola</option><option>NVIDIA</option><option>TotalEnergies</option><option>LVMH</option><option>Autre</option></select></div>
+          <div><label for="tradeType">Opération</label><select id="tradeType"><option value="Achat">Achat</option><option value="Vente">Vente</option><option value="Dividende">Dividende reçu</option></select></div>
+          <div><label for="tradeAmount">Montant exécuté (€)</label><input id="tradeAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div>
+          <div><label for="tradeFees">Frais (€)</label><input id="tradeFees" type="number" min="0" step="0.01" value="0"></div>
+          <div style="display:flex;align-items:end"><button class="btn primary" type="submit">Ajouter au journal</button></div>
+        </form>
+        <div class="portfolio-table-wrap" style="margin-top:20px">
+          <table class="portfolio-table"><thead><tr><th>Date</th><th>Entreprise</th><th>Type</th><th>Montant</th><th>Frais</th></tr></thead><tbody id="tradeRows"><tr><td colspan="5">Aucune opération enregistrée. Les achats réels apparaîtront ici après leur exécution.</td></tr></tbody></table>
+        </div>
+        <p class="market-note">Confidentialité : le journal est conservé uniquement dans le stockage local de ce navigateur. Il ne se synchronise pas entre appareils et peut être perdu si les données du navigateur sont effacées. N'y inscrivez aucune donnée bancaire ou identifiant.</p>
+      </div>
+    </section>
+
     <section class="section wrap" id="apprendre">
       <h2>Un premier pas, puis un autre.</h2><p class="lead">Des explications simples pour prendre des décisions mieux informées.</p>
       <div class="grid">
@@ -115,6 +177,31 @@
   </main>
   <footer class="footer"><div class="wrap"><strong>SNG FINANCE — SNG PORTAL</strong><p>Contenu éducatif général. SNG Portal n'est ni une banque, ni un courtier, ni un conseiller en investissements financiers. Les informations ne constituent pas un conseil en investissement ni une incitation à acheter ou vendre un produit financier. Vérifiez les informations, les frais et les risques auprès d'un professionnel autorisé. Les placements en instruments financiers comportent un risque de perte en capital.</p><a href="./mentions-legales.html">Mentions légales</a> · <a href="./privacy.html">Confidentialité</a> · <a href="./index.html">Retour à SNG Portal</a></div></footer>
   <script>
+
+    (function(){
+      const form=document.getElementById("tradeForm");
+      const rows=document.getElementById("tradeRows");
+      if(!form||!rows)return;
+      const key="sngFinanceTradeJournalV1";
+      let trades=[];
+      try{trades=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(trades))trades=[];}catch(e){trades=[];}
+      const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+      const money=n=>new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(Number(n)||0);
+      function render(){
+        if(!trades.length){rows.innerHTML='<tr><td colspan="5">Aucune opération enregistrée. Les achats réels apparaîtront ici après leur exécution.</td></tr>';return;}
+        rows.innerHTML=trades.map(t=>'<tr><td>'+esc(t.date)+'</td><td>'+esc(t.company)+'</td><td>'+esc(t.type)+'</td><td>'+money(t.amount)+'</td><td>'+money(t.fees)+'</td></tr>').join("");
+      }
+      form.addEventListener("submit",e=>{
+        e.preventDefault();
+        const amount=Number(document.getElementById("tradeAmount").value),fees=Number(document.getElementById("tradeFees").value);
+        if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(fees)||fees<0)return;
+        trades.push({date:document.getElementById("tradeDate").value,company:document.getElementById("tradeCompany").value,type:document.getElementById("tradeType").value,amount,fees});
+        try{localStorage.setItem(key,JSON.stringify(trades));}catch(err){alert("Impossible d'enregistrer dans ce navigateur.");return;}
+        form.reset();document.getElementById("tradeFees").value="0";render();
+      });
+      render();
+    })();
+
     (function(){
       const initial=document.getElementById("initial"), monthly=document.getElementById("monthly"), years=document.getElementById("years"), rate=document.getElementById("rate");
       const euro=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0});
