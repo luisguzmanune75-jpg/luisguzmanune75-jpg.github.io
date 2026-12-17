@@ -288,16 +288,27 @@
       setMode('login');
     });
 
+    // Keep the password-reset screen visible after Supabase exchanges the recovery link.
+    let isRecoveryFlow = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('type') === 'recovery'
+      || new URLSearchParams(window.location.search).get('type') === 'recovery';
+
+    if (isRecoveryFlow) showView('new-password');
+
     supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'PASSWORD_RECOVERY') {
+        isRecoveryFlow = true;
         showView('new-password');
-      } else if (session?.user && event !== 'SIGNED_OUT') {
+      } else if (event === 'SIGNED_OUT') {
+        isRecoveryFlow = false;
+        showView('auth');
+      } else if (session?.user && !isRecoveryFlow) {
         showSignedIn(session.user);
       }
     });
 
     const { data: { session } } = await supabase.auth.getSession();
-    if (session?.user) showSignedIn(session.user);
+    // Do not replace the recovery form with the ordinary signed-in screen.
+    if (session?.user && !isRecoveryFlow) showSignedIn(session.user);
   </script>
 </body>
 </html>
