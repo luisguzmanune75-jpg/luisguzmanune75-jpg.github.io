@@ -20,7 +20,7 @@
     p{color:#d2d0c8;line-height:1.7}
     .panel{margin:28px auto;padding:28px;border:1px solid rgba(212,175,55,.28);border-radius:22px;background:rgba(255,255,255,.055);text-align:left}
     .notice{color:#f5df91;font-weight:700}
-    .auth-panel{max-width:560px;display:none!important}
+    .auth-panel{max-width:560px}
     .tabs{display:flex;gap:8px;margin-bottom:22px}
     .tabs button,.submit,.back,.logout{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}
     .tabs button{flex:1;background:rgba(255,255,255,.08);color:#ddd;border:1px solid rgba(212,175,55,.2)}
@@ -282,6 +282,11 @@
         </div>
         <p class="notice">Vous êtes connecté.</p>
         <p class="account" id="account-email"></p>
+        <div class="panel" id="membership-panel" style="margin:18px 0;padding:20px">
+          <p class="notice">Abonnement SNG PRIVATE Premium</p>
+          <p id="membership-status">Vérification de votre abonnement…</p>
+          <a class="submit" id="subscribe-button" href="#" style="display:inline-block;text-align:center;text-decoration:none">S’abonner — 4,99 €/mois</a>
+        </div>
         <p>Votre compte est créé. Voici les espaces prévus pour les membres.</p>
         <div class="panel" style="margin:18px 0;padding:18px">
           <p class="notice">Galerie privée</p>
@@ -410,9 +415,38 @@
     });
     document.getElementById('back-login-btn').addEventListener('click', () => showView('auth'));
 
+    const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/dRm14mfTHfaF8RudVc6Ri03';
+
+    async function refreshMembership(user) {
+      const statusEl = document.getElementById('membership-status');
+      const subscribeButton = document.getElementById('subscribe-button');
+      subscribeButton.href = STRIPE_PAYMENT_LINK + '?client_reference_id=' + encodeURIComponent(user.id);
+      statusEl.textContent = 'Abonnement non confirmé. Après le paiement, revenez ici : votre accès sera activé lorsque Stripe aura confirmé la souscription.';
+      try {
+        const { data, error } = await supabase
+          .from('sng_private_memberships')
+          .select('status,current_period_end')
+          .eq('user_id', user.id)
+          .maybeSingle();
+        if (error) throw error;
+        if (data && ['active', 'trialing'].includes(data.status) &&
+            (!data.current_period_end || new Date(data.current_period_end) > new Date())) {
+          statusEl.textContent = 'Abonnement actif. Merci ! Votre accès Premium est confirmé.';
+          subscribeButton.hidden = true;
+        } else {
+          statusEl.textContent = 'Aucun abonnement actif détecté. Vous pouvez vous abonner pour 4,99 € par mois.';
+          subscribeButton.hidden = false;
+        }
+      } catch (_error) {
+        statusEl.textContent = 'Le statut Premium sera disponible après la configuration du serveur de paiement.';
+        subscribeButton.hidden = false;
+      }
+    }
+
     function showSignedIn(user) {
       showView('signed');
       document.getElementById('account-email').textContent = user.email || 'Compte membre';
+      refreshMembership(user);
     }
 
     form.addEventListener('submit', async (event) => {
