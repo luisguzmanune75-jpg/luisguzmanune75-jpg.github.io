@@ -34,7 +34,8 @@
     .status{min-height:26px;margin:14px 0 0;font-weight:700;color:#f5df91}
     .small{font-size:13px;color:#aaa}
     .account{overflow-wrap:anywhere}
-    .logout{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(212,175,55,.3)}
+    .text-button{display:inline-block;margin-top:14px;color:#f5df91;text-decoration:underline;background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;font-size:14px}
+    .logout{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(212,175,55,.3);margin-top:8px}
     .back{display:inline-block;margin-top:18px}
     footer{text-align:center;color:#aaa;padding:25px}
     [hidden]{display:none!important}
@@ -70,15 +71,44 @@
           <button class="submit" id="submit-btn" type="submit">Se connecter</button>
           <p class="status" id="auth-status" role="status" aria-live="polite"></p>
         </form>
+        <button type="button" class="text-button" id="forgot-btn">Mot de passe oublié ?</button>
         <p class="small">L’inscription peut nécessiter une confirmation par e-mail selon les réglages du projet Supabase.</p>
+      </div>
+
+      <div id="reset-view" hidden>
+        <p class="notice">Réinitialiser mon mot de passe</p>
+        <form id="reset-form">
+          <label for="reset-email">Adresse e-mail du compte</label>
+          <input id="reset-email" type="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.fr">
+          <button class="submit" id="send-reset-btn" type="submit">Recevoir le lien de réinitialisation</button>
+          <p class="status" id="reset-status" role="status" aria-live="polite"></p>
+        </form>
+        <button type="button" class="text-button" id="back-login-btn">Retour à la connexion</button>
+      </div>
+
+      <div id="new-password-view" hidden>
+        <p class="notice">Choisir un nouveau mot de passe</p>
+        <form id="new-password-form">
+          <label for="new-password">Nouveau mot de passe</label>
+          <input id="new-password" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum">
+          <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+          <input id="confirm-password" type="password" autocomplete="new-password" required minlength="8" placeholder="Retapez le mot de passe">
+          <button class="submit" id="save-password-btn" type="submit">Enregistrer le nouveau mot de passe</button>
+          <p class="status" id="new-password-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
 
       <div id="signed-view" hidden>
         <p class="notice">Vous êtes connecté.</p>
         <p class="account" id="account-email"></p>
         <p>Votre compte est créé. La galerie premium et les abonnements ne sont pas encore ouverts.</p>
+        <form id="change-password-form">
+          <label for="member-new-password">Changer mon mot de passe</label>
+          <input id="member-new-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Nouveau mot de passe (8 caractères minimum)">
+          <button class="submit" type="submit">Mettre à jour mon mot de passe</button>
+          <p class="status" id="change-password-status" role="status" aria-live="polite"></p>
+        </form>
         <button class="logout" id="logout-btn" type="button">Se déconnecter</button>
-        <p class="status" id="account-status" role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -100,6 +130,8 @@
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
     const authView = document.getElementById('auth-view');
+    const resetView = document.getElementById('reset-view');
+    const newPasswordView = document.getElementById('new-password-view');
     const signedView = document.getElementById('signed-view');
     const loginTab = document.getElementById('login-tab');
     const signupTab = document.getElementById('signup-tab');
@@ -109,6 +141,13 @@
     const status = document.getElementById('auth-status');
     const submitBtn = document.getElementById('submit-btn');
     let mode = 'login';
+
+    function showView(view) {
+      authView.hidden = view !== 'auth';
+      resetView.hidden = view !== 'reset';
+      newPasswordView.hidden = view !== 'new-password';
+      signedView.hidden = view !== 'signed';
+    }
 
     function setMode(nextMode) {
       mode = nextMode;
@@ -126,10 +165,15 @@
 
     loginTab.addEventListener('click', () => setMode('login'));
     signupTab.addEventListener('click', () => setMode('signup'));
+    document.getElementById('forgot-btn').addEventListener('click', () => {
+      document.getElementById('reset-email').value = document.getElementById('email').value.trim();
+      document.getElementById('reset-status').textContent = '';
+      showView('reset');
+    });
+    document.getElementById('back-login-btn').addEventListener('click', () => showView('auth'));
 
     function showSignedIn(user) {
-      authView.hidden = true;
-      signedView.hidden = false;
+      showView('signed');
       document.getElementById('account-email').textContent = user.email || 'Compte membre';
     }
 
@@ -146,25 +190,20 @@
         status.textContent = 'Veuillez accepter les conditions pour continuer.';
         return;
       }
-
       submitBtn.disabled = true;
       submitBtn.textContent = 'Veuillez patienter…';
       try {
         if (mode === 'signup') {
           const { data, error } = await supabase.auth.signUp({
-            email,
-            password,
+            email, password,
             options: {
               emailRedirectTo: window.location.origin + window.location.pathname,
               data: { sng_private_adult_declaration: true, sng_private_terms_accepted: true }
             }
           });
           if (error) throw error;
-          if (data.session && data.user) {
-            showSignedIn(data.user);
-          } else {
-            status.textContent = 'Inscription enregistrée. Consultez votre boîte e-mail pour confirmer votre adresse.';
-          }
+          if (data.session && data.user) showSignedIn(data.user);
+          else status.textContent = 'Inscription enregistrée. Consultez votre boîte e-mail pour confirmer votre adresse.';
         } else {
           const { data, error } = await supabase.auth.signInWithPassword({ email, password });
           if (error) throw error;
@@ -178,25 +217,87 @@
       }
     });
 
-    document.getElementById('logout-btn').addEventListener('click', async () => {
-      const accountStatus = document.getElementById('account-status');
-      const { error } = await supabase.auth.signOut();
-      if (error) {
-        accountStatus.textContent = error.message;
+    document.getElementById('reset-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const resetStatus = document.getElementById('reset-status');
+      const sendButton = document.getElementById('send-reset-btn');
+      resetStatus.textContent = '';
+      sendButton.disabled = true;
+      try {
+        const email = document.getElementById('reset-email').value.trim();
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + window.location.pathname
+        });
+        if (error) throw error;
+        resetStatus.textContent = 'Si cette adresse correspond à un compte, un e-mail de réinitialisation vient d’être envoyé.';
+      } catch (error) {
+        resetStatus.textContent = error.message || 'Impossible d’envoyer le lien. Réessayez.';
+      } finally {
+        sendButton.disabled = false;
+      }
+    });
+
+    document.getElementById('new-password-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const message = document.getElementById('new-password-status');
+      const saveButton = document.getElementById('save-password-btn');
+      const password = document.getElementById('new-password').value;
+      const confirmation = document.getElementById('confirm-password').value;
+      message.textContent = '';
+      if (password !== confirmation) {
+        message.textContent = 'Les deux mots de passe ne correspondent pas.';
         return;
       }
-      signedView.hidden = true;
-      authView.hidden = false;
+      saveButton.disabled = true;
+      try {
+        const { data, error } = await supabase.auth.updateUser({ password });
+        if (error) throw error;
+        message.textContent = 'Votre mot de passe a été modifié. Vous pouvez maintenant vous connecter.';
+        document.getElementById('new-password-form').reset();
+        if (data.user) showSignedIn(data.user);
+      } catch (error) {
+        message.textContent = error.message || 'Impossible de modifier le mot de passe.';
+      } finally {
+        saveButton.disabled = false;
+      }
+    });
+
+    document.getElementById('change-password-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const message = document.getElementById('change-password-status');
+      const password = document.getElementById('member-new-password').value;
+      message.textContent = '';
+      try {
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) throw error;
+        message.textContent = 'Mot de passe mis à jour avec succès.';
+        document.getElementById('change-password-form').reset();
+      } catch (error) {
+        message.textContent = error.message || 'Impossible de modifier le mot de passe.';
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        document.getElementById('change-password-status').textContent = error.message;
+        return;
+      }
+      showView('auth');
       form.reset();
       setMode('login');
-      accountStatus.textContent = '';
+    });
+
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        showView('new-password');
+      } else if (session?.user && event !== 'SIGNED_OUT') {
+        showSignedIn(session.user);
+      }
     });
 
     const { data: { session } } = await supabase.auth.getSession();
     if (session?.user) showSignedIn(session.user);
-    supabase.auth.onAuthStateChange((_event, sessionNow) => {
-      if (sessionNow?.user) showSignedIn(sessionNow.user);
-    });
   </script>
 </body>
 </html>
