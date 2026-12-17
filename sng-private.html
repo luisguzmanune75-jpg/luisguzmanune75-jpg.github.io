@@ -71,7 +71,7 @@
           <button class="submit" id="submit-btn" type="submit">Se connecter</button>
           <p class="status" id="auth-status" role="status" aria-live="polite"></p>
         </form>
-        <button type="button" class="text-button" id="forgot-btn">Mot de passe oublié ?</button>
+        <button type="button" class="text-button" id="forgot-btn" onclick="document.getElementById(&quot;reset-email&quot;).value=document.getElementById(&quot;email&quot;).value.trim();document.getElementById(&quot;reset-status&quot;).textContent=&quot;&quot;;document.getElementById(&quot;auth-view&quot;).hidden=true;document.getElementById(&quot;reset-view&quot;).hidden=false;">Mot de passe oublié ?</button>
         <p class="small">L’inscription peut nécessiter une confirmation par e-mail selon les réglages du projet Supabase.</p>
       </div>
 
