@@ -40,6 +40,21 @@
     .catalog-icon{font-size:24px;color:#d4af37}
     .coming{display:inline-block;font-size:12px;font-weight:800;color:#f5df91;border:1px solid rgba(212,175,55,.35);padding:6px 9px;border-radius:20px}
     @media(max-width:520px){.catalog-grid{grid-template-columns:1fr}}
+
+    .catalog-tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin:18px 0}
+    .catalog-tools input{min-width:0;padding:13px 14px;border-radius:10px;border:1px solid rgba(212,175,55,.3);background:#10111d;color:#fff;font-size:16px}
+    .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+    .filter-chip{border:1px solid rgba(212,175,55,.35);border-radius:24px;padding:8px 13px;background:#111321;color:#f5df91;cursor:pointer}
+    .filter-chip.active{background:#d4af37;color:#17120a;font-weight:800}
+    .trailer-card{border:1px solid rgba(212,175,55,.24);border-radius:16px;background:rgba(9,10,18,.65);padding:16px;text-align:left}
+    .trailer-card h3{color:#f5df91;margin:10px 0 6px}
+    .trailer-card p{font-size:14px}
+    .trailer-card[hidden]{display:none!important}
+    .trailer-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#090a12}
+    .trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .catalog-empty{padding:18px;border:1px dashed rgba(212,175,55,.35);border-radius:14px;color:#d2d0c8;text-align:center}
+    @media(max-width:600px){.catalog-tools{grid-template-columns:1fr}}
+
     .account{overflow-wrap:anywhere}
     .text-button{display:inline-block;margin-top:14px;color:#f5df91;text-decoration:underline;background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;font-size:14px}
     .logout{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(212,175,55,.3);margin-top:8px}
@@ -117,6 +132,49 @@
           </div>
           <p class="small">Aucun film, aucune photo et aucune vidéo ne sont actuellement disponibles à la lecture.</p>
         </div>
+        <div class="panel" id="movie-catalog" style="margin:18px 0;padding:20px">
+          <p class="notice">Catalogue cinéma SNG PRIVATE</p>
+          <p>Recherchez les bandes-annonces disponibles. Les fiches de films, affiches et liens d’achat seront ajoutés après vérification des droits auprès des ayants droit.</p>
+          <div class="catalog-tools">
+            <input id="movie-search" type="search" placeholder="Rechercher un film ou un studio…" aria-label="Rechercher dans le catalogue">
+            <span class="coming" style="align-self:center;text-align:center">Catalogue en préparation</span>
+          </div>
+          <div class="filter-row" aria-label="Catégories du catalogue">
+            <button type="button" class="filter-chip active" data-filter="all">Tout</button>
+            <button type="button" class="filter-chip" data-filter="trailer">Bandes-annonces</button>
+            <button type="button" class="filter-chip" data-filter="studio">Studios</button>
+            <button type="button" class="filter-chip" data-filter="coming">À venir</button>
+          </div>
+          <div class="catalog-grid" id="movie-grid">
+            <article class="trailer-card" data-category="trailer" data-search="en toute indiscretion dorcel canal love">
+              <div class="trailer-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/vz7U4oELo5k"
+                  title="En toute indiscrétion — bande-annonce CANAL+ LOVE"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen></iframe>
+              </div>
+              <h3>En toute indiscrétion</h3>
+              <p>Bande-annonce présentée par CANAL+ LOVE pour un film Dorcel.</p>
+              <a class="coming" href="https://www.youtube.com/watch?v=vz7U4oELo5k" target="_blank" rel="noopener noreferrer">Voir la bande-annonce ↗</a>
+              <p class="small">Lien vers la vidéo originale. Son intégration commerciale nécessite l’autorisation du titulaire des droits.</p>
+            </article>
+            <article class="trailer-card" data-category="studio" data-search="dorcel studio chaine officielle videos">
+              <h3>Studio Dorcel — chaîne officielle</h3>
+              <p>Consultez les bandes-annonces et vidéos promotionnelles publiées par le studio.</p>
+              <a class="coming" href="https://www.youtube.com/@dorcelYT" target="_blank" rel="noopener noreferrer">Voir les vidéos officielles ↗</a>
+            </article>
+            <article class="trailer-card" data-category="coming" data-search="prochaines fiches films affiches prix achat autorisation">
+              <h3>Prochaines fiches de films</h3>
+              <p>Emplacements prévus pour les affiches, synopsis, durée, bande-annonce et lien d’achat officiel du vendeur.</p>
+              <span class="coming">En attente des catalogues et autorisations</span>
+            </article>
+          </div>
+          <p class="catalog-empty" id="movie-empty" hidden>Aucun résultat. Essayez un autre mot-clé ou une autre catégorie.</p>
+        </div>
+
         <div class="panel" style="margin:18px 0;padding:20px">
           <p class="notice">Bandes-annonces des films</p>
           <p>Découvrez un aperçu officiel avant de choisir un film. Les vidéos seront intégrées ici à partir des bandes-annonces autorisées par les partenaires.</p>
@@ -135,21 +193,6 @@
                   allowfullscreen></iframe>
               </div>
               <a class="coming" style="display:inline-block;margin-top:12px" href="https://www.youtube.com/@dorcelYT" target="_blank" rel="noopener noreferrer">Ouvrir la chaîne officielle ↗</a>
-            </article>
-            <article class="catalog-card">
-              <h3>En toute indiscrétion</h3>
-              <p>Bande-annonce présentée par CANAL+ LOVE pour un film Dorcel.</p>
-              <div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#090a12">
-                <iframe
-                  src="https://www.youtube-nocookie.com/embed/vz7U4oELo5k"
-                  title="En toute indiscrétion — bande-annonce CANAL+ LOVE"
-                  style="position:absolute;inset:0;width:100%;height:100%;border:0"
-                  loading="lazy"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen></iframe>
-              </div>
-              <a class="coming" style="display:inline-block;margin-top:12px" href="https://www.youtube.com/watch?v=vz7U4oELo5k" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a>
             </article>
             <article class="catalog-card">
               <div style="height:130px;border-radius:12px;background:linear-gradient(135deg,#30202a,#80652b);display:grid;place-items:center;font-size:42px;color:#f5df91">✉</div>
@@ -217,6 +260,32 @@
     const SUPABASE_URL = 'https://bwionrtioarvbhuayult.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_8MAchexgov83DgRww54r_A_8Z-hpRev';
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const movieSearch = document.getElementById('movie-search');
+    const movieCards = [...document.querySelectorAll('#movie-grid [data-category]')];
+    const movieEmpty = document.getElementById('movie-empty');
+    let activeMovieFilter = 'all';
+    function filterMovieCatalog() {
+      if (!movieSearch || !movieCards.length) return;
+      const query = movieSearch.value.trim().toLocaleLowerCase('fr');
+      let visible = 0;
+      movieCards.forEach(card => {
+        const matchesFilter = activeMovieFilter === 'all' || card.dataset.category === activeMovieFilter;
+        const matchesQuery = (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase('fr').includes(query);
+        card.hidden = !(matchesFilter && matchesQuery);
+        if (!card.hidden) visible++;
+      });
+      movieEmpty.hidden = visible !== 0;
+    }
+    movieSearch?.addEventListener('input', filterMovieCatalog);
+    document.querySelectorAll('.filter-chip').forEach(button => {
+      button.addEventListener('click', () => {
+        activeMovieFilter = button.dataset.filter;
+        document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.toggle('active', chip === button));
+        filterMovieCatalog();
+      });
+    });
+
 
     const authView = document.getElementById('auth-view');
     const resetView = document.getElementById('reset-view');
