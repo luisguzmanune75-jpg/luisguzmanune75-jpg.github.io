@@ -70,6 +70,36 @@
     <h1>SNG <span>PRIVATE</span></h1>
     <p>Un espace membre privé. L’abonnement SNG PRIVATE est prévu à 4,99 € par mois. Les films proposés par des partenaires pourront être achetés séparément directement auprès de leurs vendeurs, via leurs liens officiels.</p>
 
+
+    <section class="panel" id="public-preview" style="margin:28px auto;max-width:920px">
+      <p class="notice">Catalogue public — accès sans compte</p>
+      <p>Vous pouvez consulter les bandes-annonces officielles sans créer de compte. Les films complets et les achats ne sont pas disponibles ici.</p>
+      <div class="catalog-tools">
+        <input id="public-movie-search" type="search" placeholder="Rechercher une bande-annonce…" aria-label="Rechercher une bande-annonce">
+        <span class="coming" style="align-self:center;text-align:center">Aperçu gratuit</span>
+      </div>
+      <div class="catalog-grid" id="public-movie-grid">
+        <article class="trailer-card" data-search="en toute indiscretion dorcel canal love">
+          <div class="trailer-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/vz7U4oELo5k"
+              title="En toute indiscrétion — bande-annonce CANAL+ LOVE"
+              loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+          <h3>En toute indiscrétion</h3>
+          <p>Bande-annonce présentée par CANAL+ LOVE pour un film Dorcel.</p>
+          <a class="coming" href="https://www.youtube.com/watch?v=vz7U4oELo5k" target="_blank" rel="noopener noreferrer">Voir sur YouTube ↗</a>
+        </article>
+        <article class="trailer-card" data-search="dorcel studio chaine officielle videos">
+          <h3>Chaîne officielle Dorcel</h3>
+          <p>Consultez les bandes-annonces et vidéos promotionnelles publiées par le studio.</p>
+          <a class="coming" href="https://www.youtube.com/@dorcelYT" target="_blank" rel="noopener noreferrer">Voir les vidéos officielles ↗</a>
+        </article>
+      </div>
+      <p class="catalog-empty" id="public-movie-empty" hidden>Aucun résultat trouvé.</p>
+    </section>
+
     <section class="panel auth-panel" aria-labelledby="account-title">
       <p class="notice" id="account-title">Espace membres — inscription et connexion</p>
       <div id="auth-view">
@@ -260,6 +290,20 @@
     const SUPABASE_URL = 'https://bwionrtioarvbhuayult.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_8MAchexgov83DgRww54r_A_8Z-hpRev';
     const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const publicSearch = document.getElementById('public-movie-search');
+    const publicCards = [...document.querySelectorAll('#public-movie-grid [data-search]')];
+    const publicEmpty = document.getElementById('public-movie-empty');
+    publicSearch?.addEventListener('input', () => {
+      const q = publicSearch.value.trim().toLocaleLowerCase('fr');
+      let count = 0;
+      publicCards.forEach(card => {
+        card.hidden = !(card.dataset.search + ' ' + card.textContent).toLocaleLowerCase('fr').includes(q);
+        if (!card.hidden) count++;
+      });
+      publicEmpty.hidden = count > 0;
+    });
+
 
     const movieSearch = document.getElementById('movie-search');
     const movieCards = [...document.querySelectorAll('#movie-grid [data-category]')];
