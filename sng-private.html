@@ -33,6 +33,13 @@
     .submit:disabled{opacity:.55;cursor:wait}
     .status{min-height:26px;margin:14px 0 0;font-weight:700;color:#f5df91}
     .small{font-size:13px;color:#aaa}
+    .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+    .catalog-card{padding:18px;border:1px solid rgba(212,175,55,.24);border-radius:16px;background:rgba(9,10,18,.65);text-align:left}
+    .catalog-card h3{margin:10px 0 6px;color:#f5df91}
+    .catalog-card p{font-size:14px;margin:6px 0 12px}
+    .catalog-icon{font-size:24px;color:#d4af37}
+    .coming{display:inline-block;font-size:12px;font-weight:800;color:#f5df91;border:1px solid rgba(212,175,55,.35);padding:6px 9px;border-radius:20px}
+    @media(max-width:520px){.catalog-grid{grid-template-columns:1fr}}
     .account{overflow-wrap:anywhere}
     .text-button{display:inline-block;margin-top:14px;color:#f5df91;text-decoration:underline;background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;font-size:14px}
     .logout{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(212,175,55,.3);margin-top:8px}
@@ -99,6 +106,17 @@
       </div>
 
       <div id="signed-view" hidden>
+        <div class="panel" style="margin:18px 0;padding:20px">
+          <p class="notice">Catalogue SNG PRIVATE</p>
+          <p>Les différentes rubriques de votre espace membre sont préparées. Les contenus seront ajoutés uniquement après validation des droits, des consentements et de l’hébergement adapté.</p>
+          <div class="catalog-grid">
+            <article class="catalog-card"><span class="catalog-icon">▶</span><h3>Films complets</h3><p>Une sélection de vidéos longues.</p><span class="coming">Bientôt disponible</span></article>
+            <article class="catalog-card"><span class="catalog-icon">▸</span><h3>Vidéos courtes</h3><p>Des formats courts exclusifs.</p><span class="coming">Bientôt disponible</span></article>
+            <article class="catalog-card"><span class="catalog-icon">▧</span><h3>Galerie photo</h3><p>Albums de modèles fictifs adultes.</p><span class="coming">Bientôt disponible</span></article>
+            <article class="catalog-card"><span class="catalog-icon">✦</span><h3>Nouveautés</h3><p>Les dernières publications du site.</p><span class="coming">Bientôt disponible</span></article>
+          </div>
+          <p class="small">Aucun film, aucune photo et aucune vidéo ne sont actuellement disponibles à la lecture.</p>
+        </div>
         <p class="notice">Vous êtes connecté.</p>
         <p class="account" id="account-email"></p>
         <p>Votre compte est créé. Voici les espaces prévus pour les membres.</p>
