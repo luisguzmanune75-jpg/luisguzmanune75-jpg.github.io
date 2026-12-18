@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="SNG TRANSFER — prototype de plateforme de transfert international de SNG Portal.">
+<title>SNG TRANSFER | SNG Portal</title>
+<style>
+:root{--bg:#090b10;--panel:#131722;--panel2:#1a2030;--gold:#d8b45a;--gold2:#f0d58b;--text:#f7f4ec;--muted:#a9afbd;--line:#303747;--green:#57c58a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#252035 0,transparent 30%),linear-gradient(145deg,#080a0f,#111522);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{border-bottom:1px solid #ffffff18;background:#090b10eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900}.brand b{letter-spacing:.08em}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.16em}.navlinks{display:flex;gap:18px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none;font-size:14px}.navlinks a:hover{color:var(--gold2)}.back{border:1px solid var(--line);border-radius:999px;padding:9px 14px;text-decoration:none;color:var(--gold2);font-size:13px}
+.hero{padding:58px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;margin:12px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:620px}.tag{display:inline-flex;border:1px solid #d8b45a55;border-radius:999px;padding:7px 12px;color:var(--gold2);font-size:12px}
+.card{background:linear-gradient(145deg,#171d2a,#10141e);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 18px 55px #0005}.card h2{margin:0 0 4px;font-size:22px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.field{display:block;margin:15px 0}.field label{display:block;color:#d9dce4;font-size:13px;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid #3a4355;background:#0d111a;color:#fff;border-radius:13px;padding:14px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rate{border-top:1px solid var(--line);margin-top:16px;padding-top:15px;display:flex;justify-content:space-between;gap:10px;font-size:14px}.rate strong{color:var(--gold2)}
+.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(110deg,var(--gold),var(--gold2));color:#17130a;font-weight:850;font-size:15px;cursor:pointer;margin-top:18px}.primary:hover{filter:brightness(1.05)}.notice{margin-top:14px;padding:13px 14px;border:1px solid #d8b45a55;background:#d8b45a12;color:#f1dfae;border-radius:13px;font-size:12px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 46px}.feature{padding:18px;border:1px solid var(--line);background:#ffffff08;border-radius:18px}.feature .ico{font-size:22px;color:var(--gold)}.feature b{display:block;margin:8px 0 3px}.feature p{margin:0;color:var(--muted);font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 48px}.step{border-left:2px solid var(--gold);padding:4px 14px}.step b{display:block}.step p{color:var(--muted);font-size:13px;margin:5px 0}
+.partner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 44px}.partner p{color:var(--muted);font-size:13px;max-width:680px}.partner a{border:1px solid var(--gold);border-radius:999px;padding:11px 16px;color:var(--gold2);text-decoration:none;font-weight:700;font-size:13px}
+footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:12px}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:36px}.features{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.navlinks{display:none}.card{padding:19px}}
+@media(max-width:390px){.two{grid-template-columns:1fr}.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="brand" href="./index.html"><span class="mark">SNG</span><span><b>SNG TRANSFER</b><small>BY SNG PORTAL</small></span></a><div class="navlinks"><a href="#envoyer">Envoyer</a><a href="#fonctionnement">Fonctionnement</a><a href="#partenaires">Partenaires</a></div><a class="back" href="./index.html">← SNG Portal</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div><span class="tag">PROJET FINTECH • FRANCE</span><div class="eyebrow" style="margin-top:18px">SNG PORTAL PRÉSENTE</div><h1>Le monde plus <span>proche.</span></h1><p>SNG TRANSFER est notre projet de plateforme de transferts internationaux. Préparez une simulation, découvrez le parcours client et suivez l'évolution du projet.</p><span class="tag">Prototype de démonstration — aucun transfert réel</span></div>
+<section class="card" id="envoyer"><h2>Simuler un envoi</h2><p class="sub">Préparez votre transfert sans paiement ni collecte de données personnelles.</p>
+<div class="field"><label for="amount">Vous envoyez</label><div class="two"><input id="amount" type="number" min="1" max="10000" step="0.01" value="100"><select id="from"><option value="EUR">EUR — Euro</option></select></div></div>
+<div class="field"><label for="country">Pays de destination</label><select id="country"><option value="DO">République dominicaine</option><option value="MA">Maroc</option><option value="SN">Sénégal</option><option value="CI">Côte d’Ivoire</option><option value="OTHER">Autre destination (à confirmer)</option></select></div>
+<div class="field"><label for="method">Mode de réception souhaité</label><select id="method"><option>Retrait en espèces (disponibilité à confirmer)</option><option>Compte bancaire (disponibilité à confirmer)</option><option>Carte bancaire (disponibilité à confirmer)</option></select></div>
+<div class="rate"><span>Montant saisi</span><strong id="displayAmount">100,00 EUR</strong></div>
+<div class="notice" id="result" aria-live="polite">Estimation indicative uniquement. Le taux de change, les frais et les moyens de réception seront affichés après intégration d’un partenaire agréé.</div>
+<button class="primary" id="simulate" type="button">Préparer ma simulation</button>
+<p class="sub" style="margin:12px 0 0">Cette démonstration ne réserve pas de taux, n'accepte aucun paiement et ne déclenche aucun transfert.</p>
+</section></section>
+<section class="features">
+<div class="feature"><div class="ico">↗</div><b>Envoi international</b><p>Parcours de transfert pensé pour le mobile.</p></div>
+<div class="feature"><div class="ico">◎</div><b>Suivi des opérations</b><p>Historique et statut à connecter au partenaire.</p></div>
+<div class="feature"><div class="ico">⌂</div><b>Destinataires</b><p>Gestion sécurisée après validation réglementaire.</p></div>
+<div class="feature"><div class="ico">◇</div><b>Frais transparents</b><p>Frais et taux réels fournis par le partenaire.</p></div>
+</section>
+<section id="fonctionnement"><div class="eyebrow">Parcours client</div><h2>Simple, clair et sécurisé</h2><div class="steps"><div class="step"><b>01 · Préparer</b><p>Choisir le pays, le montant et le mode de réception.</p></div><div class="step"><b>02 · Vérifier</b><p>Le partenaire agréé effectue les contrôles d’identité et de conformité.</p></div><div class="step"><b>03 · Envoyer</b><p>Le transfert ne sera activé qu’après contrat, intégration et autorisations nécessaires.</p></div></div></section>
+<section class="card partner" id="partenaires"><div><div class="eyebrow">Partenariats</div><h2>Construisons SNG TRANSFER ensemble</h2><p>Nous recherchons un établissement ou prestataire agréé capable de fournir les transferts, les taux, les paiements aux bénéficiaires et les contrôles réglementaires. Aucune affiliation ou autorisation avec MoneyGram n'est actuellement confirmée.</p></div><a href="mailto:partenariats@sngportal.fr?subject=Partenariat%20SNG%20TRANSFER">Contact partenariat</a></section>
+</main>
+<footer><div class="wrap">© SNG PORTAL — SNG TRANSFER. Prototype informatif. SNG Portal n'est pas actuellement un établissement de paiement ni un service de transfert de fonds. Aucun fonds de client n'est reçu ou détenu sur cette page.</div></footer>
+<script>
+const amount=document.getElementById('amount'),display=document.getElementById('displayAmount'),result=document.getElementById('result');
+function refresh(){const n=Number(amount.value);display.textContent=(Number.isFinite(n)&&n>0?n:0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' EUR';}
+amount.addEventListener('input',refresh);
+document.getElementById('simulate').addEventListener('click',()=>{refresh();const n=Number(amount.value);if(!Number.isFinite(n)||n<=0||n>10000){result.textContent='Veuillez saisir un montant compris entre 1 et 10 000 EUR pour cette démonstration.';return;}const country=document.getElementById('country').selectedOptions[0].text;const method=document.getElementById('method').value;result.textContent='Simulation préparée : '+display.textContent+' vers '+country+'. Réception souhaitée : '+method+'. Le taux et les frais ne sont pas encore disponibles : ils devront être fournis par un partenaire agréé.';});
+refresh();
+</script>
+</body></html>
