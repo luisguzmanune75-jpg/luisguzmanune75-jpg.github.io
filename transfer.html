@@ -45,6 +45,19 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 <div class="feature"><div class="ico">◇</div><b>Frais transparents</b><p>Frais et taux réels fournis par le partenaire.</p></div>
 </section>
 <section id="fonctionnement"><div class="eyebrow">Parcours client</div><h2>Simple, clair et sécurisé</h2><div class="steps"><div class="step"><b>01 · Préparer</b><p>Choisir le pays, le montant et le mode de réception.</p></div><div class="step"><b>02 · Vérifier</b><p>Le partenaire agréé effectue les contrôles d’identité et de conformité.</p></div><div class="step"><b>03 · Envoyer</b><p>Le transfert ne sera activé qu’après contrat, intégration et autorisations nécessaires.</p></div></div></section>
+<section class="card" id="espace-client" style="margin:0 0 42px">
+<div class="eyebrow">Espace client — étape 1</div>
+<h2>Préparer mon inscription</h2>
+<p class="sub">Découvrez le futur espace personnel SNG TRANSFER. Cette maquette ne crée pas encore de compte.</p>
+<form id="signupPreview">
+<div class="two">
+<div class="field"><label for="clientName">Nom et prénom</label><input id="clientName" autocomplete="off" placeholder="Nom et prénom" required></div>
+<div class="field"><label for="clientEmail">Adresse e-mail</label><input id="clientEmail" type="email" autocomplete="off" placeholder="nom@exemple.fr" required></div>
+</div>
+<div class="notice">Maquette de démonstration : n’entrez pas de vraies informations personnelles. Aucune donnée n’est envoyée ni enregistrée. La création sécurisée des comptes viendra après la mise en place du serveur et des contrôles nécessaires.</div>
+<button class="primary" type="submit">Tester l’aperçu d’inscription</button>
+<p class="sub" id="signupMessage" role="status" style="margin:12px 0 0">Aucun compte réel ne sera créé à cette étape.</p>
+</form></section>
 <section class="card partner" id="partenaires"><div><div class="eyebrow">Partenariats</div><h2>Construisons SNG TRANSFER ensemble</h2><p>Nous recherchons un établissement ou prestataire agréé capable de fournir les transferts, les taux, les paiements aux bénéficiaires et les contrôles réglementaires. Aucune affiliation ou autorisation avec MoneyGram n'est actuellement confirmée.</p></div><a href="mailto:partenariats@sngportal.fr?subject=Partenariat%20SNG%20TRANSFER">Contact partenariat</a></section>
 </main>
 <footer><div class="wrap">© SNG PORTAL — SNG TRANSFER. Prototype informatif. SNG Portal n'est pas actuellement un établissement de paiement ni un service de transfert de fonds. Aucun fonds de client n'est reçu ou détenu sur cette page.</div></footer>
@@ -54,5 +67,9 @@ function refresh(){const n=Number(amount.value);display.textContent=(Number.isFi
 amount.addEventListener('input',refresh);
 document.getElementById('simulate').addEventListener('click',()=>{refresh();const n=Number(amount.value);if(!Number.isFinite(n)||n<=0||n>10000){result.textContent='Veuillez saisir un montant compris entre 1 et 10 000 EUR pour cette démonstration.';return;}const country=document.getElementById('country').selectedOptions[0].text;const method=document.getElementById('method').value;result.textContent='Simulation préparée : '+display.textContent+' vers '+country+'. Réception souhaitée : '+method+'. Le taux et les frais ne sont pas encore disponibles : ils devront être fournis par un partenaire agréé.';});
 refresh();
+document.getElementById('signupPreview').addEventListener('submit',event=>{
+event.preventDefault();
+document.getElementById('signupMessage').textContent='Aperçu validé. Aucune donnée n’a été envoyée ou enregistrée et aucun compte réel n’a été créé.';
+});
 </script>
 </body></html>
