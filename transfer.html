@@ -71,6 +71,21 @@ footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);f
 <p id="profile-status" class="sub" role="status"></p>
 </form></div>\n<div class="notice">Les comptes sont gérés par Supabase Auth. N’entrez pas d’informations bancaires : aucun portefeuille ni transfert d’argent réel n’est activé pour le moment.</div>
 </section>
+<section class="card" id="destinataires" style="margin:0 0 42px">
+<div class="eyebrow">Mes bénéficiaires</div><h2>Gérer mes destinataires</h2>
+<p class="sub">Ajoutez un nom et un pays pour préparer votre carnet de destinataires. Ne saisissez aucune coordonnée bancaire ni numéro de carte.</p>
+<div id="recipient-area" hidden>
+<form id="recipient-form">
+<div class="field"><label for="recipient-name">Nom et prénom du destinataire</label><input id="recipient-name" maxlength="100" required placeholder="Nom du destinataire"></div>
+<div class="field"><label for="recipient-country">Pays</label><select id="recipient-country"><option>République dominicaine</option><option>France</option><option>Maroc</option><option>Sénégal</option><option>Côte d’Ivoire</option><option>Espagne</option><option>Belgique</option><option>Autre pays</option></select></div>
+<button class="primary" id="recipient-add" type="submit">Ajouter le destinataire</button>
+<p class="sub" id="recipient-status" role="status"></p>
+</form>
+<ul id="recipient-list" style="padding-left:20px"></ul>
+</div>
+<p id="recipient-login-note" class="notice">Connectez-vous à votre compte pour gérer votre carnet de destinataires.</p>
+<div class="notice">Pour le moment, seuls le nom et le pays sont enregistrés dans les métadonnées de votre compte. Les coordonnées de paiement ne sont pas collectées. Le transfert réel reste désactivé.</div>
+</section>
 <section class="card partner" id="partenaires"><div><div class="eyebrow">Partenariats</div><h2>Construisons SNG TRANSFER ensemble</h2><p>Nous recherchons un établissement ou prestataire agréé capable de fournir les transferts, les taux, les paiements aux bénéficiaires et les contrôles réglementaires. Aucune affiliation ou autorisation avec MoneyGram n'est actuellement confirmée.</p></div><a href="mailto:partenariats@sngportal.fr?subject=Partenariat%20SNG%20TRANSFER">Contact partenariat</a></section>
 </main>
 <footer><div class="wrap">© SNG PORTAL — SNG TRANSFER. Prototype informatif. SNG Portal n'est pas actuellement un établissement de paiement ni un service de transfert de fonds. Aucun fonds de client n'est reçu ou détenu sur cette page.</div></footer>
@@ -87,7 +102,7 @@ function setAuthMode(mode){authMode=mode;termsRow.style.display=mode==='signup'?
 document.getElementById('transfer-login-tab').addEventListener('click',()=>setAuthMode('login'));
 document.getElementById('transfer-signup-tab').addEventListener('click',()=>setAuthMode('signup'));
 function showTransferAccount(user){
- currentUser=user;authForm.hidden=true;document.querySelector('#espace-client .tabs').hidden=true;accountView.hidden=false;
+ currentUser=user;authForm.hidden=true;renderRecipients(user);document.querySelector('#espace-client .tabs').hidden=true;accountView.hidden=false;
  document.getElementById('transfer-account-email').textContent=user.email||'Compte client';
  document.getElementById('transfer-profile').hidden=false;
  document.getElementById('profile-name').value=user.user_metadata?.full_name||'';
@@ -118,9 +133,36 @@ document.getElementById('profile-form').addEventListener('submit',async e=>{
 });
 document.getElementById('transfer-logout').addEventListener('click',async()=>{
  const {error}=await supabase.auth.signOut();if(error){authStatus.textContent=error.message;return;}
- currentUser=null;accountView.hidden=true;authForm.hidden=false;document.querySelector('#espace-client .tabs').hidden=false;document.getElementById('transfer-profile').hidden=true;authForm.reset();setAuthMode('login');
+ currentUser=null;recipientArea.hidden=true;recipientLoginNote.hidden=false;accountView.hidden=true;authForm.hidden=false;document.querySelector('#espace-client .tabs').hidden=false;document.getElementById('transfer-profile').hidden=true;authForm.reset();setAuthMode('login');
 });
-const {data:{session}}=await supabase.auth.getSession();if(session?.user)showTransferAccount(session.user);
+
+const recipientArea=document.getElementById('recipient-area');
+const recipientLoginNote=document.getElementById('recipient-login-note');
+const recipientForm=document.getElementById('recipient-form');
+const recipientList=document.getElementById('recipient-list');
+function renderRecipients(user){
+ const list=Array.isArray(user.user_metadata?.sng_transfer_recipients)?user.user_metadata.sng_transfer_recipients:[];
+ recipientArea.hidden=false;recipientLoginNote.hidden=true;recipientList.replaceChildren();
+ list.forEach((item,index)=>{const li=document.createElement('li');li.style.margin='9px 0';li.textContent=item.name+' — '+item.country+' ';
+ const remove=document.createElement('button');remove.type='button';remove.textContent='Supprimer';remove.className='back';remove.addEventListener('click',()=>saveRecipients(list.filter((_,i)=>i!==index)));
+ li.appendChild(remove);recipientList.appendChild(li);});
+}
+async function saveRecipients(list){
+ const status=document.getElementById('recipient-status');status.textContent='Enregistrement…';
+ const {data,error}=await supabase.auth.updateUser({data:{sng_transfer_recipients:list}});
+ if(error){status.textContent=error.message||'Erreur lors de l’enregistrement.';return;}
+ currentUser=data.user;renderRecipients(data.user);status.textContent='Carnet de destinataires mis à jour.';
+}
+recipientForm.addEventListener('submit',async e=>{
+ e.preventDefault();if(!currentUser){return;}
+ const name=document.getElementById('recipient-name').value.trim();
+ const country=document.getElementById('recipient-country').value;
+ if(!name)return;
+ const existing=Array.isArray(currentUser.user_metadata?.sng_transfer_recipients)?currentUser.user_metadata.sng_transfer_recipients:[];
+ if(existing.length>=20){document.getElementById('recipient-status').textContent='Maximum de 20 destinataires dans cette version.';return;}
+ await saveRecipients([...existing,{name,country}]);recipientForm.reset();
+});
+const {data:{session}}=await supabase.auth.getSession();if(session?.user){showTransferAccount(session.user);renderRecipients(session.user);}
 const amount=document.getElementById('amount'),display=document.getElementById('displayAmount'),result=document.getElementById('result');
 function refresh(){const n=Number(amount.value);display.textContent=(Number.isFinite(n)&&n>0?n:0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' EUR';}
 amount.addEventListener('input',refresh);
