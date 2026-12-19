@@ -364,8 +364,7 @@
     .article-modal-footer { display:flex; gap:12px; flex-wrap:wrap; margin-top:34px; padding-top:24px; border-top:1px solid rgba(255,255,255,.1); }
     .article-modal-source-link { display:inline-flex; align-items:center; gap:7px; color:#fff; text-decoration:none; padding:10px 15px; border:1px solid rgba(255,255,255,.18); border-radius:10px; background:rgba(255,255,255,.06); font-weight:700; }
     .article-modal-source-link:hover { background:rgba(255,255,255,.12); }
-    .article-source-frame { width:100%; height:78vh; min-height:600px; border:0; display:block; background:#fff; }
-    .article-source-loading { padding:18px 28px; color:#b9c5d6; font-weight:700; }
+    .article-modal-preview { color:#d7dfeb; font-size:1.05rem; line-height:1.75; }
     body.article-modal-open { overflow:hidden; }
 
     /* Publications originales SNG Portal */
@@ -582,9 +581,10 @@
       <div class="article-modal-box" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
         <button id="article-modal-close" class="article-modal-close" type="button" aria-label="Fermer">×</button>
         <div class="article-modal-source" id="article-modal-source"></div>
-        <div class="article-source-loading" id="article-source-loading">Chargement de la source originale…</div>
-        <iframe id="article-source-frame" class="article-source-frame" title="Source originale de l'actualité" loading="eager"></iframe>
         <main class="article-modal-content" style="padding-top:18px">
+          <h2 id="article-modal-title" class="article-modal-title"></h2>
+          <p id="article-modal-preview" class="article-modal-lead"></p>
+          <p class="article-modal-text">Pour lire l'article complet, ouvrez directement le site du média d'origine. Certains médias bloquent l'affichage de leur page à l'intérieur de SNG Portal.</p>
           <div class="article-modal-footer">
             <a id="article-modal-link" class="article-modal-source-link" target="_blank" rel="noopener noreferrer" hidden>Ouvrir la source originale ↗</a>
           </div>
@@ -881,25 +881,22 @@
 
     const modal = document.getElementById("article-modal");
     const source = document.getElementById("article-modal-source");
-    const frame = document.getElementById("article-source-frame");
-    const loading = document.getElementById("article-source-loading");
     const link = document.getElementById("article-modal-link");
+    const title = document.getElementById("article-modal-title");
+    const preview = document.getElementById("article-modal-preview");
     const url = getArticleUrl(article);
     const sourceName = article.source?.name || article.source || "Source originale";
 
     source.textContent = `${sourceName} • Source originale`;
-    loading.hidden = false;
+    title.textContent = article.title || "Actualité SNG Portal";
+    preview.textContent = article.description || article.content || "Retrouvez les informations essentielles dans l'article du média d'origine.";
 
     if (url) {
       link.href = url;
       link.hidden = false;
-      frame.src = url;
-      frame.onload = () => { loading.hidden = true; };
-      frame.onerror = () => { loading.textContent = "La source ne permet pas l'affichage intégré. Utilisez « Ouvrir la source originale »."; };
     } else {
-      frame.removeAttribute("src");
+      link.removeAttribute("href");
       link.hidden = true;
-      loading.textContent = "Source originale indisponible.";
     }
 
     modal.classList.add("active");
