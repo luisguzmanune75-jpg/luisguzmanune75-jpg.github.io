@@ -128,6 +128,15 @@
       .hero-stream:after{font-size:30px;letter-spacing:2px}
     }
 
+
+    #public-preview{display:block!important;max-width:1180px!important;margin:34px auto 60px!important;padding:28px!important}
+    #public-preview>.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    #public-preview .trailer-card{min-width:0}
+    #public-preview .trailer-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+    #public-preview .trailer-card .coming{display:inline-block;margin-top:8px}
+    @media(max-width:760px){#public-preview>.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){#public-preview>.catalog-grid{grid-template-columns:1fr}#public-preview{padding:18px!important}}
+
   </style>
 </head>
 <body>
@@ -149,7 +158,7 @@
     <p>Créez votre compte ou connectez-vous, puis activez votre abonnement Premium à 4,99 € par mois pour accéder à tous les contenus disponibles dans le catalogue.</p>
 
 
-    <section class="panel" id="public-preview" hidden style="margin:28px auto;max-width:920px">
+    <section class="panel" id="public-preview" style="margin:28px auto;max-width:920px">
       <p class="notice">Catalogue public — accès sans compte</p>
       <p>Vous pouvez consulter les bandes-annonces officielles sans créer de compte. Les films complets et les achats ne sont pas disponibles ici.</p>
       <div class="catalog-tools">
