@@ -61,11 +61,57 @@
     .back{display:inline-block;margin-top:18px}
     footer{text-align:center;color:#aaa;padding:25px}
     [hidden]{display:none!important}
+
+    /* Refonte cinéma — inspiration plateforme de streaming */
+    body{background:#080b12;color:#f7f7f4;font-family:Inter,Arial,Helvetica,sans-serif}
+    header{position:sticky;top:0;z-index:20;padding:0;background:rgba(7,9,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
+    header .wrap{width:min(1320px,calc(100% - 44px));min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    header .wrap:after{content:"ACCUEIL   •   CATALOGUE   •   MON COMPTE";color:#b9bdc7;font-size:12px;font-weight:800;letter-spacing:1.2px;word-spacing:10px}
+    header a{color:#f4c84a;font-size:19px;letter-spacing:.3px}
+    main.wrap{width:min(1320px,calc(100% - 44px));padding:0 0 55px;text-align:left}
+    main>.tag{margin-top:42px}
+    main>h1{font-size:clamp(3.2rem,8vw,6.6rem);line-height:.98;letter-spacing:-3px;margin:18px 0}
+    main>p:not(.back){max-width:760px;font-size:17px}
+    .hero-stream{position:relative;min-height:440px;margin:0 -1px 42px;padding:74px 6%;display:flex;align-items:center;overflow:hidden;border-radius:0 0 24px 24px;background:linear-gradient(90deg,rgba(5,8,14,.98) 0%,rgba(5,8,14,.82) 43%,rgba(5,8,14,.12) 100%),linear-gradient(0deg,#080b12 0%,transparent 42%),radial-gradient(ellipse at 78% 28%,#a77b32 0%,#51402b 22%,#202638 48%,#101522 72%);box-shadow:0 22px 65px rgba(0,0,0,.4)}
+    .hero-stream:after{content:"SNG PRIVATE";position:absolute;right:5%;bottom:8%;font-size:clamp(34px,7vw,100px);font-weight:900;letter-spacing:5px;color:rgba(255,255,255,.08);white-space:nowrap}
+    .hero-copy{position:relative;z-index:1;max-width:620px}
+    .hero-kicker{display:inline-block;color:#f4c84a;font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    .hero-copy h2{font-size:clamp(38px,6vw,72px);line-height:1.02;margin:16px 0;letter-spacing:-2px}
+    .hero-copy p{font-size:17px;max-width:570px;color:#e0e1e5}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+    .hero-actions a{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:7px;font-weight:900;background:#f4c84a;color:#151515}
+    .hero-actions a.secondary{background:rgba(255,255,255,.14);color:white;border:1px solid rgba(255,255,255,.22)}
+    .panel{background:#121722;border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 12px 35px rgba(0,0,0,.22)}
+    .auth-panel{max-width:620px;margin:35px auto}
+    .catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .trailer-card,.catalog-card{background:#151b27;border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:14px;transition:transform .2s,border-color .2s}
+    .trailer-card:hover,.catalog-card:hover{transform:translateY(-4px);border-color:rgba(244,200,74,.65)}
+    .trailer-card h3,.catalog-card h3{color:#f4c84a}
+    .trailer-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+    .coming{background:rgba(244,200,74,.12);border-color:rgba(244,200,74,.35)}
+    .submit,.tabs button.active,.back{background:linear-gradient(135deg,#d9a928,#ffe18a);color:#17130a}
+    .tabs button{background:#202635;border-color:#343b4b}
+    input[type=email],input[type=password],.catalog-tools input{background:#0b1019;border-color:#343b4b}
+    footer{background:#07090f;border-top:1px solid rgba(255,255,255,.08)}
+    @media(max-width:760px){header .wrap:after{content:"";}.hero-stream{min-height:390px;padding:48px 24px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main>h1{letter-spacing:-1px}}
+    @media(max-width:520px){.catalog-grid{grid-template-columns:1fr}.hero-stream{margin-left:-8px;margin-right:-8px}.hero-copy p{font-size:15px}}
+
   </style>
 </head>
 <body>
-  <header><div class="wrap"><a href="./index.html">← SNG PORTAL</a></div></header>
+  <header><div class="wrap"><a href="./index.html">SNG PORTAL</a></div></header>
   <main class="wrap">
+    <section class="hero-stream">
+      <div class="hero-copy">
+        <span class="hero-kicker">L'expérience cinéma privée • 18+</span>
+        <h2>Le cinéma.<br><span style="color:#f4c84a">En toute liberté.</span></h2>
+        <p>Retrouvez les contenus disponibles dans votre espace membre avec un seul abonnement de 4,99 € par mois. Tout le catalogue inclus, sans paiement par film.</p>
+        <div class="hero-actions">
+          <a href="#account-title">Créer mon compte</a>
+          <a class="secondary" href="#account-title">Se connecter</a>
+        </div>
+      </div>
+    </section>
     <div class="tag">ESPACE PRIVÉ • 18+</div>
     <h1>SNG <span>PRIVATE</span></h1>
     <p>Créez votre compte ou connectez-vous, puis activez votre abonnement Premium à 4,99 € par mois pour accéder à tous les contenus disponibles dans le catalogue.</p>
