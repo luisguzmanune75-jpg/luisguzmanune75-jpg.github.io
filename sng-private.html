@@ -74,7 +74,10 @@
     main>p:not(.back){max-width:760px;font-size:17px}
     .hero-stream{position:relative;min-height:440px;margin:0 -1px 42px;padding:74px 6%;display:flex;align-items:center;overflow:hidden;border-radius:0 0 24px 24px;background:linear-gradient(90deg,rgba(5,8,14,.96) 0%,rgba(5,8,14,.78) 38%,rgba(5,8,14,.08) 100%),linear-gradient(0deg,#080b12 0%,transparent 42%),url("./sng-private-hero.jpg") center 35%/cover no-repeat;box-shadow:0 22px 65px rgba(0,0,0,.4)}
     .hero-stream:after{content:"SNG PRIVATE";position:absolute;right:5%;bottom:8%;font-size:clamp(34px,7vw,100px);font-weight:900;letter-spacing:5px;color:rgba(255,255,255,.08);white-space:nowrap}
-    .hero-copy{position:relative;z-index:1;max-width:620px}
+    .hero-copy{display:none!important}
+    .hero-stream:after{display:none!important}
+    .hero-stream{background-image:url("./sng-private-hero.jpg");background-size:100% 125%;background-position:center 62%;background-repeat:no-repeat;min-height:500px}
+    @media(max-width:760px){.hero-stream{background-size:auto 125%;background-position:58% 62%;min-height:420px}}
     .hero-kicker{display:inline-block;color:#f4c84a;font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
     .hero-copy h2{font-size:clamp(38px,6vw,72px);line-height:1.02;margin:16px 0;letter-spacing:-2px}
     .hero-copy p{font-size:17px;max-width:570px;color:#e0e1e5}
