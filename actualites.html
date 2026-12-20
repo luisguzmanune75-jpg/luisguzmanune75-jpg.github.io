@@ -673,6 +673,14 @@
       if (!response.ok) throw new Error("Editorial API unavailable");
       const data = await response.json();
       const articles = Array.isArray(data.articles) ? data.articles : [];
+      articles.unshift({
+        title: "Naruto revient : un nouveau manga confirmé pour 2027",
+        category: "Culture • Manga & Anime",
+        publishedAt: "2026-12-20T09:00:00+01:00",
+        description: "Masashi Kishimoto reprend le dessin de Naruto pour une mini-série prévue en 2027. Jeu mobile, jeu de cartes et anime crossover font aussi partie des annonces.",
+        imageUrl: "https://cmsapi-frontend.naruto-official.com/site/api/naruto/Image/get?path=%2Fnaruto%2Fjp%2Fnews%2F2026%2F12%2F15%2FydBifdtLi48L8i5n%2F7hiCbCKpe6kSZLSmPfMfxzoGHOexBfV0.jpeg",
+        articleUrl: "./naruto-2027.html"
+      });
       grid.innerHTML = "";
       articles.forEach(article => {
         const card = document.createElement("article");
@@ -693,7 +701,12 @@
         body.append(kicker, title, description);
         const actions = document.createElement("div"); actions.className = "sng-editorial-actions";
         const videoUrl = editorialSafeUrl(article.videoUrl || "");
+        const articleUrl = article.articleUrl === "./naruto-2027.html" ? article.articleUrl : editorialSafeUrl(article.articleUrl || "");
         const affiliateUrl = editorialSafeUrl(article.affiliateUrl || "");
+        if (articleUrl) {
+          const readLink = document.createElement("a"); readLink.href = articleUrl;
+          readLink.textContent = "Lire l’article"; actions.appendChild(readLink);
+        }
         if (videoUrl) {
           const video = document.createElement("a"); video.href = videoUrl; video.target = "_blank"; video.rel = "noopener noreferrer";
           video.textContent = "▶ Regarder la vidéo"; actions.appendChild(video);
