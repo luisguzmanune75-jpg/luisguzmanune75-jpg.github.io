@@ -68,10 +68,10 @@
   <main class="wrap">
     <div class="tag">ESPACE PRIVÉ • 18+</div>
     <h1>SNG <span>PRIVATE</span></h1>
-    <p>Un espace membre privé intégré à SNG Portal. L’abonnement SNG PRIVATE est de 4,99 € par mois et donne accès à tous les films et contenus disponibles dans le catalogue membre, sans paiement supplémentaire par film.</p>
+    <p>Créez votre compte ou connectez-vous, puis activez votre abonnement Premium à 4,99 € par mois pour accéder à tous les contenus disponibles dans le catalogue.</p>
 
 
-    <section class="panel" id="public-preview" style="margin:28px auto;max-width:920px">
+    <section class="panel" id="public-preview" hidden style="margin:28px auto;max-width:920px">
       <p class="notice">Catalogue public — accès sans compte</p>
       <p>Vous pouvez consulter les bandes-annonces officielles sans créer de compte. Les films complets et les achats ne sont pas disponibles ici.</p>
       <div class="catalog-tools">
@@ -282,11 +282,15 @@
         </div>
         <p class="notice">Vous êtes connecté.</p>
         <p class="account" id="account-email"></p>
-        <div class="panel" id="membership-panel" style="margin:18px 0;padding:20px">
-          <p class="notice">Abonnement SNG PRIVATE Premium</p>
-          <p id="membership-status">Vérification de votre abonnement…</p>
-          <a class="submit" id="subscribe-button" href="#" style="display:inline-block;text-align:center;text-decoration:none">S’abonner — 4,99 €/mois</a>
+        <div class="panel" id="membership-panel" style="margin:18px 0;padding:24px">
+          <p class="notice">Étape 2 — Activer mon abonnement SNG PRIVATE</p>
+          <h2 style="margin:8px 0;color:#f5df91">4,99 € / mois</h2>
+          <p>Tous les films et contenus disponibles dans le catalogue sont inclus. Aucun paiement supplémentaire par film.</p>
+          <p id="membership-status" class="status" role="status" aria-live="polite">Vérification de votre abonnement…</p>
+          <a class="submit" id="subscribe-button" href="#" style="display:inline-block;text-align:center;text-decoration:none">Activer mon abonnement — 4,99 €/mois</a>
         </div>
+        <div id="premium-content" hidden>
+
         <p>Votre compte est créé. Voici les espaces prévus pour les membres.</p>
         <div class="panel" style="margin:18px 0;padding:18px">
           <p class="notice">Galerie privée</p>
@@ -305,6 +309,7 @@
           <p>Les films et contenus publiés dans le catalogue membre sont accessibles avec l’abonnement actif. Les contenus seront ajoutés progressivement par l’équipe SNG Portal, après vérification des droits de diffusion.</p>
           <p class="small">L’abonnement est géré depuis SNG Portal avec Stripe. L’accès Premium est accordé après confirmation du paiement. Les contenus disponibles seront visibles dans l’espace membre.</p>
         </div>
+        </div>
         <form id="change-password-form">
           <label for="member-new-password">Changer mon mot de passe</label>
           <input id="member-new-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Nouveau mot de passe (8 caractères minimum)">
@@ -317,7 +322,7 @@
 
     <section class="panel">
       <p class="notice">Ouverture progressive</p>
-      <p>Les photos, vidéos, abonnements et paiements ne sont pas encore activés. Aucun achat n’est proposé sur cette page pour le moment.</p>
+      <p>Les contenus réservés aux membres apparaissent après connexion et confirmation de l’abonnement.</p>
       <p>L’accès définitif aux contenus réservés aux adultes sera ouvert uniquement après mise en place d’un dispositif de vérification de l’âge conforme aux règles applicables en France.</p>
       <p>Les modèles seront fictifs et clairement adultes. Aucun contenu représentant des mineurs ni l’image d’une personne réelle sans autorisation ne sera accepté.</p>
     </section>
@@ -421,7 +426,7 @@
       const statusEl = document.getElementById('membership-status');
       const subscribeButton = document.getElementById('subscribe-button');
       subscribeButton.href = STRIPE_PAYMENT_LINK + '?client_reference_id=' + encodeURIComponent(user.id);
-      statusEl.textContent = 'Abonnement non confirmé. Après le paiement, revenez ici : votre accès sera activé lorsque Stripe aura confirmé la souscription.';
+      statusEl.textContent = 'Vérification de votre abonnement…';
       try {
         const { data, error } = await supabase
           .from('sng_private_memberships')
@@ -433,13 +438,16 @@
             (!data.current_period_end || new Date(data.current_period_end) > new Date())) {
           statusEl.textContent = 'Abonnement actif. Merci ! Votre accès Premium est confirmé.';
           subscribeButton.hidden = true;
+          document.getElementById('premium-content').hidden = false;
         } else {
-          statusEl.textContent = 'Aucun abonnement actif détecté. Vous pouvez vous abonner pour 4,99 € par mois.';
+          statusEl.textContent = 'Votre compte est prêt. Activez votre abonnement pour ouvrir le catalogue complet.';
           subscribeButton.hidden = false;
+          document.getElementById('premium-content').hidden = true;
         }
       } catch (_error) {
-        statusEl.textContent = 'Le statut Premium sera disponible après la configuration du serveur de paiement.';
+        statusEl.textContent = 'Impossible de vérifier l’abonnement pour le moment. Réessayez dans quelques instants.';
         subscribeButton.hidden = false;
+        document.getElementById('premium-content').hidden = true;
       }
     }
 
