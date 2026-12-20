@@ -96,6 +96,38 @@
     @media(max-width:760px){header .wrap:after{content:"";}.hero-stream{min-height:390px;padding:48px 24px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main>h1{letter-spacing:-1px}}
     @media(max-width:520px){.catalog-grid{grid-template-columns:1fr}.hero-stream{margin-left:-8px;margin-right:-8px}.hero-copy p{font-size:15px}}
 
+
+    /* Finition cinéma : hiérarchie visuelle, affiches et rails */
+    main>.tag, main>h1, main>p:not(.back){display:none}
+    .hero-stream{min-height:470px;margin-bottom:54px;border-radius:0 0 18px 18px}
+    .hero-copy{max-width:570px}
+    .hero-copy h2{font-weight:900}
+    .auth-panel{margin:42px auto 54px;max-width:650px;padding:30px}
+    #signed-view>.panel:first-child{padding:26px;margin-top:22px}
+    #signed-view>.panel:first-child>.catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .catalog-card{min-height:190px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+    .catalog-card h3{font-size:17px}
+    .catalog-card .coming{margin-top:auto}
+    #movie-catalog{margin-top:30px!important}
+    #movie-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+    .trailer-card{overflow:hidden;padding:13px}
+    .trailer-card h3{font-size:18px;line-height:1.25}
+    .trailer-card p{font-size:14px}
+    .trailer-frame{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    .catalog-tools input:focus,input:focus{outline:2px solid #f4c84a;outline-offset:2px}
+    .hero-actions a:hover,.submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    @media(max-width:760px){
+      .hero-stream{min-height:400px;margin-bottom:34px}
+      #signed-view>.panel:first-child>.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .auth-panel{margin:25px auto;padding:20px}
+    }
+    @media(max-width:480px){
+      #signed-view>.panel:first-child>.catalog-grid,#movie-grid{grid-template-columns:1fr}
+      .hero-copy h2{font-size:40px}
+      .hero-stream:after{font-size:30px;letter-spacing:2px}
+    }
+
   </style>
 </head>
 <body>
