@@ -1,0 +1,17 @@
+
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sngportal.app",
+      "sha256_cert_fingerprints": [
+        "D6:E0:32:BF:BD:D3:8E:8E:26:61:5C:8E:C5:D8:20:39:BD:E7:21:F6:CC:61:B8:90:79:1F:0E:96:E0:74:BA:E1",
+        "14:6D:C0:89:DA:B8:1C:5A:A6:DF:F9:49:2C:B9:91:11:4A:1F:CD:01:8E:05:C8:77:1B:5A:64:93:4A:A5:1C:74",
+        "96:4E:D1:D2:7F:E7:90:AA:A1:3E:01:67:1C:54:9B:5F:D5:F8:F4:A1:51:43:EB:9A:21:67:3D:2C:89:B8:94:79"
+      ]
+    }
+  }
+]
