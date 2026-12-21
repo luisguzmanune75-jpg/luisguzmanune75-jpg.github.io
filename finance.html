@@ -60,6 +60,14 @@
       #tradeForm .btn{width:max-content;max-width:100%}
     }
 
+
+    /* Promotion externe ZEN.COM — SNG Finance */
+    .zen-promo{display:grid;grid-template-columns:1fr;gap:18px;padding:18px;border:1px solid rgba(212,175,55,.38);border-radius:26px;background:linear-gradient(145deg,rgba(8,20,39,.96),rgba(17,39,69,.92));box-shadow:0 20px 55px rgba(0,0,0,.28)}
+    .zen-promo img{display:block;width:100%;height:auto;border-radius:17px;border:1px solid rgba(245,223,145,.25)}
+    .zen-promo-copy{text-align:center}
+    .zen-promo-copy p{color:var(--muted);margin:7px auto 16px;max-width:760px}
+    .zen-promo .btn{min-height:48px}
+
     /* Affichage compact des cartes de formation : deux colonnes */
     .grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
   
@@ -126,6 +134,18 @@
           <p class="sng-demo-note">Pertes réalisées : à renseigner après confirmation du courtier.</p>
         </div>
         <p class="sng-demo-note">Prototype visuel uniquement. Aucun compte client, dépôt, paiement, retrait ou ordre de Bourse n'est activé. Les espaces privés nécessiteront une authentification sécurisée et un service financier partenaire autorisé.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="zen-com" aria-labelledby="zen-com-title">
+      <div class="zen-promo">
+        <img src="./assets/zen-sng-finance.svg" alt="Promotion SNG Finance : découvrez ZEN.COM et ouvrez votre compte">
+        <div class="zen-promo-copy">
+          <h2 id="zen-com-title">Ouvrez votre compte ZEN.COM</h2>
+          <p>Découvrez les services de compte multidevise, de paiement et de cashback proposés par ZEN.COM. L’inscription et la vérification d’identité s’effectuent directement auprès de ZEN.COM.</p>
+          <a class="btn primary" href="https://www.zen.com/fr/compte-multidevise/eur/" target="_blank" rel="noopener noreferrer sponsored">OUVRIR MON COMPTE ZEN.COM ↗</a>
+          <p class="hint" style="margin-top:12px">Publicité / lien externe. SNG Portal est indépendant de ZEN.COM et ne crée ni ne gère les comptes.</p>
+        </div>
       </div>
     </section>
 
