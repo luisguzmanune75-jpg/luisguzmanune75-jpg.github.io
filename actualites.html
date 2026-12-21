@@ -795,7 +795,7 @@
           <h3 class="article-title">${article.title || "Titre indisponible"}</h3>
           <p class="article-desc">${shortText(article.description || "Pas de description disponible.", 130)}</p>
           <div class="article-actions">
-            <button class="read-more" type="button" data-article-index="${index}">Lire plus</button>
+            <button class="read-more" type="button" data-article-index="${index}">Lire l’article complet ↗</button>
             <button class="share-btn" type="button" data-article-index="${index}">Partager</button>
             <span class="share-msg" hidden>Lien copié ✅</span>
           </div>
@@ -1050,7 +1050,18 @@
     if (readButton) {
       event.preventDefault();
       event.stopPropagation();
-      openArticleModal(Number(readButton.dataset.articleIndex));
+      const articleIndex = Number(readButton.dataset.articleIndex);
+      const article = currentArticles[articleIndex];
+      const articleUrl = getArticleUrl(article);
+      if (articleUrl) {
+        const sourceLink = document.createElement("a");
+        sourceLink.href = articleUrl;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.click();
+      } else {
+        openArticleModal(articleIndex);
+      }
     }
   });
 
