@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sélection de produits recommandés par SNG Boutique.">
+  <title>SNG Boutique — Sélection Amazon</title>
+  <style>
+    :root{color-scheme:dark;--gold:#d8b45a;--navy:#101827;--panel:#192438}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(145deg,#080d16,#142238);color:#f7f7f7;font:16px/1.6 Arial,sans-serif}
+    main{width:min(920px,calc(100% - 32px));margin:48px auto}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:32px}
+    .mark{display:grid;place-items:center;width:54px;height:54px;border:2px solid var(--gold);border-radius:50%;color:var(--gold);font-weight:900}
+    h1{margin:0;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1}
+    .sub{color:#c6ccd6;margin:8px 0 28px}
+    .product{display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:center;padding:24px;border:1px solid #39465a;border-radius:20px;background:var(--panel)}
+    .visual{display:grid;place-items:center;min-height:150px;border-radius:14px;background:#24344a;font-size:4rem}
+    .tag{color:var(--gold);font-size:.8rem;font-weight:bold;letter-spacing:.1em;text-transform:uppercase}
+    h2{margin:6px 0 8px;font-size:1.35rem}
+    p{color:#d0d5de}
+    .buy{display:inline-block;margin-top:8px;padding:12px 18px;border-radius:10px;background:var(--gold);color:#171717;text-decoration:none;font-weight:800}
+    .disclosure{margin-top:24px;padding:16px;border-left:3px solid var(--gold);background:#111c2c;color:#c6ccd6;font-size:.9rem}
+    footer{margin-top:32px;color:#8f9aaa;font-size:.85rem}
+    @media(max-width:600px){main{margin:28px auto}.product{grid-template-columns:1fr}.visual{min-height:120px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><div class="mark">SNG</div><div><strong>SNG PORTAL</strong><div style="color:#aeb8c8">Boutique • Sélection de produits</div></div></header>
+    <p class="tag">Sélection SNG</p>
+    <h1>La boutique SNG</h1>
+    <p class="sub">Une première sélection de produits avec accès direct à Amazon.</p>
+    <article class="product">
+      <div class="visual" aria-hidden="true">🧼</div>
+      <div>
+        <span class="tag">Maison & entretien</span>
+        <h2>Percarbonate de sodium Mariette — 500 g</h2>
+        <p>Consultez la fiche du produit sur Amazon pour vérifier le prix, les informations et la disponibilité actuels.</p>
+        <a class="buy" href="https://link.amazon/B067VH68P" target="_blank" rel="sponsored nofollow noopener">Voir le produit sur Amazon</a>
+      </div>
+    </article>
+    <aside class="disclosure">SNG Portal participe au Programme Partenaires Amazon. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises. Le prix affiché et la disponibilité sont ceux indiqués par Amazon.</aside>
+    <footer>© SNG Portal — Boutique indépendante. Cette page ne modifie pas les autres pages du portail.</footer>
+  </main>
+</body>
+</html>
