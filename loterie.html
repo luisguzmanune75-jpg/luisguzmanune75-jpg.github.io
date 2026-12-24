@@ -905,241 +905,91 @@ h1 {
     SNG Portal — fond bien placé et 16 loteries visibles sur la page.
   </div>
   <script>
-    const APIVERVE_API_KEY = "TA_CLE_API_ICI";
-    const APIVERVE_URL = "https://api.apiverve.com/v1/lottery";
-
-    const LOTTERY_ALIASES = {
-      "New York": ["New York", "New York Loteria", "NY Lottery"],
-      "République dominicaine": ["République dominicaine", "Dominican Republic", "Lotería Nacional Dominicana"],
-      "Powerball": ["Powerball"],
-      "EuroMillions": ["EuroMillions", "Euromillions"],
-      "France": ["France", "Loto France", "FDJ Loto"],
-      "Italie": ["Italie", "Italy", "SuperEnalotto"],
-      "Brésil": ["Brésil", "Brazil", "Mega-Sena", "Mega Sena"],
-      "Canada": ["Canada", "Lotto Max"],
-      "Royaume-Uni": ["Royaume-Uni", "United Kingdom", "UK Lotto"],
-      "Allemagne": ["Allemagne", "Germany", "Lotto 6aus49", "Lotto 6 aus 49"],
-      "Espagne": ["Espagne", "Spain", "La Primitiva"],
-      "Mexique": ["Mexique", "Mexico", "Melate"],
-      "Argentine": ["Argentine", "Argentina", "Quini 6"],
-      "Japon": ["Japon", "Japan", "Loto 6 Japan", "Loto 6"],
-      "Australie": ["Australie", "Australia", "Saturday Lotto"],
-      "Portugal": ["Portugal", "Totoloto"]
+    // SNG Portal — mode sans API : aucun résultat gagnant n'est inventé.
+    const OFFICIAL_LOTTERY_SITES = {
+      "New York": ["New York Lottery", "https://nylottery.ny.gov/"],
+      "République dominicaine": ["Lotería Nacional Dominicana", "https://loterianacional.gob.do/"],
+      "Powerball": ["Powerball", "https://www.powerball.com/"],
+      "EuroMillions": ["FDJ — EuroMillions", "https://www.fdj.fr/jeux-de-tirage/euromillions-my-million"],
+      "France": ["FDJ — Loto", "https://www.fdj.fr/jeux-de-tirage/loto"],
+      "Italie": ["SuperEnalotto", "https://www.superenalotto.it/"],
+      "Brésil": ["Caixa — Loterias", "https://loterias.caixa.gov.br/"],
+      "Canada": ["OLG — Lotto Max", "https://www.olg.ca/"],
+      "Royaume-Uni": ["The National Lottery", "https://www.national-lottery.co.uk/"],
+      "Allemagne": ["Lotto.de", "https://www.lotto.de/"],
+      "Espagne": ["Loterías y Apuestas del Estado", "https://www.loteriasyapuestas.es/"],
+      "Mexique": ["Pronósticos", "https://www.pronosticos.gob.mx/"],
+      "Argentine": ["Lotería de Santa Fe — Quini 6", "https://www.loteriasantafe.gov.ar/"],
+      "Japon": ["Takarakuji", "https://www.takarakuji-official.jp/"],
+      "Australie": ["The Lott", "https://www.thelott.com/"],
+      "Portugal": ["Jogos Santa Casa", "https://www.jogossantacasa.pt/"]
     };
 
-    function normalizeText(value) {
-      return String(value || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim()
-        .toLowerCase();
+    function showOfficialLinks() {
+      const cards = document.querySelectorAll(".lottery-card[data-lottery]");
+      cards.forEach((card) => {
+        const name = card.getAttribute("data-lottery");
+        const official = OFFICIAL_LOTTERY_SITES[name];
+        const numbers = card.querySelector('[data-field="numbers"]');
+        const date = card.querySelector('[data-field="date"]');
+        const jackpot = card.querySelector('[data-field="jackpot"]');
+        const site = card.querySelector('[data-field="site"]');
+
+        if (numbers) numbers.innerHTML = '<span class="number-ball muted">À vérifier</span>';
+        if (date) date.textContent = "Voir le dernier tirage";
+        if (jackpot) jackpot.textContent = "Non communiqué";
+        if (site) {
+          if (official) {
+            const link = document.createElement("a");
+            link.href = official[1];
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = official[0];
+            link.style.color = "#e0c777";
+            link.style.textDecoration = "underline";
+            site.replaceChildren(link);
+          } else {
+            site.textContent = "Site officiel à confirmer";
+          }
+        }
+      });
+
+      const updated = document.querySelector("[data-global-last-update]");
+      if (updated) updated.textContent = "Liens officiels disponibles";
+      const status = document.querySelector("[data-live-status]");
+      if (status) status.textContent = "SANS API";
     }
 
-    function formatDateFR(value) {
-      if (!value) return "Indisponible";
-      const d = new Date(value);
-      if (Number.isNaN(d.getTime())) return String(value);
-      return d.toLocaleDateString("fr-FR", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
+    // Recherche et boutons de raccourci : filtrent les cartes sans recharger la page.
+    function setupLotterySearch() {
+      const input = document.querySelector(".search-box input");
+      const button = document.querySelector(".search-box button");
+      const cards = Array.from(document.querySelectorAll(".lottery-card[data-lottery]"));
+
+      function filterCards(value) {
+        const query = value.trim().toLocaleLowerCase("fr");
+        cards.forEach((card) => {
+          const text = (card.innerText || "").toLocaleLowerCase("fr");
+          card.hidden = query !== "" && !text.includes(query);
+        });
+      }
+
+      if (button && input) button.addEventListener("click", () => filterCards(input.value));
+      if (input) input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") filterCards(input.value);
+      });
+
+      document.querySelectorAll(".quick-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const value = chip.textContent.trim();
+          if (input) input.value = value;
+          filterCards(value);
+        });
       });
     }
 
-    function formatJackpot(value) {
-      if (value === null || value === undefined || value === "") return "Non communiqué";
-      return String(value);
-    }
-
-    function renderNumbers(container, numbers) {
-      if (!container) return;
-      const safeNumbers = Array.isArray(numbers) ? numbers : [];
-      const bonusNumbers = safeNumbers
-        .filter((entry) => entry && typeof entry === "object" && entry.isBonus)
-        .map((entry) => entry.value);
-      const mainNumbers = safeNumbers
-        .map((entry) => {
-          if (entry && typeof entry === "object" && entry.isBonus) return null;
-          return entry && typeof entry === "object" ? entry.value : entry;
-        })
-        .filter((n) => n !== undefined && n !== null && n !== "");
-
-      if (!mainNumbers.length && !bonusNumbers.length) {
-        container.innerHTML = "<span class='number-ball muted'>--</span>";
-        return;
-      }
-
-      const mainMarkup = mainNumbers
-        .map((n) => `<span class="number-ball">${String(n).padStart(2, "0")}</span>`)
-        .join("");
-      const bonusMarkup = bonusNumbers
-        .map((n) => `<span class="number-ball bonus">${String(n).padStart(2, "0")}</span>`)
-        .join("");
-      container.innerHTML = `${mainMarkup}${bonusMarkup}`;
-    }
-
-    function pickLotteryItem(apiData, wantedName) {
-      if (!apiData) return null;
-
-      const aliases = (LOTTERY_ALIASES[wantedName] || [wantedName]).map(normalizeText);
-
-      const items =
-        Array.isArray(apiData) ? apiData :
-        Array.isArray(apiData.data) ? apiData.data :
-        Array.isArray(apiData.results) ? apiData.results :
-        Array.isArray(apiData.lotteries) ? apiData.lotteries :
-        [];
-
-      for (const item of items) {
-        const candidates = [
-          item.name,
-          item.lottery,
-          item.title,
-          item.country,
-          item.game,
-          item.displayName
-        ].map(normalizeText);
-
-        if (candidates.some((c) => aliases.includes(c))) {
-          return item;
-        }
-      }
-
-      return null;
-    }
-
-    function extractNumbers(item) {
-      if (!item) return [];
-      const mainNumbers = item.numbers || item.results || item.draw || item.mainNumbers || [];
-      const bonusNumbers = item.bonusNumbers || item.specialNumbers || item.stars || item.powerball || item.extra || [];
-
-      const asArray = Array.isArray(mainNumbers) ? mainNumbers : [mainNumbers];
-      const main = asArray.filter((n) => n !== undefined && n !== null && n !== "");
-
-      if (Array.isArray(bonusNumbers)) {
-        return [
-          ...main,
-          ...bonusNumbers.map((n) => ({ value: n, isBonus: true }))
-        ];
-      }
-
-      if (bonusNumbers !== undefined && bonusNumbers !== null && bonusNumbers !== "") {
-        return [...main, { value: bonusNumbers, isBonus: true }];
-      }
-
-      return main;
-    }
-
-    function extractDate(item) {
-      if (!item) return "";
-      return item.date || item.drawDate || item.lastDrawDate || item.updatedAt || item.updated_at || "";
-    }
-
-    function extractJackpot(item) {
-      if (!item) return "";
-      return item.jackpot || item.prize || item.amount || item.topPrize || "";
-    }
-
-    function extractSite(item) {
-      if (!item) return "";
-      return item.site || item.website || item.url || item.officialSite || "";
-    }
-
-    function setUnavailable(card) {
-      renderNumbers(card.querySelector('[data-field="numbers"]'), []);
-      const dateEl = card.querySelector('[data-field="date"]');
-      const jackpotEl = card.querySelector('[data-field="jackpot"]');
-      const siteEl = card.querySelector('[data-field="site"]');
-
-      if (dateEl) dateEl.textContent = "Indisponible";
-      if (jackpotEl) jackpotEl.textContent = "Indisponible";
-      if (siteEl) siteEl.textContent = "Indisponible";
-    }
-
-    async function loadLotteries() {
-      try {
-        const statusEl = document.querySelector("[data-live-status]");
-        if (statusEl) statusEl.textContent = "Chargement...";
-        document.querySelectorAll(".lottery-card[data-lottery]").forEach((card) => {
-          const dateEl = card.querySelector('[data-field="date"]');
-          const jackpotEl = card.querySelector('[data-field="jackpot"]');
-          const siteEl = card.querySelector('[data-field="site"]');
-          if (dateEl) dateEl.textContent = "Chargement...";
-          if (jackpotEl) jackpotEl.textContent = "Chargement...";
-          if (siteEl) siteEl.textContent = "Chargement...";
-          renderNumbers(card.querySelector('[data-field="numbers"]'), []);
-        });
-
-        console.log("[lottery] Chargement APIVerve démarré", {
-          url: APIVERVE_URL,
-          hasApiKey: Boolean(APIVERVE_API_KEY) && APIVERVE_API_KEY !== "apv_08e374f4-1d20-40aa-88c0-1bc38836dd3b";
-          apiKeyPreview: APIVERVE_API_KEY ? `${APIVERVE_API_KEY.slice(0, 4)}...` : "(vide)"
-        });
-
-        const response = await fetch(APIVERVE_URL, {
-          method: "GET",
-          headers: {
-            "X-API-Key": APIVERVE_API_KEY
-          }
-        });
-        console.log("[lottery] Réponse brute API", response);
-        console.log("[lottery] HTTP status", response.status);
-
-        if (!response.ok) {
-          throw new Error(`API HTTP ${response.status}`);
-        }
-
-        const apiJson = await response.json();
-        console.log("[lottery] JSON API brut", apiJson);
-        const cards = document.querySelectorAll(".lottery-card[data-lottery]");
-        console.log("[lottery] Nombre de cartes trouvées", cards.length);
-
-        cards.forEach((card) => {
-          const wantedName = card.getAttribute("data-lottery");
-          const item = pickLotteryItem(apiJson, wantedName);
-          console.log("[lottery] Mapping carte", {
-            requestedLottery: wantedName,
-            apiItem: item
-          });
-
-          if (!item) {
-            setUnavailable(card);
-            return;
-          }
-
-          renderNumbers(card.querySelector('[data-field="numbers"]'), extractNumbers(item));
-
-          const dateEl = card.querySelector('[data-field="date"]');
-          const jackpotEl = card.querySelector('[data-field="jackpot"]');
-          const siteEl = card.querySelector('[data-field="site"]');
-
-          if (dateEl) dateEl.textContent = formatDateFR(extractDate(item));
-          if (jackpotEl) jackpotEl.textContent = formatJackpot(extractJackpot(item));
-          if (siteEl) siteEl.textContent = extractSite(item) || "Indisponible";
-        });
-
-        const globalUpdated = document.querySelector("[data-global-last-update]");
-        if (globalUpdated) {
-          globalUpdated.textContent = new Date().toLocaleString("fr-FR", {
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit"
-          });
-        }
-        if (statusEl) statusEl.textContent = "LIVE";
-      } catch (error) {
-        console.error("Erreur chargement loteries:", error);
-        document.querySelectorAll(".lottery-card[data-lottery]").forEach(setUnavailable);
-        const statusEl = document.querySelector("[data-live-status]");
-        if (statusEl) statusEl.textContent = "Hors ligne";
-      }
-    }
-
-    loadLotteries();
-    setInterval(loadLotteries, 60000);
+    showOfficialLinks();
+    setupLotterySearch();
   </script>
 </body>
 </html>
