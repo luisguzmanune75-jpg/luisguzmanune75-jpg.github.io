@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>SNG Customer Finder</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--line:#26334a;--gold:#e8c85b;--blue:#43b9ff;--muted:#a9b5c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172844 0,#080d18 55%);color:#f5f7fb;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(18px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);background:#080d18eF;position:sticky;top:0;z-index:2}
+.brand{font-weight:900;letter-spacing:.08em;color:var(--gold);font-size:1.15rem}.sub{color:var(--muted);font-size:.85rem}
+main{max-width:1100px;margin:auto;padding:24px 18px 60px}.hero{padding:24px 0 18px}.hero h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;margin:.25rem 0;color:var(--gold)}.hero p{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.panel{background:#111a2beF;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}.metric{font-size:2rem;font-weight:850;color:var(--blue)}label{display:block;color:#dce5f2;font-size:.88rem;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #34445f;border-radius:10px;background:#091221;color:white;font:inherit}textarea{min-height:75px;resize:vertical}button,.action{border:0;border-radius:999px;padding:11px 16px;background:linear-gradient(120deg,#f3df8a,#bd922a);color:#17130a;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;margin:8px 6px 0 0}button.secondary,.action.secondary{background:#1b2b43;color:#eef5ff;border:1px solid #3b506f}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.lead{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#0b1423}.lead h3{margin:0 0 4px}.muted{color:var(--muted);font-size:.9rem}.tag{display:inline-block;border:1px solid #40516d;border-radius:99px;padding:2px 9px;color:#c7d7ec;font-size:.78rem;margin:4px 4px 0 0}.notice{border-left:3px solid var(--gold);padding:10px 14px;background:#201d13;color:#e8dfc3;border-radius:8px;font-size:.9rem}.empty{color:var(--muted);padding:20px;text-align:center}.actions{display:flex;flex-wrap:wrap;gap:6px}.danger{color:#ffb4b4}.small{font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ SNG CUSTOMER FINDER</div><div class="sub">Outil indépendant • connecté à l’écosystème SNG PORTAL</div></header>
+<main>
+<section class="hero"><div class="sub">PROSPECTION & PARTENARIATS</div><h1>Trouvez vos prochaines opportunités.</h1><p>Centralisez les entreprises, partenaires et communautés susceptibles de s’intéresser aux projets SNG. Cette première version fonctionne gratuitement dans votre navigateur.</p></section>
+<div class="notice"><strong>Version gratuite de démarrage :</strong> cet outil ne recherche pas encore automatiquement sur Internet et ne fonctionne pas en arrière-plan 24 h/24. Il vous aide à préparer des recherches publiques, enregistrer vos pistes sur cet appareil et suivre vos démarches. Aucun message n’est envoyé automatiquement.</div>
+<section class="grid" aria-label="Statistiques">
+<div class="panel"><div class="sub">Pistes enregistrées</div><div class="metric" id="total">0</div></div>
+<div class="panel"><div class="sub">À contacter</div><div class="metric" id="todo">0</div></div>
+<div class="panel"><div class="sub">Partenariats confirmés</div><div class="metric" id="won">0</div></div>
+</section>
+<section class="panel">
+<h2>1. Lancer une recherche publique</h2><p class="muted">Choisissez le sujet. Le bouton ouvre une recherche web que vous pouvez examiner manuellement.</p>
+<div class="row"><div><label for="topic">Projet SNG</label><select id="topic"><option>SNG PORTAL — média et actualités</option><option>SNG PORTAL TV — audience vidéo</option><option>SNG ANIME — public anime (gratuit)</option><option>SNG PRIVATE — partenaires et visibilité 18+</option><option>SNG BOUTIQUE — partenaires produits</option><option>SNG FINANCE — partenaires éditoriaux</option><option>Partenariats publicitaires SNG</option></select></div>
+<div><label for="region">Pays / marché</label><select id="region"><option>France</option><option>France et Europe</option><option>Afrique francophone</option><option>République dominicaine</option><option>International</option></select></div></div>
+<div class="actions"><button id="searchCompanies">Rechercher des entreprises</button><button class="secondary" id="searchCommunities">Rechercher des communautés</button></div>
+</section>
+<section class="panel">
+<h2>2. Enregistrer une piste</h2>
+<form id="leadForm"><div class="row">
+<div><label for="name">Nom de l’entreprise / communauté *</label><input id="name" required maxlength="120" placeholder="Nom public"></div>
+<div><label for="type">Type</label><select id="type"><option>Entreprise</option><option>Partenaire média</option><option>Communauté</option><option>Annonceur potentiel</option><option>Autre</option></select></div>
+<div><label for="project">Projet concerné</label><select id="project"><option>SNG PORTAL</option><option>SNG PORTAL TV</option><option>SNG ANIME (gratuit)</option><option>SNG PRIVATE (18+)</option><option>SNG BOUTIQUE</option><option>SNG FINANCE</option><option>Plusieurs projets</option></select></div>
+<div><label for="status">Statut</label><select id="status"><option>À étudier</option><option>À contacter</option><option>Contacté</option><option>Réponse reçue</option><option>Partenariat confirmé</option><option>Non intéressé</option></select></div>
+</div>
+<label for="url">Site web / lien public</label><input id="url" type="url" placeholder="https://…">
+<label for="notes">Notes</label><textarea id="notes" maxlength="1000" placeholder="Pourquoi cette piste pourrait-elle correspondre à SNG ?"></textarea>
+<button type="submit">Enregistrer la piste</button></form>
+</section>
+<section class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><h2>3. Mes pistes</h2><div><button class="secondary" id="export">Exporter CSV</button><button class="secondary" id="clear">Effacer les données</button></div></div>
+<div class="row"><div><label for="filterProject">Filtrer par projet</label><select id="filterProject"><option value="">Tous les projets</option><option>SNG PORTAL</option><option>SNG PORTAL TV</option><option>SNG ANIME (gratuit)</option><option>SNG PRIVATE (18+)</option><option>SNG BOUTIQUE</option><option>SNG FINANCE</option><option>Plusieurs projets</option></select></div><div><label for="filterStatus">Filtrer par statut</label><select id="filterStatus"><option value="">Tous les statuts</option><option>À étudier</option><option>À contacter</option><option>Contacté</option><option>Réponse reçue</option><option>Partenariat confirmé</option><option>Non intéressé</option></select></div></div>
+<div id="leads"><div class="empty">Aucune piste enregistrée pour le moment.</div></div>
+</section>
+<p class="small">Confidentialité : les pistes sont enregistrées uniquement dans le stockage local de ce navigateur. Elles ne sont pas synchronisées entre appareils et peuvent être perdues si les données du navigateur sont effacées. N’enregistrez pas de données personnelles sensibles. Respectez le RGPD, les conditions des sites consultés et les règles anti-spam.</p>
+</main>
+<script>
+const KEY='sng-customer-finder-v1';let leads=[];try{leads=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{leads=[]}
+const $=id=>document.getElementById(id);const save=()=>localStorage.setItem(KEY,JSON.stringify(leads));
+function render(){ $('total').textContent=leads.length;$('todo').textContent=leads.filter(x=>['À étudier','À contacter'].includes(x.status)).length;$('won').textContent=leads.filter(x=>x.status==='Partenariat confirmé').length;
+const p=$('filterProject').value,s=$('filterStatus').value;const shown=leads.filter(x=>(!p||x.project===p)&&(!s||x.status===s));$('leads').innerHTML=shown.length?shown.map(x=>'<article class="lead"><h3>'+esc(x.name)+'</h3><span class="tag">'+esc(x.type)+'</span><span class="tag">'+esc(x.project)+'</span><span class="tag">'+esc(x.status)+'</span><p class="muted">'+esc(x.notes||'Aucune note')+'</p>'+(x.url?'<a class="action secondary" target="_blank" rel="noopener" href="'+esc(x.url)+'">Ouvrir le site</a>':'')+'<button class="secondary" data-status="'+x.id+'">Modifier le statut</button><button class="secondary danger" data-delete="'+x.id+'">Supprimer</button></article>').join(''):'<div class="empty">Aucune piste dans ce filtre.</div>';}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('leadForm').addEventListener('submit',e=>{e.preventDefault();leads.unshift({id:Date.now(),name:$('name').value.trim(),type:$('type').value,project:$('project').value,status:$('status').value,url:$('url').value.trim(),notes:$('notes').value.trim()});save();e.target.reset();render();});
+$('leads').addEventListener('click',e=>{const id=Number(e.target.dataset.delete||e.target.dataset.status);if(!id)return;if(e.target.dataset.delete){if(confirm('Supprimer cette piste ?'))leads=leads.filter(x=>x.id!==id)}else{const x=leads.find(x=>x.id===id);const states=['À étudier','À contacter','Contacté','Réponse reçue','Partenariat confirmé','Non intéressé'];x.status=states[(states.indexOf(x.status)+1)%states.length]}save();render();});
+$('filterProject').addEventListener('change',render);$('filterStatus').addEventListener('change',render);
+function openSearch(kind){const topic=$('topic').value,region=$('region').value;const q=kind+' '+topic+' '+region+' contact partenariat annonceur';window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener');}
+$('searchCompanies').onclick=()=>openSearch('entreprises');$('searchCommunities').onclick=()=>openSearch('communautés et groupes publics');
+$('export').onclick=()=>{const cols=['name','type','project','status','url','notes'];const csv=[cols.join(';'),...leads.map(x=>cols.map(k=>'"'+String(x[k]||'').replace(/"/g,'""')+'"').join(';'))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sng-customer-finder-pistes.csv';a.click();URL.revokeObjectURL(a.href);};
+$('clear').onclick=()=>{if(confirm('Effacer toutes les pistes enregistrées sur cet appareil ?')){leads=[];save();render()}};render();
+</script>
+</body></html>
